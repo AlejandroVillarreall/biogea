@@ -32,14 +32,13 @@ const { language, textDirection } = I18N;
   <head>
     <CommonMeta />
     <Favicons />
-    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-archivo" preload />
+    <Font cssVariable="--font-figtree" preload />
     <CustomStyles />
     <ApplyColorMode />
     <Metadata {...metadata} />
     <SiteVerification />
     <Analytics />
-
-    <link rel="preconnect" href="https://images.unsplash.com" />
 
     <!-- Comment the line below to disable View Transitions -->
     <ClientRouter fallback="swap" />
@@ -48,7 +47,8 @@ const { language, textDirection } = I18N;
     <slot name="head" />
   </head>
 
-  <body class="antialiased text-default bg-page tracking-tight min-h-screen flex flex-col">
+  <body class="antialiased text-default bg-page min-h-screen flex flex-col">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
     <slot />
 
     <Intersect />

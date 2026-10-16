@@ -1,15 +1,7 @@
 ---
 import type { InferGetStaticPropsType, GetStaticPaths } from 'astro';
 
-import Layout from '~/layouts/PageLayout.astro';
-import BlogList from '~/components/blog/List.astro';
-import Headline from '~/components/blog/Headline.astro';
-import Pagination from '~/components/blog/Pagination.astro';
-import Newsletter from '~/components/widgets/Newsletter.astro';
-import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
-import { getPermalink, getBlogPermalink } from '~/utils/permalinks';
-// import PostTags from "~/components/blog/Tags.astro";
-
+import ColectasPage from '~/components/colectas/ColectasPage.astro';
 import { blogListRobots, getStaticPathsBlogList } from '~/utils/blog';
 
 export const prerender = true;
@@ -23,55 +15,22 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { page } = Astro.props as Props;
 const currentPage = page.currentPage ?? 1;
 
-const breadcrumbs = [
-  { text: 'Home', href: getPermalink('/') },
-  ...(currentPage > 1
-    ? [{ text: 'Blog', href: getBlogPermalink() }, { text: `Page ${currentPage}` }]
-    : [{ text: 'Blog' }]),
-];
-
-// const allCategories = await findCategories();
-// const allTags = await findTags();
-
 const metadata = {
-  title: `Blog${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
+  title: `Colectas${currentPage > 1 ? `, página ${currentPage}` : ''}`,
   description:
-    'Articles about Astro, Tailwind CSS and the AstroWind template: tutorials, customisation guides and web development notes.',
+    'Todas las colectas y entregas de Bio Gea en Culiacán: útiles escolares, comidas en hospitales, ropa, despensas, animales y más.',
   robots: {
     index: blogListRobots?.index && currentPage === 1,
     follow: blogListRobots?.follow,
   },
-  openGraph: {
-    type: 'blog',
-  },
 };
 ---
 
-<Layout metadata={metadata}>
-  <Fragment slot="head">
-    {page.url.prev && <link rel="prev" href={page.url.prev} />}
-    {page.url.next && <link rel="next" href={page.url.next} />}
-  </Fragment>
-  <Breadcrumbs bar items={breadcrumbs} />
-  <section class="px-6 sm:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
-    <Headline
-      subtitle="A statically generated blog example with news, tutorials, resources and other interesting content related to AstroWind"
-    >
-      The Blog
-    </Headline>
-    <BlogList posts={page.data} />
-    <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
-    <!--
-      <PostTags tags={allCategories} class="mb-2" title="Search by Categories:" isCategory />
-      <PostTags tags={allTags}  title="Search by Tags:" />
-    -->
-  </section>
-  <Newsletter
-    tagline="Newsletter"
-    title="New articles in your inbox"
-    subtitle="Tutorials and notes about Astro, Tailwind CSS and the template, when they are published. Nothing else."
-    button="Subscribe"
-    disclaimer="Unsubscribe with one click. This form is a template: pass an <code>action</code> to connect it to your email tool."
-    classes={{ container: 'max-w-4xl' }}
-  />
-</Layout>
+<ColectasPage
+  metadata={metadata}
+  title="Lo que hemos hecho juntos"
+  subtitle="Cada colecta, entrega y evento de Bio Gea, con sus fotos y resultados. Filtra por causa para ver solo la que te interesa."
+  posts={page.data}
+  prevUrl={page.url.prev}
+  nextUrl={page.url.next}
+/>

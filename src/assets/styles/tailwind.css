@@ -9,7 +9,10 @@
 
 @custom-variant intersect (&:not([no-intersect]));
 
-@theme {
+/* `inline`: las utilidades usan directamente var(--aw-...), así un bloque con la
+   clase `.dark` (pie de página, llamado final) toma los tokens oscuros aunque la
+   página esté en modo claro. */
+@theme inline {
   --color-primary: var(--aw-color-primary);
   --color-secondary: var(--aw-color-secondary);
   --color-accent: var(--aw-color-accent);
@@ -18,23 +21,222 @@
   --color-muted: var(--aw-color-text-muted);
   --color-link: var(--aw-color-link, var(--aw-color-primary));
 
+  /* Superficies y estados: cambian con el modo oscuro (CustomStyles.astro). */
+  --color-surface: var(--aw-color-bg-card);
+  --color-soft-lima: var(--aw-color-bg-soft-lima);
+  --color-soft-cian: var(--aw-color-bg-soft-cian);
+  --color-soft-naranja: var(--aw-color-bg-soft-naranja);
+  --color-line: var(--aw-color-border);
+  --color-success: var(--aw-color-success);
+  --color-warning: var(--aw-color-warning);
+  --color-error: var(--aw-color-error);
+  --color-info: var(--aw-color-info);
+  --color-focus: var(--aw-color-focus);
+
   --font-sans:
     var(--aw-font-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol', 'Noto Color Emoji';
   --font-serif: var(--aw-font-serif, ui-serif), ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-heading: var(--aw-font-heading, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
 
-  --animate-fade: fadeInUp 0.5s both;
+  /* Sombras duras tipo sticker y una suave para tarjetas en reposo. */
+  --shadow-sticker: 4px 4px 0 0 var(--aw-color-text-heading);
+  --shadow-sticker-lg: 8px 8px 0 0 var(--aw-color-text-heading);
+}
+
+@theme {
+  /* Colores de marca de Bio Gea: fijos en los dos modos. Lima, cian y naranja
+     son de RELLENO (fondos, botones); siempre llevan texto tinta encima. */
+  --color-lima: #8dc63f;
+  --color-cian: #1bb1e0;
+  --color-naranja: #f7941d;
+  --color-azul: #1a73ba;
+  --color-tinta: #14170f;
+  --color-papel: #fbfaf4;
+
+  --shadow-soft: 0 1px 2px rgb(20 23 15 / 0.06), 0 8px 24px -12px rgb(20 23 15 / 0.18);
+
+  --ease-leaf: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-fade: fadeInUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-float: leafFloat 6s ease-in-out infinite;
 
   @keyframes fadeInUp {
     0% {
       opacity: 0;
-      transform: translateY(0.75rem);
+      transform: translateY(24px);
     }
     100% {
       opacity: 1;
       transform: translateY(0);
     }
+  }
+
+  @keyframes leafFloat {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--leaf-rotate, 0deg));
+    }
+    50% {
+      transform: translateY(-6px) rotate(var(--leaf-rotate, 0deg));
+    }
+  }
+}
+
+/* ---------- Base ---------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--aw-color-focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------- Tipografía ---------- */
+
+@utility type-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 1.6rem + 5.6vw, 6rem);
+  font-weight: 900;
+  font-stretch: 80%;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+@utility type-title-1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 1.5rem + 3.6vw, 4.25rem);
+  font-weight: 900;
+  font-stretch: 85%;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+@utility type-title-2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.3rem + 2.2vw, 3rem);
+  font-weight: 800;
+  font-stretch: 90%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@utility type-title-3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+@utility type-lead {
+  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Etiqueta pequeña en mayúsculas: solo para stickers y contadores. */
+@utility type-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Formas ---------- */
+
+/* La "hoja": una esquina muy redondeada y las demás casi rectas. */
+@utility rounded-leaf {
+  border-radius: var(--aw-radius-leaf);
+}
+
+@utility rounded-leaf-alt {
+  border-radius: var(--aw-radius-leaf-alt);
+}
+
+/* Etiqueta tipo sticker (fondo de color de la causa, texto tinta). */
+@utility sticker {
+  @apply inline-flex items-center gap-1.5 rounded-lg border-2 border-tinta px-3 py-1.5 type-label text-tinta;
+  transform: rotate(-3deg);
+  transition: transform 200ms var(--ease-leaf);
+  &:hover {
+    transform: rotate(0deg);
+  }
+}
+
+/* Punto en forma de hoja que acompaña al texto introductorio de una sección. */
+@utility leaf-dot {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  border-radius: 12px 3px 12px 3px;
+}
+
+/* ---------- Botones ---------- */
+
+@utility btn {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-heading bg-transparent px-6 py-3 text-center text-[1.0625rem] leading-none font-bold text-heading;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-sticker);
+  }
+  &:active {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@utility btn-primary {
+  @apply btn bg-lima text-tinta;
+}
+
+@utility btn-secondary {
+  @apply btn hover:bg-surface;
+}
+
+@utility btn-tertiary {
+  @apply btn border-transparent text-muted hover:text-heading hover:shadow-none;
+  &:hover {
+    transform: none;
   }
 }
 
@@ -54,36 +256,40 @@
   color: var(--aw-color-text-muted);
 }
 
-@utility btn {
-  @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
+/* ---------- Enlace "Saltar al contenido" ---------- */
+
+.skip-link {
+  @apply sr-only;
+}
+.skip-link:focus {
+  @apply not-sr-only fixed top-3 left-3 z-50 rounded-full border-2 border-tinta bg-lima px-5 py-3 font-bold text-tinta;
 }
 
-@utility btn-primary {
-  @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white dark:text-white dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
+/* ---------- Pie de página ---------- */
+
+/* En modo oscuro el pie baja a casi negro y se separa con un borde. */
+html.dark .site-footer {
+  background-color: #0a0b07;
+  border-top: 1.5px solid var(--aw-color-border);
 }
 
-@utility btn-secondary {
-  @apply btn;
+/* Bloque tinta del llamado final: en modo oscuro se separa del fondo con un borde. */
+html.dark .cta-card {
+  background-color: #0a0b07;
+  border-color: var(--aw-color-border);
 }
 
-@utility btn-tertiary {
-  @apply btn border-none shadow-none text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white;
-}
+/* ---------- Encabezado ---------- */
 
-/* Sticky header: solid page background on phones, translucent page background with blur on desktop. */
+/* Encabezado fijo: fondo papel sólido en celular, translúcido con desenfoque en computadora. */
 #header.scroll > div:first-child {
   @apply bg-page lg:backdrop-blur-md;
-  box-shadow: 0 0.375rem 1.5rem 0 rgb(140 152 164 / 13%);
+  border-bottom: 1.5px solid var(--aw-color-border);
 }
 @media (width >= 64rem) {
   #header.scroll > div:first-child {
-    background-color: color-mix(in srgb, var(--aw-color-bg-page) 90%, transparent);
+    background-color: color-mix(in srgb, var(--aw-color-bg-page) 92%, transparent);
   }
-}
-.dark #header.scroll > div:first-child,
-#header.scroll.dark > div:first-child {
-  @apply border-b border-gray-500/20;
-  box-shadow: none;
 }
 
 #header.expanded nav {
@@ -119,19 +325,70 @@
   @apply rotate-45 translate-y-[-8px] translate-x-[14px];
 }
 
-/* Current page in the header navigation (set server-side in Header.astro and
-   kept in sync on client-side navigations). Override --aw-color-link in
-   CustomStyles.astro to change the colour. */
-#header nav .aw-link-active {
-  @apply text-link;
+/* Enlaces del menú en computadora: mismo efecto que los botones (se despegan
+   con sombra sticker), con fondo cian claro. La página actual queda marcada
+   con ese mismo fondo. */
+@media (width >= 64rem) {
+  #header nav .nav-pill {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    padding-block: 0.5rem;
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+  #header nav .nav-pill:hover,
+  #header nav .nav-pill:focus-visible {
+    background-color: #d4eef8;
+    border-color: #14170f;
+    color: #14170f;
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 0 var(--aw-color-text-heading);
+  }
+  #header nav .nav-pill:active {
+    transform: none;
+    box-shadow: none;
+  }
+  #header nav .nav-pill.aw-link-active {
+    background-color: #d4eef8;
+    color: #14170f;
+  }
+}
+
+/* Página actual en el menú del celular. */
+@media (width < 64rem) {
+  #header nav .aw-link-active {
+    @apply text-link underline decoration-2 underline-offset-8;
+  }
 }
 
 .dd *:first-child {
   margin-top: 0;
 }
 
-/* Blog prose: inline code without the typography plugin's backticks, and
-   code blocks that follow the light/dark theme (Shiki dual themes). */
+/* ---------- Texto largo (colectas en Markdown) ---------- */
+
+.prose {
+  --tw-prose-body: var(--aw-color-text-default);
+  --tw-prose-headings: var(--aw-color-text-heading);
+  --tw-prose-links: var(--aw-color-link);
+  --tw-prose-bold: var(--aw-color-text-heading);
+  --tw-prose-quotes: var(--aw-color-text-heading);
+  --tw-prose-quote-borders: #8dc63f;
+  --tw-prose-bullets: var(--aw-color-text-muted);
+  --tw-prose-counters: var(--aw-color-text-muted);
+  --tw-prose-hr: var(--aw-color-border);
+  --tw-prose-captions: var(--aw-color-text-muted);
+  --tw-prose-th-borders: var(--aw-color-border);
+  --tw-prose-td-borders: var(--aw-color-border);
+}
+/* Citas sin comillas automáticas (la cita ya trae su firma). */
+.prose :where(blockquote p:first-of-type)::before,
+.prose :where(blockquote p:last-of-type)::after {
+  content: none;
+}
 .prose :where(code):not(:where(pre *)) {
   background-color: color-mix(in oklab, var(--aw-color-text-default) 8%, transparent);
   border-radius: 0.25rem;

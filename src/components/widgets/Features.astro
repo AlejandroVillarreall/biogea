@@ -21,38 +21,44 @@ const {
 } = Astro.props;
 
 const columnsClass = getColumnsClass(columns);
+
+// Ícono tinta dentro de un círculo de 48 px del color de cada hoja. Un ítem
+// puede fijar su color con `classes: { icon: 'bg-naranja' }`.
+const iconTones = ['bg-lima', 'bg-cian', 'bg-naranja'];
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-5xl ${classes?.container ?? ''}`} bg={bg}>
+<WidgetWrapper id={id} isDark={isDark} containerClass={classes?.container as string} bg={bg}>
   <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
 
   {
     items.length > 0 && (
-      <div class:list={['grid mx-auto gap-8 md:gap-y-12', columnsClass]}>
-        {items.map(({ title: itemTitle, description, icon, callToAction }) => (
-          <div class="intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
-            <div class="flex flex-row max-w-md">
-              {(icon || defaultIcon) && (
-                <div class="flex justify-center">
-                  <Icon
-                    name={icon || defaultIcon}
-                    class="w-7 h-7 mr-2 rtl:mr-0 rtl:ml-2 text-white bg-primary rounded-full md:w-12 md:h-12 md:p-3 p-2 mr-4 rtl:ml-4 rtl:mr-0"
-                  />
+      <ul class:list={['grid gap-x-10 gap-y-10 md:gap-y-14', columnsClass]}>
+        {items.map(({ title: itemTitle, description, icon, callToAction, classes: itemClasses }, index) => (
+          <li class="flex gap-5 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+            {(icon || defaultIcon) && (
+              <span
+                class:list={[
+                  'flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-tinta',
+                  itemClasses?.icon || iconTones[index % iconTones.length],
+                ]}
+              >
+                <Icon name={icon || defaultIcon} class="h-6 w-6" aria-hidden="true" />
+              </span>
+            )}
+            <div class="pt-1">
+              {itemTitle && <h3 class="type-title-3 text-heading">{itemTitle}</h3>}
+              {description && (
+                <p class:list={[{ 'mt-2': itemTitle }, 'max-w-[52ch] text-muted']} set:html={description} />
+              )}
+              {callToAction && (
+                <div class:list={[{ 'mt-3': itemTitle || description }]}>
+                  <Button variant="link" {...callToAction} />
                 </div>
               )}
-              <div class="mt-0.5">
-                {itemTitle && <h3 class="text-xl md:text-[1.3rem] font-bold">{itemTitle}</h3>}
-                {description && <p class:list={[{ 'mt-3': itemTitle }, 'text-muted']} set:html={description} />}
-                {callToAction && (
-                  <div class:list={[{ 'mt-3': itemTitle || description }]}>
-                    <Button variant="link" {...callToAction} />
-                  </div>
-                )}
-              </div>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     )
   }
 </WidgetWrapper>

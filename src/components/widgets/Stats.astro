@@ -16,9 +16,20 @@ const {
   classes = {},
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
+
+// Contador de impacto (docs/design-system.md §6.3): bloques con radio "hoja",
+// uno por color de la marca. Los que no son número (p. ej. "[PLACEHOLDER]")
+// se muestran más chicos y no se animan.
+const tones = [
+  'bg-tinta text-papel border-tinta dark:bg-surface dark:text-heading dark:border-line',
+  'bg-lima text-tinta border-tinta',
+  'bg-cian text-tinta border-tinta',
+  'bg-naranja text-tinta border-tinta',
+];
+const isNumeric = (amount: unknown) => /^[^0-9[\]]*[0-9][0-9.,]*[^0-9[\]]*$/.test(String(amount));
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+<WidgetWrapper id={id} isDark={isDark} containerClass={classes?.container as string} bg={bg}>
   <aw-stats data-count-up={countUp ? '' : undefined}>
     <Headline
       title={title}
@@ -26,39 +37,42 @@ const {
       tagline={tagline}
       classes={classes?.headline as Record<string, string>}
     />
-    <div class="flex flex-wrap justify-center -m-4 text-center">
+    <ul class="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
       {
-        stats &&
-          stats.map(({ amount, title, icon }) => (
-            <div class="p-4 md:w-1/4 sm:w-1/2 w-full min-w-[220px] text-center md:border-r md:border-gray-200 md:last:border-none dark:md:border-slate-500 intersect-once motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade intersect-quarter">
-              {icon && (
-                <div class="flex items-center justify-center mx-auto mb-4 text-primary">
-                  <Icon name={icon} class="w-10 h-10" />
-                </div>
-              )}
-              {amount && (
-                <div
-                  class="font-heading text-primary text-[2.6rem] font-bold dark:text-white lg:text-5xl xl:text-6xl tabular-nums"
-                  data-aw-amount={countUp ? String(amount) : undefined}
-                >
-                  {amount}
-                </div>
-              )}
-              {title && (
-                <div class="text-sm font-medium uppercase tracking-widest text-gray-800 dark:text-slate-400 lg:text-base">
-                  {title}
-                </div>
-              )}
-            </div>
-          ))
+        stats.map(({ amount, title, icon }, index) => (
+          <li
+            class:list={[
+              'flex min-w-0 min-h-[180px] flex-col justify-end gap-2 rounded-leaf border-2 px-4 py-6 sm:px-5 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
+              tones[index % tones.length],
+            ]}
+          >
+            {icon && <Icon name={icon} class="mb-auto h-8 w-8" aria-hidden="true" />}
+            {amount && (
+              <span
+                class:list={[
+                  'font-heading font-black tabular-nums',
+                  isNumeric(amount)
+                    ? 'text-[clamp(2.5rem,1.5rem+4vw,4.5rem)] leading-[0.9] tracking-[-0.03em] [font-stretch:80%]'
+                    : 'text-[clamp(1rem,0.8rem+1vw,1.75rem)] leading-tight break-all',
+                ]}
+                data-aw-amount={countUp && isNumeric(amount) ? String(amount) : undefined}
+                aria-live="off"
+              >
+                {amount}
+              </span>
+            )}
+            {title && <span class="type-label">{title}</span>}
+          </li>
+        ))
       }
-    </div>
+    </ul>
   </aw-stats>
 </WidgetWrapper>
 
 <script>
-  // Counts numeric amounts up from 0 the first time the widget is visible.
-  // Prefixes/suffixes such as "+", "K" or "%" are kept as-is.
+  // Cuenta los números hacia su valor final la primera vez que el widget entra
+  // en pantalla. El valor final ya está en el HTML (sin JS o con movimiento
+  // reducido se ve tal cual). Los años (1900–2100) cuentan solo los últimos 40.
   class AwStats extends HTMLElement {
     connectedCallback() {
       if (!this.hasAttribute('data-count-up')) return;
@@ -73,12 +87,14 @@ const {
           const [, prefix, number, suffix] = match;
           const decimals = (number.split('.')[1] ?? '').length;
           const end = parseFloat(number.replace(/,/g, ''));
+          const isYear = !prefix && !suffix && Number.isInteger(end) && end >= 1900 && end <= 2100;
+          const from = isYear ? end - 40 : 0;
           const start = performance.now();
-          const duration = 1200;
+          const duration = 1600;
           const tick = (now: number) => {
             const t = Math.min(1, (now - start) / duration);
             const eased = 1 - Math.pow(1 - t, 3);
-            el.textContent = `${prefix}${(end * eased).toFixed(decimals)}${suffix}`;
+            el.textContent = `${prefix}${(from + (end - from) * eased).toFixed(decimals)}${suffix}`;
             if (t < 1) requestAnimationFrame(tick);
             else el.textContent = raw;
           };

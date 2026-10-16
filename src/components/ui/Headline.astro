@@ -9,30 +9,23 @@ const {
   classes = {},
 } = Astro.props;
 
-const {
-  container: containerClass = 'max-w-3xl',
-  title: titleClass = 'text-3xl md:text-4xl ',
-  subtitle: subtitleClass = 'text-xl',
-} = classes;
+// Encabezado de sección de Bio Gea: alineado a la izquierda, con una hoja de
+// color junto al texto introductorio (tagline) y el título en Archivo.
+const { container: containerClass = 'max-w-3xl', title: titleClass = '', subtitle: subtitleClass = '' } = classes;
 ---
 
 {
   (title || subtitle || tagline) && (
-    <div class={twMerge('mb-8 md:mx-auto md:mb-12 text-center', containerClass)}>
+    <div class={twMerge('mb-10 md:mb-12', containerClass)}>
       {tagline && (
-        <p class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase" set:html={tagline} />
+        <p class="mb-4 inline-flex items-center gap-2 font-bold text-heading">
+          <span class="leaf-dot bg-lima" aria-hidden="true" />
+          <span set:html={tagline} />
+        </p>
       )}
-      {title && (
-        <h2
-          class={twMerge(
-            'font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl text-balance',
-            titleClass
-          )}
-          set:html={title}
-        />
-      )}
+      {title && <h2 class={twMerge('type-title-2 text-heading', titleClass)} set:html={title} />}
 
-      {subtitle && <p class={twMerge('mt-4 text-muted text-pretty', subtitleClass)} set:html={subtitle} />}
+      {subtitle && <p class={twMerge('mt-4 max-w-[60ch] type-lead text-muted', subtitleClass)} set:html={subtitle} />}
     </div>
   )
 }

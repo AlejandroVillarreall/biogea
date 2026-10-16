@@ -33,15 +33,27 @@ export default defineConfig({
     defaultStrategy: 'viewport',
   },
 
-  // Native Fonts API: self-hosts + subsets + preloads Inter and generates
-  // metric-adjusted fallbacks. Injected via <Font /> in Layout.astro and
-  // consumed through the `--font-inter` CSS variable in CustomStyles.astro.
+  // Native Fonts API: descarga las fuentes en el build y las sirve desde el
+  // propio sitio (sin llamadas a Google al visitar). Se inyectan con <Font />
+  // en Layout.astro y se usan desde CustomStyles.astro.
+  // - Archivo: títulos. Variable con eje de ancho (wdth) para el look condensado.
+  // - Figtree: texto corrido.
   fonts: [
     {
-      provider: fontProviders.fontsource(),
-      name: 'Inter',
-      cssVariable: '--font-inter',
-      weights: ['100 900'],
+      provider: fontProviders.google(),
+      name: 'Archivo',
+      cssVariable: '--font-archivo',
+      weights: ['800 900'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['sans-serif'],
+      options: { experimental: { variableAxis: { wdth: [['75', '100']] } } },
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Figtree',
+      cssVariable: '--font-figtree',
+      weights: ['400 700'],
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['sans-serif'],

@@ -18,99 +18,101 @@ const {
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
 
-// `image.aspect: 'auto'` shows the picture whole (transparent illustrations);
-// the default crops it to the hero frame.
+// Hero de Bio Gea: texto a la izquierda y foto vertical 4:5 a la derecha, con
+// radio "hoja", un bloque naranja desplazado detrás (la sombra de una hoja) y
+// dos hojas de color flotando. Sin foto, el texto ocupa todo el ancho.
+// `image.aspect: 'auto'` muestra la imagen completa, sin marco (ilustraciones).
 const { aspect: imageAspect, ...imageProps } = typeof image === 'object' && image ? image : { src: '', alt: '' };
 const imageWhole = imageAspect === 'auto';
+const hasImage = Boolean(image);
 ---
 
-<section class="relative md:-mt-[76px] not-prose" {...id ? { id } : {}}>
+<section class="relative overflow-hidden not-prose" {...id ? { id } : {}}>
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
     <slot name="bg">
       {bg ? <Fragment set:html={bg} /> : null}
     </slot>
   </div>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="pt-0 md:pt-[76px] pointer-events-none"></div>
-    <div class="py-12 md:py-20">
-      <div class="text-center pb-10 md:pb-16 max-w-5xl mx-auto">
-        {
-          badge && (
-            <span class="inline-block mb-4 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary dark:bg-primary/25 dark:text-blue-200 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
-              {badge}
-            </span>
-          )
-        }
-        {
-          tagline && (
-            <p
-              class="text-base text-secondary dark:text-blue-200 font-bold tracking-wide uppercase intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-              set:html={tagline}
-            />
-          )
-        }
-        {
-          title && (
-            <h1
-              class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-heading intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-              set:html={title}
-            />
-          )
-        }
-        <div class="max-w-3xl mx-auto">
-          {
-            subtitle && (
-              <p
-                class="text-xl text-muted mb-6 dark:text-slate-300 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-                set:html={subtitle}
-              />
-            )
-          }
-          {
-            actions && (
-              <div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
-                {Array.isArray(actions) ? (
-                  actions.map((action) => (
-                    <div class="flex w-full sm:w-auto">
-                      <Button {...(action || {})} class="w-full sm:mb-0" />
-                    </div>
-                  ))
-                ) : (
-                  <Fragment set:html={actions} />
-                )}
-              </div>
-            )
-          }
-        </div>
-        {content && <Fragment set:html={content} />}
-      </div>
-      <div
-        class="intersect-once intersect-no-queue intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-      >
-        {
-          image && (
-            <div class="relative m-auto max-w-5xl">
-              {typeof image === 'string' ? (
-                <Fragment set:html={image} />
-              ) : (
-                <Image
-                  class:list={[
-                    'mx-auto',
-                    imageWhole ? 'w-auto max-h-[32rem] object-contain md:max-h-[44rem]' : 'rounded-md w-full',
-                  ]}
-                  widths={[400, 768, 1024, 2040]}
-                  sizes="(max-width: 767px) 400px, (max-width: 1023px) 768px, (max-width: 2039px) 1024px, 2040px"
-                  loading="eager"
-                  fetchpriority="high"
-                  {...(imageWhole ? { inferSize: true, layout: 'none' } : { width: 1024, height: 576 })}
-                  format="webp"
-                  {...imageProps}
-                />
-              )}
-            </div>
-          )
-        }
-      </div>
+  <div
+    class:list={[
+      'relative mx-auto grid max-w-[1296px] items-center gap-12 px-5 pt-10 pb-20 md:px-12 lg:pt-16 lg:pb-28',
+      { 'lg:grid-cols-[1.15fr_0.85fr] lg:gap-16': hasImage },
+    ]}
+  >
+    <div class="intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+      {badge && <span class="sticker mb-5 bg-naranja">{badge}</span>}
+      {
+        tagline && (
+          <p class="mb-5 inline-flex items-center gap-2 font-bold text-heading">
+            <span class="leaf-dot bg-lima" aria-hidden="true" />
+            <span set:html={tagline} />
+          </p>
+        )
+      }
+      {title && <h1 class="type-display text-heading" set:html={title} />}
+      {subtitle && <p class="mt-6 max-w-[34ch] type-lead text-muted sm:max-w-[46ch]" set:html={subtitle} />}
+      {
+        actions && (
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            {Array.isArray(actions) ? (
+              actions.map((action) => <Button {...(action || {})} class="w-full sm:w-auto" />)
+            ) : (
+              <Fragment set:html={actions} />
+            )}
+          </div>
+        )
+      }
+      {
+        content && (
+          <div class="mt-8">
+            <Fragment set:html={content} />
+          </div>
+        )
+      }
     </div>
+
+    {
+      hasImage && (
+        <div class="intersect-once intersect-no-queue intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+          {typeof image === 'string' ? (
+            <Fragment set:html={image} />
+          ) : imageWhole ? (
+            <Image
+              class="mx-auto w-auto max-h-[32rem] object-contain md:max-h-[44rem]"
+              widths={[400, 768, 1024]}
+              sizes="(max-width: 1023px) 90vw, 520px"
+              loading="eager"
+              fetchpriority="high"
+              {...{ inferSize: true, layout: 'none' }}
+              format="webp"
+              {...imageProps}
+            />
+          ) : (
+            <div class="relative mr-4 mb-4 sm:mx-auto sm:max-w-md lg:max-w-none">
+              <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-leaf bg-naranja" aria-hidden="true" />
+              <Image
+                class="relative aspect-[4/5] w-full rounded-leaf border-2 border-tinta object-cover [filter:saturate(1.08)_contrast(1.04)]"
+                widths={[400, 640, 800, 1040]}
+                sizes="(max-width: 639px) 90vw, (max-width: 1023px) 448px, 520px"
+                width={520}
+                height={650}
+                loading="eager"
+                fetchpriority="high"
+                format="webp"
+                {...imageProps}
+              />
+              <span
+                class="absolute -left-4 top-8 h-16 w-16 rounded-[40px_8px_40px_8px] border-2 border-tinta bg-lima motion-safe:animate-float [--leaf-rotate:-20deg]"
+                aria-hidden="true"
+              />
+              <span
+                class="absolute -top-4 right-6 h-12 w-12 rounded-[30px_6px_30px_6px] border-2 border-tinta bg-cian motion-safe:animate-float [--leaf-rotate:30deg] [animation-delay:-2s]"
+                aria-hidden="true"
+              />
+            </div>
+          )}
+        </div>
+      )
+    }
   </div>
 </section>

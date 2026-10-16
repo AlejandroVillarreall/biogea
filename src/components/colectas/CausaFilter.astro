@@ -1,0 +1,67 @@
+---
+import { Icon } from 'astro-icon/components';
+import { fetchPosts } from '~/utils/blog';
+import { getBlogPermalink, getPermalink } from '~/utils/permalinks';
+import { getCausa } from '~/utils/colectas';
+
+export interface Props {
+  /** Slug de la causa activa; vacío = todas. */
+  active?: string;
+}
+
+// Filtro por causa: enlaces a /colectas y /causa/<causa>, con el número de colectas
+// de cada una. Funciona sin JavaScript porque cada causa es su propia página.
+const { active = '' } = Astro.props;
+const posts = await fetchPosts();
+const counts = new Map<string, { title: string; count: number }>();
+for (const post of posts) {
+  if (!post.category) continue;
+  const current = counts.get(post.category.slug);
+  counts.set(post.category.slug, { title: post.category.title, count: (current?.count ?? 0) + 1 });
+}
+const causas = [...counts.entries()].sort((a, b) => b[1].count - a[1].count || a[1].title.localeCompare(b[1].title));
+const chip =
+  'inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-4 py-2 font-bold whitespace-nowrap transition-colors';
+---
+
+<nav aria-label="Filtrar colectas por causa" class="-mx-5 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0">
+  <ul class="flex gap-2 md:flex-wrap">
+    <li>
+      <a
+        href={getBlogPermalink()}
+        class:list={[
+          chip,
+          active
+            ? 'border-line text-heading hover:border-heading'
+            : 'border-heading bg-heading text-[var(--aw-color-bg-page)]',
+        ]}
+        aria-current={active ? undefined : 'page'}
+      >
+        Todas <span class="font-medium opacity-75">{posts.length}</span>
+      </a>
+    </li>
+    {
+      causas.map(([slug, { title, count }]) => {
+        const causa = getCausa(title);
+        const isActive = slug === active;
+        return (
+          <li>
+            <a
+              href={getPermalink(slug, 'category')}
+              class:list={[
+                chip,
+                isActive
+                  ? ['border-tinta text-tinta', causa.toneClass]
+                  : 'border-line text-heading hover:border-heading',
+              ]}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              <Icon name={causa.icon} class="h-5 w-5" aria-hidden="true" />
+              {title} <span class="font-medium opacity-75">{count}</span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>

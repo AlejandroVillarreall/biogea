@@ -17,10 +17,10 @@ const metadata: MetaData = {
 ---
 
 <Layout metadata={metadata}>
-  <section class="px-4 py-16 sm:px-6 mx-auto lg:px-8 lg:py-20 max-w-4xl">
-    <h1 class="font-bold font-heading text-4xl md:text-5xl leading-tighter tracking-tighter">{frontmatter.title}</h1>
+  <section class="px-5 py-16 md:px-12 mx-auto lg:py-24 max-w-[65ch] box-content">
+    <h1 class="type-title-1 text-heading">{frontmatter.title}</h1>
     <div
-      class="mx-auto prose prose-lg max-w-4xl dark:prose-invert dark:prose-headings:text-slate-300 prose-headings:font-heading prose-headings:leading-tighter prose-headings:tracking-tighter prose-headings:font-bold prose-a:text-primary dark:prose-a:text-blue-400 prose-img:rounded-md prose-img:shadow-lg mt-8"
+      class="prose prose-lg max-w-none prose-headings:font-heading prose-headings:font-extrabold prose-headings:tracking-[-0.02em] prose-a:underline-offset-4 prose-img:rounded-leaf mt-8"
     >
       <slot />
     </div>

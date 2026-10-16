@@ -1,0 +1,272 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Image from '~/components/common/Image.astro';
+import ShareSiteButton from '~/components/biogea/ShareSiteButton.astro';
+import { getBlogPermalink, getPermalink } from '~/utils/permalinks';
+import { CONTACT, isPlaceholder, whatsappHref } from '~/navigation';
+
+import temporada1 from '~/assets/images/biogea/voluntarios-temporada-1.webp';
+import temporada2 from '~/assets/images/biogea/voluntarios-temporada-2.webp';
+import temporada3 from '~/assets/images/biogea/voluntarios-temporada-3.webp';
+import temporada4 from '~/assets/images/biogea/voluntarios-temporada-4.webp';
+
+const metadata = {
+  title: 'Cómo ayudar',
+  description:
+    'Súmate a Bio Gea en Culiacán: hazte voluntario, dona víveres, útiles, ropa o juguetes, lleva tu donativo a un centro de acopio o comparte nuestras colectas.',
+};
+
+// Si todavía no hay número de WhatsApp, el botón lleva a Instagram.
+const waHref = whatsappHref('Hola, Bio Gea. Me gustaría ayudar.');
+const mainAction = waHref
+  ? { text: 'Escríbenos por WhatsApp', href: waHref, icon: 'tabler:brand-whatsapp' }
+  : { text: 'Escríbenos por Instagram', href: CONTACT.instagram, icon: 'tabler:brand-instagram' };
+
+const temporadas = [
+  { src: temporada1, nombres: 'Paul y Ari' },
+  { src: temporada2, nombres: 'Abril y Mayra' },
+  { src: temporada3, nombres: 'Carlos y José L' },
+  { src: temporada4, nombres: 'María F y Ana C' },
+];
+
+// Lo que se recibe sale de las colectas que Bio Gea ya ha hecho.
+const aceptamos = [
+  { icon: 'tabler:basket', texto: 'Despensa no perecedera: arroz, frijol, aceite, atún y enlatados' },
+  { icon: 'tabler:backpack', texto: 'Útiles escolares y mochilas nuevas o en buen estado' },
+  { icon: 'tabler:shirt', texto: 'Ropa limpia y en buen estado' },
+  { icon: 'tabler:horse-toy', texto: 'Juguetes completos y en buen estado' },
+  { icon: 'tabler:dog', texto: 'Croquetas y artículos para perros y gatos' },
+  { icon: 'tabler:old', texto: 'Pañales y protectores para adultos mayores' },
+];
+const noAceptamos = [
+  'Alimentos caducados o abiertos',
+  'Ropa rota, manchada o sucia',
+  'Juguetes rotos o incompletos',
+  'Medicamentos',
+];
+const acopio = CONTACT.location;
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="Cómo ayudar"
+    actions={[
+      { variant: 'primary', ...mainAction },
+      { text: 'Ver colectas', href: getBlogPermalink() },
+    ]}
+    image={{
+      src: '~/assets/images/colectas/ropa-y-comida-plazuela-obregon/entregas_obregon2.jpg',
+      alt: 'Voluntarios de Bio Gea acomodando ropa donada en una mesa de la plazuela Álvaro Obregón',
+    }}
+  >
+    <Fragment slot="title">Tu ayuda llega a quien la necesita.</Fragment>
+    <Fragment slot="subtitle">
+      Puedes sumarte con tu tiempo, con un donativo o compartiendo lo que hacemos. Todo cuenta.
+    </Fragment>
+  </Hero>
+
+  <Features
+    id="formas"
+    tagline="Cuatro formas de sumarte"
+    title="Elige la que va contigo"
+    columns={2}
+    items={[
+      {
+        title: 'Sé voluntario',
+        description: 'Ven a las colectas, ayuda a organizar y entrega en persona. No necesitas experiencia.',
+        icon: 'tabler:heart-handshake',
+        callToAction: { variant: 'link', text: 'Cómo sumarte', href: '#voluntariado' },
+      },
+      {
+        title: 'Dona víveres',
+        description: 'Despensa, útiles, ropa, juguetes o croquetas, según la colecta activa.',
+        icon: 'tabler:basket',
+        callToAction: { variant: 'link', text: 'Qué recibimos', href: '#donar' },
+      },
+      {
+        title: 'Lleva tu donativo',
+        description: 'Cada colecta tiene sus puntos de acopio. Los anunciamos en Instagram.',
+        icon: 'tabler:map-pin',
+        classes: { icon: 'bg-naranja' },
+        callToAction: { variant: 'link', text: 'Centros de acopio', href: '#acopio' },
+      },
+      {
+        title: 'Comparte',
+        description: 'Entre más gente se entere de una colecta, más ayuda llega. Compartir también es ayudar.',
+        icon: 'tabler:share',
+        classes: { icon: 'bg-cian' },
+        callToAction: { variant: 'link', text: 'Síguenos', href: '#compartir' },
+      },
+    ]}
+  />
+
+  <Steps
+    id="voluntariado"
+    tagline="Voluntariado"
+    title="Súmate al equipo"
+    subtitle="Para ser parte de Bio Gea se necesita empatía real, ganas genuinas de ayudar y una actitud de servicio desinteresada."
+    items={[
+      {
+        title: 'Escríbenos',
+        description: `Mándanos mensaje por Instagram (${CONTACT.instagramHandle}) o por el formulario de contacto y cuéntanos cómo quieres ayudar.`,
+      },
+      {
+        title: 'Llega a la próxima colecta',
+        description: 'Te decimos la fecha, el lugar y lo que hace falta. Te presentamos al equipo ahí mismo.',
+      },
+      {
+        title: 'Quédate',
+        description:
+          'Cada temporada se suman voluntarios nuevos. Aquí no cabe el "nunca puedo": cada quien ayuda como puede.',
+      },
+    ]}
+    callToAction={{ variant: 'primary', text: 'Quiero ser voluntario', href: getPermalink('/contact') }}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-soft-lima"></div>
+    </Fragment>
+  </Steps>
+
+  <section aria-labelledby="temporada-titulo" class="bg-soft-lima">
+    <div class="mx-auto max-w-[1296px] px-5 pb-[72px] md:px-12 lg:pb-32">
+      <h2 id="temporada-titulo" class="type-title-3 text-heading">Voluntarios por temporada</h2>
+      <ul class="mt-6 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+        {
+          temporadas.map(({ src, nombres }, index) => (
+            <li>
+              <figure>
+                <Image
+                  src={src}
+                  alt={`Voluntarios por temporada: ${nombres}`}
+                  width={320}
+                  height={400}
+                  widths={[240, 320, 480]}
+                  sizes="(max-width: 1023px) 45vw, 280px"
+                  class:list={[
+                    'aspect-[4/5] w-full border-2 border-tinta object-cover',
+                    index % 2 ? 'rounded-leaf-alt' : 'rounded-leaf',
+                  ]}
+                  format="webp"
+                />
+                <figcaption class="mt-3 font-bold text-heading">{nombres}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="donar" aria-labelledby="donar-titulo" class="scroll-mt-[76px]">
+    <div class="mx-auto max-w-[1296px] px-5 py-[72px] md:px-12 lg:py-32">
+      <p class="mb-4 inline-flex items-center gap-2 font-bold text-heading">
+        <span class="leaf-dot bg-lima" aria-hidden="true"></span>
+        Donar víveres
+      </p>
+      <h2 id="donar-titulo" class="type-title-2 text-heading">Qué recibimos</h2>
+      <p class="mt-4 max-w-[56ch] type-lead text-muted">
+        Cada colecta pide algo distinto. Revisa en Instagram cuál está activa y qué hace falta.
+      </p>
+      <div class="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <div class="rounded-leaf border-2 border-heading bg-surface p-6 md:p-8">
+          <h3 class="flex items-center gap-2 type-title-3 text-heading">
+            <Icon name="tabler:circle-check" class="h-7 w-7 text-success" aria-hidden="true" />
+            Sí recibimos
+          </h3>
+          <ul class="mt-5 grid gap-3">
+            {
+              aceptamos.map(({ icon, texto }) => (
+                <li class="flex items-start gap-3">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-soft-lima text-heading">
+                    <Icon name={icon} class="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span class="pt-2">{texto}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="rounded-leaf-alt border-2 border-heading bg-surface p-6 md:p-8">
+          <h3 class="flex items-center gap-2 type-title-3 text-heading">
+            <Icon name="tabler:circle-x" class="h-7 w-7 text-error" aria-hidden="true" />
+            No recibimos
+          </h3>
+          <ul class="mt-5 grid gap-3">
+            {
+              noAceptamos.map((texto) => (
+                <li class="flex items-start gap-3">
+                  <Icon name="tabler:x" class="mt-1 h-5 w-5 shrink-0 text-error" aria-hidden="true" />
+                  {texto}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-6 text-sm text-muted">
+            Si tienes algo que no está en la lista, pregúntanos antes. Así no se desperdicia nada.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="acopio" aria-labelledby="acopio-titulo" class="scroll-mt-[76px] bg-soft-cian">
+    <div class="mx-auto grid max-w-[1296px] gap-10 px-5 py-[72px] md:px-12 lg:grid-cols-2 lg:py-32">
+      <div>
+        <p class="mb-4 inline-flex items-center gap-2 font-bold text-heading">
+          <span class="leaf-dot bg-cian" aria-hidden="true"></span>
+          Centros de acopio
+        </p>
+        <h2 id="acopio-titulo" class="type-title-2 text-heading">Dónde llevar tu donativo</h2>
+        <p class="mt-4 max-w-[52ch] type-lead text-muted">
+          Los puntos cambian en cada colecta: negocios aliados en Culiacán y Navolato que reciben donativos por
+          nosotros. Los anunciamos en cada publicación de Instagram.
+        </p>
+      </div>
+      <div class="self-center rounded-leaf border-2 border-heading bg-surface p-6 md:p-8">
+        <p class="flex items-start gap-3 font-bold text-heading">
+          <Icon name="tabler:map-pin" class="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true" />
+          {isPlaceholder(acopio) ? '[PLACEHOLDER] Centro de acopio permanente' : acopio}
+        </p>
+        <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" class="btn-primary mt-6">
+          Ver la colecta activa en Instagram
+          <Icon name="tabler:brand-instagram" class="h-5 w-5" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="compartir" aria-labelledby="compartir-titulo" class="scroll-mt-[76px]">
+    <div class="mx-auto max-w-[1296px] px-5 py-[72px] md:px-12 lg:py-32">
+      <p class="mb-4 inline-flex items-center gap-2 font-bold text-heading">
+        <span class="leaf-dot bg-naranja" aria-hidden="true"></span>
+        Compartir en redes
+      </p>
+      <h2 id="compartir-titulo" class="type-title-2 text-heading">Compartir también es ayudar</h2>
+      <p class="mt-4 max-w-[56ch] type-lead text-muted">
+        Comparte el sitio con tus amigos, síguenos y pasa las colectas a tus historias. Entre más gente se entere, más
+        ayuda llega.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <ShareSiteButton />
+        <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          <Icon name="tabler:brand-instagram" class="h-5 w-5" aria-hidden="true" />
+          {CONTACT.instagramHandle}
+        </a>
+        <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          <Icon name="tabler:brand-facebook" class="h-5 w-5" aria-hidden="true" />
+          Bio Gea en Facebook
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CallToAction actions={[{ variant: 'primary', ...mainAction }]}>
+    <Fragment slot="title">¿Tienes dudas?</Fragment>
+    <Fragment slot="subtitle">Escríbenos y te decimos cómo puedes ayudar esta semana.</Fragment>
+  </CallToAction>
+</Layout>

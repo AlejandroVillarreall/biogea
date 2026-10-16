@@ -67,7 +67,7 @@ const persistKey = `header-${Array.from(
   <header
     class:list={[
       { sticky: isSticky, relative: !isSticky, dark: isDark },
-      'top-0 z-40 flex-none mx-auto w-full border-b border-gray-50/0 transition-[opacity] ease-in-out',
+      'top-0 z-40 flex-none mx-auto w-full transition-[opacity] ease-in-out',
     ]}
     {...isSticky ? { 'data-aw-sticky-header': true } : {}}
     {...id ? { id } : {}}
@@ -75,7 +75,7 @@ const persistKey = `header-${Array.from(
     <div class="absolute inset-0"></div>
     <div
       class:list={[
-        'relative text-default py-3 px-3 lg:px-6 mx-auto w-full',
+        'relative text-default py-3 px-5 lg:px-12 mx-auto w-full',
         {
           'lg:flex lg:justify-between': position !== 'center',
         },
@@ -83,12 +83,12 @@ const persistKey = `header-${Array.from(
           'lg:grid lg:grid-cols-3 lg:items-center': position === 'center',
         },
         {
-          'max-w-7xl': !isFullWidth,
+          'max-w-[1296px]': !isFullWidth,
         },
       ]}
     >
       <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex justify-between']}>
-        <a class="flex items-center" href={getHomePermalink()}>
+        <a class="flex items-center rounded-lg" href={getHomePermalink()}>
           <Logo />
         </a>
         <div class="flex items-center lg:hidden">
@@ -97,32 +97,29 @@ const persistKey = `header-${Array.from(
       </div>
       <nav
         class="items-center w-full lg:w-auto hidden lg:flex lg:mx-5 text-default overflow-y-auto overflow-x-hidden lg:overflow-visible lg:justify-self-center"
-        aria-label="Main navigation"
+        aria-label="Navegación principal"
       >
         <ul
-          class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto text-xl lg:text-[0.9375rem] tracking-[0.01rem] font-medium lg:justify-center"
+          class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto font-heading text-3xl font-extrabold [font-stretch:90%] lg:font-sans lg:text-base lg:font-semibold lg:[font-stretch:100%] lg:justify-center"
         >
           {
             links.map(({ text, href, links }) => (
               <li class={links?.length ? 'dropdown' : ''}>
                 {links?.length ? (
                   <>
-                    <button
-                      type="button"
-                      class="hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap"
-                    >
+                    <button type="button" class="hover:text-link px-4 py-3 flex items-center whitespace-nowrap">
                       {text}{' '}
                       <Icon
                         name="tabler:chevron-down"
                         class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden lg:inline"
                       />
                     </button>
-                    <ul class="dropdown-menu lg:backdrop-blur-md dark:lg:bg-slate-900 dark:lg:border dark:lg:border-slate-700/50 rounded lg:absolute pl-4 lg:pl-0 lg:hidden font-medium lg:bg-white/90 lg:min-w-[200px] drop-shadow-xl">
+                    <ul class="dropdown-menu rounded-2xl lg:absolute pl-4 lg:pl-0 lg:hidden font-medium lg:bg-surface lg:border-2 lg:border-heading lg:shadow-sticker lg:min-w-[200px]">
                       {links.map(({ text: text2, href: href2 }) => (
                         <li>
                           <a
                             class:list={[
-                              'first:rounded-t last:rounded-b lg:hover:bg-gray-100 hover:text-link dark:hover:text-white dark:hover:bg-gray-700 py-2 px-5 block whitespace-nowrap',
+                              'first:rounded-t-2xl last:rounded-b-2xl lg:hover:bg-soft-lima hover:text-link py-2 px-5 block whitespace-nowrap',
                               { 'aw-link-active': isActive(href2) },
                             ]}
                             href={href2}
@@ -136,7 +133,7 @@ const persistKey = `header-${Array.from(
                 ) : (
                   <a
                     class:list={[
-                      'hover:text-link dark:hover:text-white px-4 py-3 flex items-center whitespace-nowrap',
+                      'nav-pill px-4 py-3 flex items-center whitespace-nowrap',
                       { 'aw-link-active': isActive(href) },
                     ]}
                     href={href}
@@ -157,12 +154,12 @@ const persistKey = `header-${Array.from(
       >
         <div class="items-center flex justify-between w-full lg:w-auto">
           <div class="flex">
-            {showToggleTheme && <ToggleTheme iconClass="w-6 h-6 lg:w-5 lg:h-5 lg:inline-block" />}
+            {showToggleTheme && <ToggleTheme iconClass="w-5 h-5" />}
             {
               showRssFeed && (
                 <a
-                  class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
-                  aria-label="RSS Feed"
+                  class="text-muted hover:text-heading rounded-full w-11 h-11 inline-flex items-center justify-center"
+                  aria-label="Canal RSS"
                   href={getAsset('/rss.xml')}
                 >
                   <Icon name="tabler:rss" class="w-5 h-5" />
@@ -174,7 +171,7 @@ const persistKey = `header-${Array.from(
             actions?.length ? (
               <span class="ml-4 rtl:ml-0 rtl:mr-4">
                 {actions.map((btnProps) => (
-                  <Button {...btnProps} class="ml-2 py-2.5 px-5.5 lg:px-6 font-semibold shadow-none text-sm w-auto" />
+                  <Button {...btnProps} class="ml-2 min-h-11 py-2 px-5 text-[0.9375rem] w-auto" />
                 ))}
               </span>
             ) : (

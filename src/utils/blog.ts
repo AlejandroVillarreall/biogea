@@ -51,9 +51,12 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     excerpt,
     image,
     imageAlt,
+    imagePosition,
     tags: rawTags = [],
     category: rawCategory,
     author,
+    lugar,
+    cifras = [],
     draft = false,
     metadata = {},
   } = data;
@@ -86,10 +89,14 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     excerpt: excerpt,
     image: image,
     imageAlt: imageAlt,
+    imagePosition: imagePosition,
 
     category: category,
     tags: tags,
     author: author,
+
+    lugar: lugar,
+    cifras: cifras,
 
     draft: draft,
 

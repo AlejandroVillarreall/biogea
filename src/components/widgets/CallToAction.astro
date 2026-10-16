@@ -1,7 +1,6 @@
 ---
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import type { CallToAction, Widget } from '~/types';
-import Headline from '~/components/ui/Headline.astro';
 import Button from '~/components/ui/Button.astro';
 
 interface Props extends Widget {
@@ -10,7 +9,7 @@ interface Props extends Widget {
   tagline?: string;
   callToAction?: CallToAction;
   actions?: string | CallToAction[];
-  /** `card` (boxed, centred) or `banner` (full-width band on the primary colour). */
+  /** `card`: bloque tinta con letra gigante (llamado final). `banner`: franja lima con sombra sticker. */
   layout?: 'card' | 'banner';
 }
 
@@ -26,46 +25,51 @@ const {
   classes = {},
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
+
+const isCard = layout === 'card';
 ---
 
-<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+<WidgetWrapper id={id} isDark={isDark} containerClass={classes?.container as string} bg={bg}>
   <div
     class:list={[
-      'text-center',
-      layout === 'banner'
-        ? 'mx-auto rounded-2xl bg-primary px-6 py-12 md:py-16 text-white'
-        : 'max-w-3xl mx-auto p-6 rounded-md shadow-xl dark:shadow-none dark:border dark:border-slate-600',
+      'grid items-end gap-8 rounded-leaf border-2 p-7 md:p-12 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:p-16',
+      isCard
+        ? 'cta-card dark border-tinta bg-tinta text-default'
+        : 'border-tinta bg-lima text-tinta shadow-[8px_8px_0_0_#14170f]',
     ]}
   >
-    <Headline
-      title={title}
-      subtitle={subtitle}
-      tagline={tagline}
-      classes={{
-        container: 'mb-0 md:mb-0',
-        title: `text-4xl md:text-4xl font-bold tracking-tighter mb-4 font-heading ${layout === 'banner' ? 'text-white' : ''}`,
-        subtitle: layout === 'banner' ? 'text-xl text-white' : 'text-xl text-muted dark:text-slate-400',
-        ...((classes?.headline as Record<string, string>) ?? {}),
-      }}
-    />
+    <div>
+      {
+        tagline && (
+          <p class="mb-4 inline-flex items-center gap-2 font-bold">
+            <span class:list={['leaf-dot', isCard ? 'bg-lima' : 'bg-tinta']} aria-hidden="true" />
+            <span set:html={tagline} />
+          </p>
+        )
+      }
+      {title && <h2 class:list={['type-title-1', isCard ? 'text-heading' : 'text-tinta']} set:html={title} />}
+      {
+        subtitle && (
+          <p class:list={['mt-5 max-w-[48ch] type-lead', isCard ? 'text-muted' : 'text-tinta']} set:html={subtitle} />
+        )
+      }
+    </div>
     {
       actions && (
-        <div class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 mt-6">
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
           {Array.isArray(actions) ? (
             actions.map((action) => (
-              <div class="flex w-full sm:w-auto">
-                <Button
-                  {...(action || {})}
-                  class:list={[
-                    'w-full sm:mb-0 whitespace-nowrap',
-                    layout === 'banner' && action?.variant === 'primary'
-                      ? 'bg-white text-primary border-white hover:bg-white/90 hover:border-white/90 hover:text-primary dark:bg-white dark:text-primary dark:border-white'
-                      : layout === 'banner'
-                        ? 'text-white border-white/70 hover:bg-white/10 hover:border-white hover:text-white dark:text-white dark:border-white/70'
-                        : '',
-                  ]}
-                />
-              </div>
+              <Button
+                {...(action || {})}
+                class:list={[
+                  'w-full sm:w-auto',
+                  !isCard && action?.variant === 'primary'
+                    ? 'border-tinta bg-tinta text-papel hover:shadow-[4px_4px_0_0_#fbfaf4]'
+                    : !isCard
+                      ? 'border-tinta text-tinta hover:bg-papel hover:shadow-[4px_4px_0_0_#14170f]'
+                      : '',
+                ]}
+              />
             ))
           ) : (
             <Fragment set:html={actions} />

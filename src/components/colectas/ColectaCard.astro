@@ -1,0 +1,84 @@
+---
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import type { Post } from '~/types';
+import { getPermalink } from '~/utils/permalinks';
+import { findImage } from '~/utils/images';
+import { formatFecha, getCausa, getCover } from '~/utils/colectas';
+
+export interface Props {
+  post: Post;
+  /** Nivel del título (h2 en listados, h3 dentro de una sección). */
+  headingLevel?: 'h2' | 'h3';
+  loading?: 'eager' | 'lazy';
+}
+
+// Tarjeta de colecta (docs/design-system.md §6.2): toda la tarjeta es un enlace,
+// foto 4:3 con la etiqueta sticker de la causa, fecha y lugar, título y cifras.
+// Si la colecta no tiene cifras, ese bloque no se muestra.
+const { post, headingLevel = 'h2', loading = 'lazy' } = Astro.props;
+const Heading = headingLevel;
+const causa = post.category ? getCausa(post.category.title) : undefined;
+const cover = getCover(post.slug, (await findImage(post.image)) ?? undefined);
+const href = getPermalink(post.permalink, 'post');
+---
+
+<a
+  href={href}
+  class="group flex h-full flex-col overflow-hidden rounded-leaf border-[1.5px] border-line bg-surface text-default shadow-soft transition-[transform,box-shadow,border-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:border-heading hover:shadow-sticker focus-visible:-translate-x-0.5 focus-visible:-translate-y-0.5 focus-visible:shadow-sticker"
+>
+  <div class="relative aspect-[4/3] overflow-hidden bg-soft-lima">
+    {
+      cover ? (
+        <Image
+          src={cover}
+          alt={post.imageAlt ?? ''}
+          width={640}
+          widths={[400, 640, 900]}
+          sizes="(max-width: 699px) 100vw, (max-width: 1023px) 50vw, 400px"
+          class="h-full w-full object-cover [filter:saturate(1.08)_contrast(1.04)]"
+          layout="cover"
+          style={post.imagePosition ? `object-position:${post.imagePosition}` : undefined}
+          loading={loading}
+          format="webp"
+        />
+      ) : (
+        <div class="flex h-full items-center justify-center text-heading/40" aria-hidden="true">
+          <Icon name={causa?.icon ?? 'tabler:photo'} class="h-20 w-20" />
+        </div>
+      )
+    }
+    {
+      causa && (
+        <span class:list={['sticker absolute top-4 left-4', causa.toneClass]}>
+          <Icon name={causa.icon} class="h-4 w-4" aria-hidden="true" />
+          {causa.title}
+        </span>
+      )
+    }
+  </div>
+  <div class="flex flex-1 flex-col gap-2.5 p-5 md:p-7">
+    <p class="text-sm font-medium text-muted">
+      <time datetime={post.publishDate.toISOString()}>{formatFecha(post.publishDate)}</time>
+      {post.lugar && <span>, {post.lugar}</span>}
+    </p>
+    <Heading class="type-title-3 text-heading">{post.title}</Heading>
+    {
+      post.cifras && post.cifras.length > 0 && (
+        <ul class="mt-1 flex flex-wrap gap-2">
+          {post.cifras.map((cifra) => (
+            <li class="rounded-full bg-soft-lima px-3 py-1 text-sm font-bold text-heading">{cifra}</li>
+          ))}
+        </ul>
+      )
+    }
+    <span class="mt-auto inline-flex items-center gap-1.5 pt-3 font-bold text-link">
+      Ver colecta
+      <Icon
+        name="tabler:arrow-right"
+        class="h-5 w-5 transition-transform duration-150 group-hover:translate-x-1"
+        aria-hidden="true"
+      />
+    </span>
+  </div>
+</a>

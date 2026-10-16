@@ -1,48 +1,88 @@
 ---
-// Font family is provided by Astro's native Fonts API (see `fonts` in
-// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
-// To switch typefaces, change the `fonts` entry and repoint `--aw-font-*` below.
+// Tokens de Bio Gea (ver docs/design-system.md). Las fuentes vienen del Fonts
+// API de Astro (`fonts` en astro.config.ts y <Font /> en Layout.astro).
+// Los colores de marca fijos (lima, cian, naranja, azul, tinta, papel) están en
+// tailwind.css porque no cambian con el modo oscuro.
 ---
 
 <style is:inline>
   :root {
-    --aw-font-sans: var(--font-inter);
-    --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
+    --aw-font-sans: var(--font-figtree);
+    --aw-font-serif: var(--font-figtree);
+    --aw-font-heading: var(--font-archivo);
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    /* Versiones de texto de las tres hojas (pasan AA sobre papel). */
+    --aw-color-primary: #3d6b12;
+    --aw-color-secondary: #135a94;
+    --aw-color-accent: #a84e06;
+    --aw-color-link: #3d6b12;
 
-    --aw-color-text-heading: rgb(0 0 0);
-    --aw-color-text-default: rgb(16 16 16);
-    --aw-color-text-muted: rgb(16 16 16 / 66%);
-    --aw-color-bg-page: rgb(255 255 255);
+    --aw-color-text-heading: #14170f;
+    --aw-color-text-default: #14170f;
+    --aw-color-text-muted: #4b5243;
+    --aw-color-bg-page: #fbfaf4;
+    --aw-color-bg-page-dark: #14170f;
 
-    --aw-color-bg-page-dark: rgb(8 9 10);
+    --aw-color-bg-card: #ffffff;
+    --aw-color-bg-soft-lima: #eef6e1;
+    --aw-color-bg-soft-cian: #e3f5fb;
+    --aw-color-bg-soft-naranja: #fef0de;
+    --aw-color-border: #e2e0d5;
+
+    --aw-color-success: #2f6e14;
+    --aw-color-warning: #9a4a04;
+    --aw-color-error: #b42318;
+    --aw-color-info: #1a63a3;
+    --aw-color-focus: #135a94;
+    --aw-color-alert-success: #eaf3e3;
+    --aw-color-alert-warning: #fcf1e4;
+    --aw-color-alert-error: #fbeae8;
+    --aw-color-alert-info: #e7f0f8;
+
+    --aw-radius-leaf: 32px 8px 32px 8px;
+    --aw-radius-leaf-alt: 8px 32px 8px 32px;
 
     ::selection {
-      background-color: lavender;
+      background-color: #8dc63f;
+      color: #14170f;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --aw-radius-leaf: 48px 12px 48px 12px;
+      --aw-radius-leaf-alt: 12px 48px 12px 48px;
     }
   }
 
   .dark {
-    --aw-font-sans: var(--font-inter);
-    --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
+    --aw-color-primary: #a6d86a;
+    --aw-color-secondary: #6cc3ec;
+    --aw-color-accent: #f9ae57;
+    --aw-color-link: #a6d86a;
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-text-heading: #f1f0e6;
+    --aw-color-text-default: #f1f0e6;
+    --aw-color-text-muted: #b5baa8;
+    --aw-color-bg-page: #12140e;
+    --aw-color-bg-page-dark: #0a0b07;
 
-    --aw-color-text-heading: rgb(247, 248, 248);
-    --aw-color-text-default: rgb(229 236 246);
-    --aw-color-text-muted: rgb(229 236 246 / 66%);
-    --aw-color-bg-page: rgb(8 9 10);
+    --aw-color-bg-card: #1c1f17;
+    --aw-color-bg-soft-lima: #18210f;
+    --aw-color-bg-soft-cian: #0e1f26;
+    --aw-color-bg-soft-naranja: #261a0c;
+    --aw-color-border: #33382b;
 
-    ::selection {
-      background-color: black;
-      color: snow;
-    }
+    --aw-color-success: #86c95f;
+    --aw-color-warning: #f2a851;
+    --aw-color-error: #f4796c;
+    --aw-color-info: #6fb0e8;
+    --aw-color-focus: #6cc3ec;
+    --aw-color-alert-success: #202a18;
+    --aw-color-alert-warning: #2d2616;
+    --aw-color-alert-error: #2d2019;
+    --aw-color-alert-info: #1d2728;
+
+    color-scheme: dark;
   }
 </style>

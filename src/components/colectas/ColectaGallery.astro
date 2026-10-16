@@ -1,0 +1,141 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import Image from '~/components/common/Image.astro';
+import { getGallery } from '~/utils/colectas';
+
+export interface Props {
+  slug: string;
+  title: string;
+  /** Portada de la colecta: se muestra primero en la galería. */
+  cover?: ImageMetadata | string;
+}
+
+// Galería automática de la colecta: muestra todas las fotos de su carpeta
+// (src/assets/images/colectas/<slug>/), con la portada primero y las demás por
+// nombre de archivo. Al tocar una foto se abre en grande en un visor con flechas;
+// sin JavaScript, el enlace abre la foto directamente.
+const { slug, title, cover } = Astro.props;
+const coverSrc = typeof cover === 'string' ? cover : cover?.src;
+const ordered = getGallery(slug).sort((a, b) => Number(b.src.src === coverSrc) - Number(a.src.src === coverSrc));
+const photos = await Promise.all(
+  ordered.map(async ({ src, file }, index) => ({
+    src,
+    file,
+    full: (await getImage({ src, width: Math.min(src.width, 1600), format: 'webp' })).src,
+    alt: `Foto ${index + 1} de ${title}`,
+  }))
+);
+---
+
+{
+  photos.length > 0 && (
+    <section aria-labelledby="galeria-titulo" class="mx-auto max-w-[1296px] px-5 pb-20 md:px-12 lg:pb-28">
+      <h2 id="galeria-titulo" class="mb-8 type-title-2 text-heading">
+        Galería <span class="font-sans text-lg font-medium tracking-normal text-muted">{photos.length} fotos</span>
+      </h2>
+      <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+        {photos.map((photo, index) => (
+          <li>
+            <a
+              href={photo.full}
+              class:list={[
+                'block aspect-[3/2] overflow-hidden border-2 border-heading transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-sticker',
+                index % 2 ? 'rounded-leaf-alt' : 'rounded-leaf',
+              ]}
+              data-gallery-item={index}
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={600}
+                height={400}
+                widths={[300, 600, 900]}
+                sizes="(max-width: 767px) 50vw, 400px"
+                class="h-full w-full object-cover"
+                layout="cover"
+                format="webp"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <dialog
+        data-gallery-dialog
+        class="m-auto max-h-[100dvh] max-w-[100vw] bg-transparent p-0 backdrop:bg-tinta/90"
+        aria-label={`Galería de ${title}`}
+      >
+        <div class="relative flex h-[100dvh] w-[100vw] items-center justify-center p-4 md:p-12">
+          <img data-gallery-image alt="" class="max-h-full max-w-full rounded-2xl object-contain" />
+          <p
+            data-gallery-counter
+            class="absolute top-4 left-4 rounded-full bg-papel px-3 py-1 text-sm font-bold text-tinta"
+          />
+          <button
+            type="button"
+            data-gallery-close
+            class="absolute top-3 right-3 inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-tinta bg-papel text-2xl font-bold text-tinta"
+            aria-label="Cerrar galería"
+          >
+            &times;
+          </button>
+          <button
+            type="button"
+            data-gallery-prev
+            class="absolute left-3 inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-tinta bg-lima text-2xl font-bold text-tinta"
+            aria-label="Foto anterior"
+          >
+            &larr;
+          </button>
+          <button
+            type="button"
+            data-gallery-next
+            class="absolute right-3 inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-tinta bg-lima text-2xl font-bold text-tinta"
+            aria-label="Foto siguiente"
+          >
+            &rarr;
+          </button>
+        </div>
+      </dialog>
+    </section>
+  )
+}
+
+<script>
+  // Visor de la galería: abre la foto en grande, flechas y teclado (← → Esc).
+  const setup = () => {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-gallery-dialog]');
+    const items = [...document.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]')];
+    if (!dialog || !items.length) return;
+    const image = dialog.querySelector<HTMLImageElement>('[data-gallery-image]')!;
+    const counter = dialog.querySelector<HTMLElement>('[data-gallery-counter]')!;
+    let current = 0;
+    const show = (index: number) => {
+      current = (index + items.length) % items.length;
+      const item = items[current];
+      image.src = item.href;
+      image.alt = item.querySelector('img')?.alt ?? '';
+      counter.textContent = `${current + 1} / ${items.length}`;
+    };
+    items.forEach((item, index) =>
+      item.addEventListener('click', (event) => {
+        event.preventDefault();
+        show(index);
+        dialog.showModal();
+      })
+    );
+    dialog.querySelector('[data-gallery-prev]')?.addEventListener('click', () => show(current - 1));
+    dialog.querySelector('[data-gallery-next]')?.addEventListener('click', () => show(current + 1));
+    dialog.querySelector('[data-gallery-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || event.target === dialog.firstElementChild) dialog.close();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    dialog.addEventListener('close', () => items[current]?.focus());
+  };
+  document.addEventListener('astro:page-load', setup);
+</script>

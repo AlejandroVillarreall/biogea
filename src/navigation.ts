@@ -1,168 +1,59 @@
-import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
+import { getPermalink, getBlogPermalink } from './utils/permalinks';
+
+// Datos oficiales de Bio Gea (prompt-bio-gea.md). Cámbialos solo aquí.
+export const CONTACT = {
+  email: 'biogea.oficial@gmail.com',
+  instagram: 'https://instagram.com/biogeaac',
+  instagramHandle: '@biogeaac',
+  facebook: 'https://www.facebook.com/biogeaorg',
+  whatsapp: '667 506 0299',
+  location: '[DIRECCIÓN O ZONA]',
+};
+
+/**
+ * Clave de Web3Forms para el formulario de Contacto. Hoy es la del correo
+ * personal; al entregar el sitio se cambia por una generada con
+ * biogea.oficial@gmail.com en https://web3forms.com (gratis, solo pide el correo).
+ */
+export const WEB3FORMS_ACCESS_KEY = '[WEB3FORMS_ACCESS_KEY]';
+
+/** true si el dato todavía es un marcador como "[NÚMERO]" (no se muestra como enlace). */
+export const isPlaceholder = (value: string) => /^\[.*\]$/.test(value.trim());
+
+/** Enlace de WhatsApp a partir del número. Un número de 10 dígitos se toma como de México (+52). */
+export const whatsappHref = (text = '') => {
+  if (isPlaceholder(CONTACT.whatsapp)) return undefined;
+  const digits = CONTACT.whatsapp.replace(/\D/g, '');
+  const international = digits.length === 10 ? `52${digits}` : digits;
+  return `https://wa.me/${international}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+};
 
 export const headerData = {
   links: [
-    {
-      text: 'Homes',
-      links: [
-        {
-          text: 'SaaS',
-          href: getPermalink('/homes/saas'),
-        },
-        {
-          text: 'Startup',
-          href: getPermalink('/homes/startup'),
-        },
-        {
-          text: 'Mobile App',
-          href: getPermalink('/homes/mobile-app'),
-        },
-        {
-          text: 'Personal',
-          href: getPermalink('/homes/personal'),
-        },
-      ],
-    },
-    {
-      text: 'Pages',
-      links: [
-        {
-          text: 'Features (Anchor Link)',
-          href: getPermalink('/#features'),
-        },
-        {
-          text: 'Services',
-          href: getPermalink('/services'),
-        },
-        {
-          text: 'Pricing',
-          href: getPermalink('/pricing'),
-        },
-        {
-          text: 'About us',
-          href: getPermalink('/about'),
-        },
-        {
-          text: 'Contact',
-          href: getPermalink('/contact'),
-        },
-        {
-          text: 'Terms',
-          href: getPermalink('/terms'),
-        },
-        {
-          text: 'Privacy policy',
-          href: getPermalink('/privacy'),
-        },
-      ],
-    },
-    {
-      text: 'Landing',
-      links: [
-        {
-          text: 'Lead Generation',
-          href: getPermalink('/landing/lead-generation'),
-        },
-        {
-          text: 'Long-form Sales',
-          href: getPermalink('/landing/sales'),
-        },
-        {
-          text: 'Click-Through',
-          href: getPermalink('/landing/click-through'),
-        },
-        {
-          text: 'Product Details (or Services)',
-          href: getPermalink('/landing/product'),
-        },
-        {
-          text: 'Coming Soon or Pre-Launch',
-          href: getPermalink('/landing/pre-launch'),
-        },
-        {
-          text: 'Subscription',
-          href: getPermalink('/landing/subscription'),
-        },
-      ],
-    },
-    {
-      text: 'Blog',
-      links: [
-        {
-          text: 'Blog List',
-          href: getBlogPermalink(),
-        },
-        {
-          text: 'Article',
-          href: getPermalink('get-started-website-with-astro-tailwind-css', 'post'),
-        },
-        {
-          text: 'Article (with MDX)',
-          href: getPermalink('markdown-elements-demo-post', 'post'),
-        },
-        {
-          text: 'Category Page',
-          href: getPermalink('tutorials', 'category'),
-        },
-        {
-          text: 'Tag Page',
-          href: getPermalink('astro', 'tag'),
-        },
-      ],
-    },
+    { text: 'Colectas', href: getBlogPermalink() },
+    { text: 'Cómo ayudar', href: getPermalink('/como-ayudar') },
+    { text: 'Nosotros', href: getPermalink('/about') },
+    { text: 'Contacto', href: getPermalink('/contact') },
   ],
-  actions: [{ text: 'Download', href: 'https://github.com/arthelokyo/astrowind', target: '_blank' }],
+  actions: [{ variant: 'primary' as const, text: 'Quiero ayudar', href: getPermalink('/como-ayudar') }],
 };
 
 export const footerData = {
   links: [
     {
-      title: 'Product',
+      title: 'Bio Gea',
       links: [
-        { text: 'Features', href: getPermalink('/#features') },
-        { text: 'Pricing', href: getPermalink('/pricing') },
-        { text: 'Services', href: getPermalink('/services') },
-        { text: 'Blog', href: getBlogPermalink() },
-      ],
-    },
-    {
-      title: 'Demos',
-      links: [
-        { text: 'SaaS', href: getPermalink('/homes/saas') },
-        { text: 'Startup', href: getPermalink('/homes/startup') },
-        { text: 'Mobile App', href: getPermalink('/homes/mobile-app') },
-        { text: 'Personal', href: getPermalink('/homes/personal') },
-        { text: 'Landing pages', href: getPermalink('/landing/lead-generation') },
-      ],
-    },
-    {
-      title: 'Resources',
-      links: [
-        { text: 'Documentation', href: 'https://github.com/arthelokyo/astrowind#readme' },
-        { text: 'Skills for AI agents', href: 'https://github.com/arthelokyo/astrowind/tree/main/.agents/skills' },
-        { text: 'Releases', href: 'https://github.com/arthelokyo/astrowind/releases' },
-        { text: 'Discussions', href: 'https://github.com/arthelokyo/astrowind/discussions' },
-      ],
-    },
-    {
-      title: 'Company',
-      links: [
-        { text: 'About', href: getPermalink('/about') },
-        { text: 'Contact', href: getPermalink('/contact') },
-        { text: 'Report an issue', href: 'https://github.com/arthelokyo/astrowind/issues' },
-        { text: 'License', href: 'https://github.com/arthelokyo/astrowind/blob/main/LICENSE.md' },
+        { text: 'Colectas', href: getBlogPermalink() },
+        { text: 'Cómo ayudar', href: getPermalink('/como-ayudar') },
+        { text: 'Nosotros', href: getPermalink('/about') },
+        { text: 'Contacto', href: getPermalink('/contact') },
       ],
     },
   ],
-  secondaryLinks: [
-    { text: 'Terms', href: getPermalink('/terms') },
-    { text: 'Privacy Policy', href: getPermalink('/privacy') },
-  ],
+  secondaryLinks: [{ text: 'Aviso de privacidad', href: getPermalink('/privacy') }],
   socialLinks: [
-    { ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') },
-    { ariaLabel: 'Github', icon: 'tabler:brand-github', href: 'https://github.com/arthelokyo/astrowind' },
+    { ariaLabel: 'Instagram de Bio Gea', icon: 'tabler:brand-instagram', href: CONTACT.instagram },
+    { ariaLabel: 'Facebook de Bio Gea', icon: 'tabler:brand-facebook', href: CONTACT.facebook },
   ],
-  footNote: `
-    Made by <a class="text-blue-600 underline dark:text-muted" href="https://arthelokyo.com"> Arthelokyo</a> · All rights reserved.
-  `,
+  footNote: '',
 };

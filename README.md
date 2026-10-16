@@ -1,317 +1,114 @@
-# 🚀 AstroWind
+# Bio Gea Asociación Civil · sitio web
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/lighthouse-dark.svg">
-  <img src=".github/assets/lighthouse-light.svg" align="right" alt="Lighthouse scores: Performance 100, Accessibility 100, Best Practices 100, SEO 100" width="100" height="358">
-</picture>
+Sitio de [Bio Gea Asociación Civil](https://instagram.com/biogeaac), asociación de Culiacán, Sinaloa, que desde 2013 trabaja por la paz con colectas con causa, divulgación científica y talento local.
 
-🌟 _Most *starred* & *forked* Astro theme in 2022, 2023, 2024 & 2025_. 🌟
+Hecho con [Astro](https://astro.build) y [Tailwind CSS](https://tailwindcss.com) sobre la plantilla [AstroWind](https://github.com/arthelokyo/astrowind) (licencia MIT, ver `LICENSE.md`). Es 100 % estático: no tiene base de datos, tienda ni pagos.
 
-**AstroWind** is a free and open-source template to make your website using **[Astro v7](https://astro.build/) + [Tailwind CSS v4](https://tailwindcss.com/)**. Ready to start a new project and designed taking into account web best practices.
+| Página | Archivo |
+| --- | --- |
+| Inicio | `src/pages/index.astro` |
+| Colectas (listado, filtro por causa y cada colecta) | `src/pages/[...blog]/` + `src/data/post/` |
+| Cómo ayudar | `src/pages/como-ayudar.astro` |
+| Nosotros | `src/pages/about.astro` |
+| Contacto | `src/pages/contact.astro` |
+| Aviso de privacidad | `src/pages/privacy.md` |
 
-- ✅ **Production-ready** scores in **PageSpeed Insights** reports.
-- ✅ **30+ page-section widgets** (heroes, features, bento, tabs, pricing with comparison table, FAQ accordion, testimonials, team, timeline, gallery, projects, countdown, newsletter…) typed and composable.
-- ✅ Integration with **Tailwind CSS v4** supporting **Dark mode** and **_RTL_**.
-- ✅ **Fast and SEO friendly blog** with automatic **RSS feed**, **MDX** support, **Categories & Tags**, **Social Share**, ...
-- ✅ **Image Optimization** (using new **Astro Assets** and **Unpic** for Universal image CDN).
-- ✅ Generation of **project sitemap** based on your routes.
-- ✅ **Open Graph tags** for social media sharing.
-- ✅ **Analytics** built-in Google Analytics integration.
-- ✅ **shadcn/ui-compatible design tokens** (`bg-background`, `text-foreground`, `border-border`…) derived from the theme variables.
-- ✅ **AI-ready**: `AGENTS.md` and step-by-step skills in `.agents/skills/` for Claude Code, Codex, Cursor and similar tools.
+Más documentación en `docs/`: sistema de diseño (`design-system.md`), fotos (`fotos.md`) y plantilla para mandar colectas (`plantilla-colecta.md`).
 
-<br>
+## Para trabajar en tu computadora
 
-![AstroWind Theme Screenshot](https://raw.githubusercontent.com/arthelokyo/.github/main/resources/astrowind/screenshot-astrowind-readme-def-v1.png)
+Necesitas [Node.js](https://nodejs.org) 22 o más reciente.
 
-[![arthelokyo](https://custom-icon-badges.demolab.com/badge/made%20by%20-arthelokyo-556bf2?style=flat-square&logo=arthelokyo&logoColor=white&labelColor=101827)](https://arthelokyo.com)
-[![License](https://img.shields.io/github/license/arthelokyo/astrowind?style=flat-square&color=dddddd&labelColor=000000)](https://github.com/arthelokyo/astrowind/blob/main/LICENSE.md)
-[![Maintained](https://img.shields.io/badge/maintained%3F-yes-brightgreen.svg?style=flat-square)](https://github.com/arthelokyo)
-[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat-square)](https://github.com/arthelokyo/astrowind#contributing)
-[![Known Vulnerabilities](https://snyk.io/test/github/arthelokyo/astrowind/badge.svg?style=flat-square)](https://snyk.io/test/github/arthelokyo/astrowind)
-[![Stars](https://img.shields.io/github/stars/arthelokyo/astrowind.svg?style=social&label=stars&maxAge=86400&color=ff69b4)](https://github.com/arthelokyo/astrowind)
-[![Forks](https://img.shields.io/github/forks/arthelokyo/astrowind.svg?style=social&label=forks&maxAge=86400&color=ff69b4)](https://github.com/arthelokyo/astrowind)
-
-<br>
-
-<details open>
-<summary>Table of Contents</summary>
-
-- [Demo](#demo)
-- [TL;DR](#tldr)
-- [Getting started](#getting-started)
-  - [Project structure](#project-structure)
-  - [Commands](#commands)
-  - [Configuration](#configuration)
-  - [Deploy](#deploy)
-- [FAQ](#faq)
-- [Contributing](#contributing)
-- [Acknowledgements](#acknowledgements)
-- [License](#license)
-
-</details>
-
-<br>
-
-## Demo
-
-📌 [https://astrowind.vercel.app/](https://astrowind.vercel.app/)
-
-<br>
-
-## TL;DR
-
-```shell
-npm create astro@latest -- --template arthelokyo/astrowind
+```bash
+npm install        # solo la primera vez
+npm run dev        # abre el sitio en http://localhost:4321 y se actualiza solo al guardar
+npm run build      # genera el sitio final en la carpeta dist/
+npm run preview    # muestra lo que quedó en dist/
 ```
 
-## Getting started
+---
 
-**AstroWind** tries to give you quick access to creating a website using [Astro v7](https://astro.build/) + [Tailwind CSS v4](https://tailwindcss.com/). It's a free theme which focuses on simplicity, good practices and high performance.
+## a) Cómo agregar una nueva colecta en 5 pasos
 
-Very little vanilla javascript is used only to provide basic functionality so that each developer decides which framework (React, Vue, Svelte, Solid JS...) to use and how to approach their goals.
+No hace falta saber programar. Solo vas a copiar fotos y escribir un archivo de texto.
 
-> **Note:** Requires **Node.js >= 22.22.3** (see `.nvmrc`). The template currently uses `output: 'static'`, but the blog only works with `prerender = true`.
+**1. Elige un nombre corto** para la colecta, en minúsculas, sin espacios ni acentos, con guiones. Por ejemplo: `despensas-colonia-centro`. Ese nombre será su dirección: `biogea.pages.dev/colectas/despensas-colonia-centro`.
 
-### Project structure
+**2. Crea la carpeta de fotos** con ese mismo nombre dentro de `src/assets/images/colectas/` y copia ahí todas las fotos de la colecta (JPG, PNG o WebP, tal cual salen del celular). Todas aparecen solas en la galería.
 
-Inside **AstroWind** template, you'll see the following folders and files:
+**3. Copia una colecta existente** de `src/data/post/` (por ejemplo `tardes-de-ayuda-6.md`) y renómbrala con el mismo nombre del paso 1: `despensas-colonia-centro.md`.
 
-```
-/
-├── .agents/
-│   └── skills/
-├── AGENTS.md
-├── public/
-│   ├── _headers
-│   └── robots.txt
-├── src/
-│   ├── assets/
-│   │   ├── favicons/
-│   │   ├── images/
-│   │   └── styles/
-│   │       ├── shadcn.css
-│   │       └── tailwind.css
-│   ├── components/
-│   │   ├── blog/
-│   │   ├── common/
-│   │   ├── ui/
-│   │   ├── widgets/
-│   │   │   ├── Header.astro
-│   │   │   └── ...
-│   │   ├── CustomStyles.astro
-│   │   ├── Favicons.astro
-│   │   └── Logo.astro
-│   ├── content.config.ts
-│   ├── data/
-│   │   └── post/
-│   │       ├── post-slug-1.md
-│   │       ├── post-slug-2.mdx
-│   │       └── ...
-│   ├── layouts/
-│   │   ├── Layout.astro
-│   │   ├── MarkdownLayout.astro
-│   │   └── PageLayout.astro
-│   ├── pages/
-│   │   ├── [...blog]/
-│   │   │   ├── [category]/
-│   │   │   ├── [tag]/
-│   │   │   ├── [...page].astro
-│   │   │   └── index.astro
-│   │   ├── index.astro
-│   │   ├── 404.astro
-│   │   ├-- rss.xml.ts
-│   │   └── ...
-│   ├── utils/
-│   ├── config.yaml
-│   └── navigation.ts
-├── package.json
-├── astro.config.ts
-└── ...
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory if they do not require any transformation or in the `assets/` directory if they are imported directly.
-
-[![Edit AstroWind on CodeSandbox](https://codesandbox.io/static/img/play-codesandbox.svg)](https://githubbox.com/arthelokyo/astrowind/tree/main) [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/arthelokyo/astrowind)
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file `README.md`. Update `src/config.yaml` and contents. Have fun!
-
-<br>
-
-### Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command             | Action                                             |
-| :------------------ | :------------------------------------------------- |
-| `npm install`       | Installs dependencies                              |
-| `npm run dev`       | Starts local dev server at `localhost:4321`        |
-| `npm run build`     | Build your production site to `./dist/`            |
-| `npm run preview`   | Preview your build locally, before deploying       |
-| `npm run check`     | Check your project for errors                      |
-| `npm run fix`       | Run Eslint and format codes with Prettier          |
-| `npm run astro ...` | Run CLI commands like `astro add`, `astro preview` |
-
-<br>
-
-### Configuration
-
-Basic configuration file: `./src/config.yaml`
+**4. Cambia los datos de arriba** (entre las dos líneas `---`) y el texto de abajo:
 
 ```yaml
-site:
-  name: 'Example'
-  site: 'https://example.com'
-  base: '/' # Change this if you need to deploy to Github Pages, for example
-  trailingSlash: false # Generate permalinks with or without "/" at the end
+---
+title: Despensas para la colonia Centro      # título que se ve en la tarjeta
+publishDate: 2026-11-15                      # fecha: año-mes-día
+category: Despensas                          # causa (es la que se usa para filtrar)
+lugar: Colonia Centro, Culiacán
+cifras:                                      # solo datos reales; si no hay, borra estas líneas
+  - 80 despensas
+  - 80 familias
+excerpt: Frase corta que resume la colecta.
+image: ~/assets/images/colectas/despensas-colonia-centro/foto1.jpg   # portada
+imageAlt: Qué se ve en la foto, para personas con lector de pantalla
+imagePosition: center                        # opcional: top, bottom o center 30%
+---
 
-  googleSiteVerificationId: false # Or some value,
-
-# Default SEO metadata
-metadata:
-  title:
-    default: 'Example'
-    template: '%s — Example'
-  description: 'This is the default meta description of Example website'
-  robots:
-    index: true
-    follow: true
-  openGraph:
-    site_name: 'Example'
-    images:
-      - url: '~/assets/images/default.png'
-        width: 1200
-        height: 628
-    type: website
-  twitter:
-    handle: '@twitter_user'
-    site: '@twitter_user'
-    cardType: summary_large_image
-
-i18n:
-  language: en
-  textDirection: ltr
-
-apps:
-  blog:
-    isEnabled: true # If the blog will be enabled
-    postsPerPage: 6 # Number of posts per page
-
-    post:
-      isEnabled: true
-      permalink: '/blog/%slug%' # Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
-      robots:
-        index: true
-
-    list:
-      isEnabled: true
-      pathname: 'blog' # Blog main path, you can change this to "articles" (/articles)
-      robots:
-        index: true
-
-    category:
-      isEnabled: true
-      pathname: 'category' # Category main path /category/some-category, you can change this to "group" (/group/some-category)
-      robots:
-        index: true
-
-    tag:
-      isEnabled: true
-      pathname: 'tag' # Tag main path /tag/some-tag, you can change this to "topics" (/topics/some-category)
-      robots:
-        index: false
-
-    isRelatedPostsEnabled: true # If a widget with related posts is to be displayed below each post
-    relatedPostsCount: 4 # Number of related posts to display
-
-analytics:
-  vendors:
-    googleAnalytics:
-      id: null # or "G-XXXXXXXXXX"
-
-ui:
-  theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
+Aquí va el texto de la colecta. Para poner algo en **negritas**, enciérralo entre dos asteriscos.
 ```
 
-<br>
+Causas que ya tienen ícono y color: Despensas, Útiles escolares, Comidas en hospitales, Comida y ropa, Ropa, Animales, Tercera edad, Juguetes, Niñas y niños, Emergencia, Talento local y Divulgación.
 
-#### Customize Design
+**5. Revisa y publica.** Corre `npm run dev` para verla, y cuando esté bien sube los cambios a GitHub. Si el sitio está conectado a Cloudflare Pages (siguiente sección), se publica solo en un par de minutos.
 
-With Tailwind CSS v4, all configuration is CSS-first. To customize Font families, Colors or more Elements refer to the following files:
+> Para agregar fotos a una colecta que ya existe, basta con copiarlas a su carpeta (paso 2). Para cambiar el bloque "Próxima colecta" del inicio, edita `src/data/proxima-colecta.ts`.
 
-- `src/components/CustomStyles.astro` — CSS variables for colors and fonts
-- `src/assets/styles/tailwind.css` — Tailwind theme tokens (`@theme`), custom utilities (`@utility`), and plugins
-- `src/assets/styles/shadcn.css` — shadcn/ui-compatible variables (`--background`, `--border`, `--ring`…) derived from the theme, so shadcn-style components pick up your colors
+---
 
-### Deploy
+## b) Cómo publicar en Cloudflare Pages
 
-#### Deploy to production (manual)
+Es gratis y el sitio queda en `https://biogea.pages.dev`.
 
-You can create an optimized production build with:
+1. Sube el proyecto a GitHub (ya está en `github.com/AlejandroVillarreall/biogea`).
+2. Entra a [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → pestaña **Pages** → **Connect to Git**, y elige el repositorio `biogea`.
+3. Configura así:
 
-```shell
-npm run build
-```
+   | Campo | Valor |
+   | --- | --- |
+   | Project name | `biogea` |
+   | Production branch | `main` |
+   | Framework preset | `Astro` |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
 
-Now, your website is ready to be deployed. All generated files are located at
-`dist` folder, which you can deploy the folder to any hosting service you
-prefer.
+   La versión de Node la toma del archivo `.nvmrc` (22). Si el build falla por la versión, agrega la variable de entorno `NODE_VERSION` = `22`.
 
-#### Deploy to Netlify
+4. Pulsa **Save and Deploy**. Desde entonces, cada cambio que subas a `main` se publica solo.
 
-Clone this repository on your own GitHub account and deploy it to Netlify:
+**Antes de entregarlo a la fundación:** cambia la clave del formulario (`WEB3FORMS_ACCESS_KEY` en `src/navigation.ts`) por una generada en [web3forms.com](https://web3forms.com) con `biogea.oficial@gmail.com`, para que los mensajes les lleguen a ellos.
 
-[![Netlify Deploy button](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/arthelokyo/astrowind)
+---
 
-#### Deploy to Vercel
+## c) Cómo conectar un dominio propio en el futuro
 
-Clone this repository on your own GitHub account and deploy to Vercel:
+1. Compra el dominio (por ejemplo `biogea.org.mx`) en cualquier registrador, o directo en Cloudflare (**Domain Registration**).
+2. En Cloudflare, abre el proyecto `biogea` → **Custom domains** → **Set up a custom domain** y escribe el dominio.
+3. Si el dominio está en Cloudflare, los registros DNS se crean solos. Si está en otro registrador, Cloudflare te dice qué registro `CNAME` agregar (apuntando a `biogea.pages.dev`) o te pide cambiar los nameservers del dominio a los de Cloudflare.
+4. Espera a que el estado diga **Active**. El certificado HTTPS se genera solo.
+5. Cambia `site:` en `src/config.yaml` por el dominio nuevo (por ejemplo `'https://biogea.org.mx'`) y sube el cambio. Así el mapa del sitio y las vistas previas en redes usan la dirección correcta.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Farthelokyo%2Fastrowind)
+---
 
-#### Deploy to Cloudflare
+## Datos que faltan por llenar
 
-Clone this repository on your own GitHub account and deploy it to Cloudflare Workers (static assets, no adapter needed; the `wrangler.jsonc` in the repo points Cloudflare at `dist/`):
+Busca `[` en el proyecto para encontrarlos todos. Los principales:
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/arthelokyo/astrowind)
-
-<br>
-
-## FAQ
-
-**Is AstroWind v1 still maintained?**
-Yes, in maintenance mode: v1 receives dependency updates and bug fixes, while new development goes to AstroWind v2 (October 2026).
-
-**How do I disable the blog, change the Open Graph image, deploy under a sub-path, connect a CMS, deploy to Cloudflare…?**
-Ask your AI coding assistant. AstroWind is _AI-ready_: the repository ships an [`AGENTS.md`](./AGENTS.md) with the project conventions and step-by-step skills in [`.agents/skills/`](./.agents/skills/) for the most common tasks, so Claude Code, Codex/ChatGPT, Cursor, Copilot and similar tools can do them reliably (and you can read the skills yourself).
-
-**Which widgets are there and how do I use them?**
-Every section is a component in `src/components/widgets/` with typed props. The catalogue with props and where each one is demoed is in [`.agents/skills/use-widgets.md`](./.agents/skills/use-widgets.md); the six pages in `src/pages/landing/` show them combined into complete landing pages.
-
-**Where do blog posts go?**
-`src/data/post/` as `.md` or `.mdx` files. They are read at build time.
-
-**Where do I change colors and fonts?**
-Colors in `src/components/CustomStyles.astro` (CSS variables for light and dark), Tailwind tokens and utilities in `src/assets/styles/tailwind.css`, fonts in the `fonts` entry of `astro.config.ts`.
-
-**Which Node.js version do I need?**
-Node.js 22.22.3 or newer (`.nvmrc`).
-
-<br>
-
-## Contributing
-
-If you have any ideas, suggestions or find any bugs, feel free to open a discussion, an issue or create a pull request.
-That would be very useful for all of us and we would be happy to listen and take action.
-
-## Acknowledgements
-
-Initially created by [**Arthelokyo**](https://arthelokyo.com) and maintained by a community of [contributors](https://github.com/arthelokyo/astrowind/graphs/contributors).
-
-## License
-
-**AstroWind** is licensed under the MIT license — see the [LICENSE](./LICENSE.md) file for details.
+| Dato | Dónde se cambia |
+| --- | --- |
+| Número de WhatsApp | `CONTACT.whatsapp` en `src/navigation.ts` |
+| Dirección o zona | `CONTACT.location` en `src/navigation.ts` y en `src/pages/privacy.md` |
+| Clave de Web3Forms | `WEB3FORMS_ACCESS_KEY` en `src/navigation.ts` |
+| Próxima colecta (nombre, fecha, lugar, lo que se necesita) | `src/data/proxima-colecta.ts` |
+| Cifras de impacto (despensas, familias, voluntarios, colectas) | `stats` en `src/pages/index.astro` y `src/pages/about.astro` |
+| Centro de acopio permanente | `CONTACT.location` en `src/navigation.ts` (página Cómo ayudar) |

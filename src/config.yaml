@@ -1,34 +1,36 @@
 site:
-  name: AstroWind
-  site: 'https://astrowind.vercel.app'
+  name: Bio Gea
+  site: 'https://biogea.pages.dev'
   base: '/'
   trailingSlash: false
 
-  googleSiteVerificationId: orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M
+  googleSiteVerificationId: null
 
-# Default SEO metadata
+# SEO por defecto
 metadata:
   title:
-    default: AstroWind
-    template: '%s — AstroWind'
-  description: "\U0001F680 Suitable for Startups, Small Business, Sass Websites, Professional Portfolios, Marketing Websites, Landing Pages & Blogs."
+    default: Bio Gea Asociación Civil
+    template: '%s | Bio Gea'
+  description: 'Asociación civil de Culiacán, Sinaloa, desde 2013. Colectas con causa, divulgación científica y talento local para construir paz. Súmate como voluntario, dona o ven a nuestros eventos.'
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: AstroWind
+    site_name: Bio Gea Asociación Civil
     images:
+      # [PLACEHOLDER] Imagen para compartir en WhatsApp/Instagram (1200x628). Se hace en la fase 3.
       - url: '~/assets/images/default.png'
         width: 1200
         height: 628
     type: website
+    locale: es_MX
   twitter:
-    handle: '@arthelokyo'
-    site: '@arthelokyo'
     cardType: summary_large_image
 
+# Las redes sociales (Instagram @biogeaac, Facebook) y el correo están en src/navigation.ts.
+
 i18n:
-  language: en
+  language: es-MX
   textDirection: ltr
 
 apps:
@@ -36,32 +38,34 @@ apps:
     isEnabled: true
     postsPerPage: 8
 
+    # El "blog" de AstroWind es la sección de Colectas.
     post:
       isEnabled: true
-      permalink: '/%slug%' # Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
+      permalink: '/colectas/%slug%'
       robots:
         index: true
 
     list:
       isEnabled: true
-      pathname: 'blog' # Blog main path, you can change this to "articles" (/articles)
+      pathname: 'colectas'
       robots:
         index: true
 
+    # Filtro por causa: /causa/utiles-escolares
     category:
       isEnabled: true
-      pathname: 'category' # Category main path /category/some-category, you can change this to "group" (/group/some-category)
+      pathname: 'causa'
       robots:
         index: true
 
     tag:
       isEnabled: true
-      pathname: 'tag' # Tag main path /tag/some-tag, you can change this to "topics" (/topics/some-category)
+      pathname: 'etiqueta'
       robots:
         index: false
 
     isRelatedPostsEnabled: true
-    relatedPostsCount: 4
+    relatedPostsCount: 3
 
 analytics:
   vendors:

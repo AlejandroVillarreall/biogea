@@ -127,12 +127,12 @@ Todos los textos de la tabla anterior pasan AAA (≥ 8.3 : 1) también sobre las
 
 ## 2. Tipografía
 
-Ambas fuentes se cargan desde Fontsource (autoalojadas, sin llamadas a Google, mejor para Lighthouse).
+Ambas fuentes se cargan con el Fonts API de Astro (`fonts` en `astro.config.ts`): se descargan de Google Fonts al compilar y se sirven desde el propio sitio, sin llamadas a Google al visitar. Archivo incluye el eje de ancho (`wdth` 75–100).
 
 | Rol | Fuente | Paquete | Por qué |
 | --- | --- | --- | --- |
-| Títulos | **Archivo** (variable, ancho 75–100, peso 800–900) | `@fontsource-variable/archivo` (+ `wdth.css`) | Grotesca pesada y algo condensada, la más cercana al logotipo "BIO GEA". Aguanta títulos enormes en celular sin cortar palabras. |
-| Texto | **Figtree** (variable, 400–700) | `@fontsource-variable/figtree` | Muy legible en pantallas chicas, cálida y moderna sin verse infantil. |
+| Títulos | **Archivo** (variable, ancho 75–100, peso 800–900) | `--font-archivo` | Grotesca pesada y algo condensada, la más cercana al logotipo "BIO GEA". Aguanta títulos enormes en celular sin cortar palabras. |
+| Texto | **Figtree** (variable, 400–700) | `--font-figtree` | Muy legible en pantallas chicas, cálida y moderna sin verse infantil. |
 
 Descarté las parejas "redondas" que sugirió la herramienta (Fredoka/Nunito, Baloo): se ven de app para niños, y el público es de 18 a 30 años.
 
@@ -147,13 +147,14 @@ Descarté las parejas "redondas" que sugirió la herramienta (Fredoka/Nunito, Ba
 | `lead` | `clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem)` | Figtree 500 | 1.5 | Subtítulos |
 | `body` | `1.0625rem` (17 px) | Figtree 400 | 1.6 | Texto corrido |
 | `small` | `0.875rem` (14 px) | Figtree 500 | 1.5 | Fechas, pies de foto |
-| `label` | `0.8125rem` (13 px), MAYÚSCULAS, +0.06em | Figtree 700 | 1.2 | Etiquetas/stickers |
+| `label` | `0.8125rem` (13 px), MAYÚSCULAS, +0.06em | Figtree 700 | 1.2 | Solo stickers y contadores (`type-label`) |
 
 Reglas:
 
 - Los títulos siempre en minúsculas tipo oración, con `letter-spacing: -0.02em`.
 - Ancho máximo del texto corrido: `65ch`. Usamos `text-wrap: balance` en títulos y `pretty` en párrafos.
 - Nunca usamos texto menor a 13 px.
+En la Fase 2 las clases de tipografía quedaron como utilidades de Tailwind: `type-display`, `type-title-1`, `type-title-2`, `type-title-3`, `type-lead` y `type-label` (con prefijo `type-` y no `text-`, para que `twMerge` no las confunda con colores de texto). El texto introductorio sobre cada título va en minúsculas tipo oración con una hoja lima al lado, no en mayúsculas.
 
 ---
 

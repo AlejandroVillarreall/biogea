@@ -1,0 +1,52 @@
+---
+import { Icon } from 'astro-icon/components';
+import { twMerge } from 'tailwind-merge';
+import { SITE } from 'astrowind:config';
+
+export interface Props {
+  class?: string;
+  text?: string;
+}
+
+// Botón "Compartir el sitio". En el celular abre el menú de compartir del
+// teléfono (WhatsApp, Instagram, mensajes, copiar enlace). Donde ese menú no
+// existe (la mayoría de computadoras) o sin JavaScript, abre WhatsApp con el
+// enlace ya escrito.
+const { class: className = 'btn-primary', text = 'Compartir el sitio' } = Astro.props;
+const url = SITE?.site ?? '';
+const message = 'Conoce a Bio Gea Asociación Civil: colectas con causa en Culiacán. Súmate:';
+const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${message} ${url}`)}`;
+---
+
+<a
+  href={whatsapp}
+  target="_blank"
+  rel="noopener noreferrer"
+  class={twMerge(className)}
+  data-share-site
+  data-share-url={url}
+  data-share-text={message}
+>
+  <Icon name="tabler:share" class="h-5 w-5" aria-hidden="true" />
+  {text}
+</a>
+
+<script>
+  const setup = () => {
+    document.querySelectorAll<HTMLAnchorElement>('[data-share-site]').forEach((link) => {
+      if (link.dataset.ready) return;
+      link.dataset.ready = '1';
+      link.addEventListener('click', async (event) => {
+        const data = { title: 'Bio Gea Asociación Civil', text: link.dataset.shareText, url: link.dataset.shareUrl };
+        if (!navigator.share || !navigator.canShare?.(data)) return; // sigue el enlace de WhatsApp
+        event.preventDefault();
+        try {
+          await navigator.share(data);
+        } catch {
+          // La persona cerró el menú de compartir: no hay nada que hacer.
+        }
+      });
+    });
+  };
+  document.addEventListener('astro:page-load', setup);
+</script>

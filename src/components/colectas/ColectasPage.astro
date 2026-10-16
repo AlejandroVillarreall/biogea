@@ -1,0 +1,49 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import CausaFilter from '~/components/colectas/CausaFilter.astro';
+import ColectaGrid from '~/components/colectas/ColectaGrid.astro';
+import Pagination from '~/components/blog/Pagination.astro';
+import type { MetaData, Post } from '~/types';
+
+export interface Props {
+  metadata: MetaData;
+  title: string;
+  subtitle?: string;
+  posts: Array<Post>;
+  activeCausa?: string;
+  prevUrl?: string;
+  nextUrl?: string;
+}
+
+// Página de listado de colectas: encabezado, filtro por causa y tarjetas.
+// La usan /colectas, /causa/<causa> y /etiqueta/<etiqueta>.
+const { metadata, title, subtitle, posts, activeCausa, prevUrl, nextUrl } = Astro.props;
+---
+
+<Layout metadata={metadata}>
+  <Fragment slot="head">
+    {prevUrl && <link rel="prev" href={prevUrl} />}
+    {nextUrl && <link rel="next" href={nextUrl} />}
+  </Fragment>
+  <section class="mx-auto max-w-[1296px] px-5 pt-12 pb-20 md:px-12 lg:pt-16 lg:pb-28">
+    <p class="mb-4 inline-flex items-center gap-2 font-bold text-heading">
+      <span class="leaf-dot bg-lima" aria-hidden="true"></span>
+      Colectas
+    </p>
+    <h1 class="type-title-1 text-heading">{title}</h1>
+    {subtitle && <p class="mt-5 max-w-[56ch] type-lead text-muted">{subtitle}</p>}
+    <div class="mt-10 mb-10">
+      <CausaFilter active={activeCausa} />
+    </div>
+    {
+      posts.length > 0 ? (
+        <ColectaGrid posts={posts} />
+      ) : (
+        <p class="type-lead text-muted">Todavía no hay colectas publicadas en esta causa.</p>
+      )
+    }
+    <div class="mt-10">
+      <Pagination prevUrl={prevUrl} nextUrl={nextUrl} prevText="Más recientes" nextText="Anteriores" />
+    </div>
+  </section>
+</Layout>

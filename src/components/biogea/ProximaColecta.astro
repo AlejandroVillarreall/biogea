@@ -1,0 +1,60 @@
+---
+import { Icon } from 'astro-icon/components';
+import { PROXIMA_COLECTA } from '~/data/proxima-colecta';
+import { getPermalink } from '~/utils/permalinks';
+
+// Bloque "Próxima colecta" (docs/design-system.md §6.2, variante destacada):
+// fondo naranja, sombra sticker grande, fecha, lugar y lista de lo que se necesita.
+// Datos en src/data/proxima-colecta.ts.
+const { mostrar, titulo, fecha, lugar, necesidades } = PROXIMA_COLECTA;
+---
+
+{
+  mostrar && (
+    <section id="proxima-colecta" aria-labelledby="proxima-titulo" class="scroll-mt-[76px]">
+      <div class="mx-auto max-w-[1296px] px-5 py-[72px] md:px-12 lg:py-32">
+        <div class="grid gap-8 rounded-leaf border-2 border-tinta bg-naranja p-7 text-tinta shadow-[8px_8px_0_0_#14170f] md:p-12 lg:grid-cols-2 lg:gap-12 dark:shadow-[8px_8px_0_0_#000]">
+          <div>
+            <p class="type-label">Próxima colecta</p>
+            <h2 id="proxima-titulo" class="mt-3 type-title-2">
+              {titulo}
+            </h2>
+            <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-bold">
+              <span class="inline-flex items-center gap-2">
+                <Icon name="tabler:calendar" class="h-5 w-5" aria-hidden="true" />
+                {fecha}
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <Icon name="tabler:map-pin" class="h-5 w-5" aria-hidden="true" />
+                {lugar}
+              </span>
+            </p>
+            <a
+              href={getPermalink('/como-ayudar')}
+              class="btn mt-8 border-tinta bg-papel text-tinta hover:shadow-[4px_4px_0_0_#14170f]"
+            >
+              Quiero llevar donativos
+              <Icon name="tabler:arrow-right" class="h-5 w-5" aria-hidden="true" />
+            </a>
+          </div>
+          <div>
+            <p class="type-label">Lo que más se necesita</p>
+            <ul class="mt-3 grid gap-2.5">
+              {necesidades.map(({ texto, listo }) => (
+                <li class="flex items-center gap-3 rounded-xl border-2 border-tinta bg-papel px-4 py-3 font-semibold">
+                  <Icon
+                    name={listo ? 'tabler:square-check' : 'tabler:square'}
+                    class="h-6 w-6 shrink-0"
+                    aria-hidden="true"
+                  />
+                  {texto}
+                  {listo && <span class="sr-only">(ya cubierto)</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

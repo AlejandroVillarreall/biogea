@@ -19,10 +19,17 @@ export interface Post {
   image?: ImageMetadata | string;
   /** Alternative text for the cover image. */
   imageAlt?: string;
+  /** Punto de recorte de la portada (CSS object-position). */
+  imagePosition?: string;
 
   category?: Taxonomy;
   tags?: Taxonomy[];
   author?: string;
+
+  /** Lugar de la colecta. */
+  lugar?: string;
+  /** Resultados reales de la colecta. */
+  cifras?: string[];
 
   metadata?: MetaData;
 
@@ -163,6 +170,7 @@ export interface Input {
   label?: string;
   autocomplete?: string;
   placeholder?: string;
+  required?: boolean;
 }
 
 export interface Textarea {
@@ -170,6 +178,7 @@ export interface Textarea {
   name?: string;
   placeholder?: string;
   rows?: number;
+  required?: boolean;
 }
 
 export interface Disclaimer {
@@ -191,6 +200,10 @@ export interface Form {
   disclaimer?: Disclaimer;
   button?: string;
   description?: string;
+  /** URL a la que se envía el formulario (p. ej. Web3Forms). */
+  action?: string;
+  /** Campos ocultos que se envían junto con el formulario. */
+  hidden?: Record<string, string>;
 }
 
 // WIDGETS

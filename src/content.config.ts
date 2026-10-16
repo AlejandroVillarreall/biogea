@@ -59,9 +59,16 @@ const postCollection = defineCollection({
     image: z.string().optional(),
     /** Alternative text for the cover image. Leave empty for decorative stock photos. */
     imageAlt: z.string().optional(),
+    /** Qué parte de la portada se ve al recortarla: "center", "top", "bottom", "left", "right" o "50% 30%". */
+    imagePosition: z.string().optional(),
 
+    /** Causa principal de la colecta (se usa para filtrar). */
     category: z.string().optional(),
     tags: z.array(z.string()).optional(),
+    /** Dónde se hizo la colecta o la entrega. */
+    lugar: z.string().optional(),
+    /** Resultados reales, uno por renglón (ej. "28 paquetes de útiles"). */
+    cifras: z.array(z.string()).optional(),
     author: z.string().optional(),
 
     metadata: metadataDefinition(),

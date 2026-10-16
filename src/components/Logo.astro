@@ -1,9 +1,28 @@
 ---
+import { Image } from 'astro:assets';
 import { SITE } from 'astrowind:config';
+import logo from '~/assets/images/biogea/logo-bio-gea.png';
+
+export interface Props {
+  /** Tamaño del ícono en px. */
+  size?: number;
+  /** Muestra el nombre junto al ícono. */
+  showName?: boolean;
+}
+
+const { size = 44, showName = true } = Astro.props;
 ---
 
-<span
-  class="self-center ml-2 rtl:ml-0 rtl:mr-2 text-2xl md:text-xl font-bold text-gray-900 whitespace-nowrap dark:text-white"
->
-  🚀 {SITE?.name}
+<span class="flex items-center gap-2.5 self-center">
+  <!-- En modo oscuro el logo va sobre una placa papel (el PNG está pensado para fondo claro). -->
+  <span class="rounded-[14px_4px_14px_4px] dark:bg-papel dark:p-1">
+    <Image src={logo} alt="" width={size} height={size} widths={[size, size * 2]} format="webp" loading="eager" />
+  </span>
+  {
+    showName && (
+      <span class="font-heading text-[1.375rem] leading-none font-black tracking-[-0.01em] whitespace-nowrap text-heading [font-stretch:85%]">
+        {SITE?.name}
+      </span>
+    )
+  }
 </span>

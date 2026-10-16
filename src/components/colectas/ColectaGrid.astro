@@ -1,0 +1,21 @@
+---
+import ColectaCard from '~/components/colectas/ColectaCard.astro';
+import type { Post } from '~/types';
+
+export interface Props {
+  posts: Array<Post>;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { posts = [], headingLevel = 'h2' } = Astro.props;
+---
+
+<ul class="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+  {
+    posts.map((post, index) => (
+      <li class="intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+        <ColectaCard post={post} headingLevel={headingLevel} loading={index < 3 ? 'eager' : 'lazy'} />
+      </li>
+    ))
+  }
+</ul>

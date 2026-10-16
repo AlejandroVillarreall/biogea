@@ -1,294 +1,313 @@
 ---
-import Features2 from '~/components/widgets/Features2.astro';
-import Features3 from '~/components/widgets/Features3.astro';
+import type { ImageMetadata } from 'astro';
 import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
 import Stats from '~/components/widgets/Stats.astro';
-import Steps2 from '~/components/widgets/Steps2.astro';
-import Team from '~/components/widgets/Team.astro';
-import Timeline from '~/components/widgets/Timeline.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
 import Layout from '~/layouts/PageLayout.astro';
+import Image from '~/components/common/Image.astro';
+import Patrocinadores from '~/components/biogea/Patrocinadores.astro';
+import directivos from '~/assets/images/biogea/equipo/directivos-paulina-jaime.webp';
+import talentoCantante from '~/assets/images/biogea/talento-cantante.jpg';
+import talentoGuitarrista1 from '~/assets/images/biogea/talento-guitarrista-1.jpg';
+import talentoGuitarrista2 from '~/assets/images/biogea/talento-guitarrista-2.jpg';
+import talentoBaterista from '~/assets/images/biogea/talento-baterista.jpg';
+import { Icon } from 'astro-icon/components';
+
+// Voluntarios: una tarjeta por persona en src/assets/images/biogea/equipo/voluntario-<nombre>.webp.
+// Para agregar a alguien, copia su tarjeta con ese nombre y aparece sola (orden alfabético).
+const voluntarioFiles = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/images/biogea/equipo/voluntario-*.{jpg,jpeg,png,webp}',
+  { eager: true }
+);
+const NOMBRES: Record<string, string> = { tono: 'Toño' };
+const voluntarios = Object.entries(voluntarioFiles)
+  .map(([path, mod]) => {
+    const key = path
+      .split('/')
+      .at(-1)!
+      .replace(/^voluntario-|\.\w+$/g, '');
+    const nombre = NOMBRES[key] ?? key.charAt(0).toUpperCase() + key.slice(1).replace(/-/g, ' ');
+    return { nombre, src: mod.default };
+  })
+  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+import { getBlogPermalink, getPermalink } from '~/utils/permalinks';
+import { CONTACT } from '~/navigation';
 
 const metadata = {
-  title: 'About us',
+  title: 'Nosotros',
   description:
-    'About page demo built with AstroWind: hero, stats, feature grids and timelines ready to describe your company.',
+    'Bio Gea Asociación Civil nació en Culiacán en 2013. Un equipo de varias profesiones que trabaja por la paz con colectas, divulgación científica y talento local.',
 };
+
+const talento = [
+  { src: talentoCantante, alt: 'Cantante de una banda local en el concierto de Bio Gea' },
+  { src: talentoGuitarrista1, alt: 'Guitarrista tocando con la batería al fondo' },
+  { src: talentoGuitarrista2, alt: 'Guitarrista con guitarra eléctrica negra' },
+  { src: talentoBaterista, alt: 'Baterista tocando una batería azul' },
+];
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
-
   <Hero
-    tagline="About us"
+    tagline="Nosotros"
     image={{
-      src: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-      alt: 'Caos Image',
+      src: '~/assets/images/biogea/colecta-casa-cuna.jpg',
+      alt: 'Voluntarios de Bio Gea en la recepción de Casa Cuna',
+      position: 'center',
     }}
   >
-    <Fragment slot="title">
-      Elevate your online presence with our <br />
-      <span class="text-accent dark:text-white"> Beautiful Website Templates</span>
-    </Fragment>
-
+    <Fragment slot="title">Muchas profesiones, un mismo objetivo: la paz.</Fragment>
     <Fragment slot="subtitle">
-      Donec efficitur, ipsum quis congue luctus, mauris magna convallis mauris, eu auctor nisi lectus non augue. Donec
-      quis lorem non massa vulputate efficitur ac at turpis. Sed tincidunt ex a nunc convallis, et lobortis nisi tempus.
-      Suspendisse vitae nisi eget tortor luctus maximus sed non lectus.
+      Bio Gea Asociación Civil nació en Culiacán en 2013. Trabajamos juntos para provocar un cambio en la sociedad.
     </Fragment>
   </Hero>
 
-  <!-- Stats Widget ****************** -->
+  <section id="historia" aria-labelledby="historia-titulo" class="scroll-mt-[76px]">
+    <div class="mx-auto grid max-w-[1296px] gap-10 px-5 py-[72px] md:px-12 lg:grid-cols-2 lg:gap-16 lg:py-32">
+      <div>
+        <p class="mb-4 inline-flex items-center gap-2 font-bold text-heading">
+          <span class="leaf-dot bg-lima" aria-hidden="true"></span>
+          Nuestra historia
+        </p>
+        <h2 id="historia-titulo" class="type-title-2 text-heading">Desde 2013, sumando para la paz</h2>
+      </div>
+      <div class="grid gap-5 text-lg text-muted">
+        <p>
+          Bio Gea Asociación Civil nació en Culiacán, Sinaloa, en 2013. Desde el inicio es un equipo multidisciplinario:
+          personas de varias profesiones que trabajan juntas para provocar un cambio en la sociedad.
+        </p>
+        <p>
+          Nuestro objetivo final es <strong class="text-heading">la paz</strong>. Creemos que se construye entendiendo
+          mejor los problemas de nuestra ciudad, ayudando a quien más lo necesita y dándole espacio a lo que nos une.
+        </p>
+        <p>
+          Lo que nos hace distintos es que <strong class="text-heading"
+            >conectamos tu ayuda con quienes la necesitan</strong
+          >: cada donativo llega en persona, a gente con nombre y cara, y te contamos a dónde fue.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Features
+    tagline="Cómo trabajamos"
+    title="Nuestras herramientas"
+    columns={3}
+    items={[
+      {
+        title: 'Colectas con causa',
+        description:
+          'Despensas, útiles escolares, cenas en hospitales, croquetas, ropa, juguetes, donativos para la tercera edad y colectas de emergencia.',
+        icon: 'tabler:basket',
+        classes: { icon: 'bg-lima' },
+        callToAction: { variant: 'link', text: 'Ver colectas', href: getBlogPermalink() },
+      },
+      {
+        title: 'Divulgación científica',
+        description:
+          'Datos sobre ambiente, tecnología y salud, explicados para entender mejor los problemas de la sociedad.',
+        icon: 'tabler:microscope',
+        classes: { icon: 'bg-cian' },
+        callToAction: { variant: 'link', text: 'Qué compartimos', href: '#divulgacion' },
+      },
+      {
+        title: 'Talento local',
+        description: 'Eventos donde artistas de Culiacán comparten su arte y nos ayudan a recaudar fondos.',
+        icon: 'tabler:palette',
+        classes: { icon: 'bg-naranja' },
+        callToAction: { variant: 'link', text: 'Cómo participar', href: '#talento' },
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-soft-lima"></div>
+    </Fragment>
+  </Features>
+
+  <section id="divulgacion" aria-labelledby="divulgacion-titulo" class="scroll-mt-[76px]">
+    <div class="mx-auto max-w-[1296px] px-5 py-[72px] md:px-12 lg:py-32">
+      <p class="mb-4 inline-flex items-center gap-2 font-bold text-heading">
+        <span class="leaf-dot bg-cian" aria-hidden="true"></span>
+        Divulgación
+      </p>
+      <h2 id="divulgacion-titulo" class="type-title-2 text-heading">Ciencia que se entiende</h2>
+      <p class="mt-4 max-w-[56ch] type-lead text-muted">
+        Publicamos datos científicos para que todos entendamos mejor lo que pasa a nuestro alrededor.
+      </p>
+      <ul class="mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
+        {
+          [
+            {
+              icon: 'tabler:leaf',
+              titulo: 'Ambiente',
+              texto: 'Temas ambientales que nos afectan a todos, explicados con datos.',
+            },
+            {
+              icon: 'tabler:cpu',
+              titulo: 'Tecnología',
+              texto: 'Avances y problemas tecnológicos que vale la pena entender.',
+            },
+            {
+              icon: 'tabler:heartbeat',
+              titulo: 'Salud',
+              texto: 'Información de salud clara para tomar mejores decisiones.',
+            },
+          ].map(({ icon, titulo, texto }) => (
+            <li class="rounded-leaf border-2 border-heading bg-surface p-6">
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-cian text-tinta">
+                <Icon name={icon} class="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h3 class="mt-4 type-title-3 text-heading">{titulo}</h3>
+              <p class="mt-2 text-muted">{texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" class="btn-secondary mt-8">
+        <Icon name="tabler:brand-instagram" class="h-5 w-5" aria-hidden="true" />
+        Ver las publicaciones en {CONTACT.instagramHandle}
+      </a>
+    </div>
+  </section>
+
+  <section id="talento" aria-labelledby="talento-titulo" class="scroll-mt-[76px] bg-soft-naranja">
+    <div class="mx-auto max-w-[1296px] px-5 py-[72px] md:px-12 lg:py-32">
+      <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p class="mb-4 inline-flex items-center gap-2 font-bold text-heading">
+            <span class="leaf-dot bg-naranja" aria-hidden="true"></span>
+            Talento local
+          </p>
+          <h2 id="talento-titulo" class="type-title-2 text-heading">El escenario también es para ti</h2>
+          <p class="mt-4 max-w-[52ch] type-lead text-muted">
+            Organizamos conciertos y eventos donde bandas y artistas de Culiacán comparten su arte y nos ayudan a
+            recaudar fondos para las colectas.
+          </p>
+        </div>
+        <div class="self-end rounded-leaf-alt border-2 border-heading bg-surface p-6 md:p-8">
+          <h3 class="type-title-3 text-heading">¿Tocas, cantas, pintas o haces algo más?</h3>
+          <p class="mt-3 text-muted">
+            Escríbenos con tu nombre, lo que haces y un enlace a tu trabajo. Te avisamos cuando haya un evento donde
+            puedas participar.
+          </p>
+          <a href={getPermalink('/contact')} class="btn-primary mt-6">
+            Quiero participar
+            <Icon name="tabler:arrow-right" class="h-5 w-5" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+      <ul class="mt-12 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+        {
+          talento.map(({ src, alt }, index) => (
+            <li>
+              <Image
+                src={src}
+                alt={alt}
+                width={400}
+                widths={[300, 400, 600]}
+                sizes="(max-width: 1023px) 45vw, 300px"
+                class:list={[
+                  'aspect-[3/4] w-full border-2 border-tinta object-cover',
+                  index % 2 ? 'rounded-leaf-alt' : 'rounded-leaf',
+                ]}
+                style={index === 0 ? 'object-position:center 25%' : undefined}
+                format="webp"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="equipo" aria-labelledby="equipo-titulo" class="scroll-mt-[76px]">
+    <div class="mx-auto max-w-[1296px] px-5 py-[72px] md:px-12 lg:py-32">
+      <div class="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div class="relative mr-4 mb-4 max-w-md">
+          <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-leaf bg-cian" aria-hidden="true"></div>
+          <Image
+            src={directivos}
+            alt="Paulina y Jaime, directivos de Bio Gea, con playeras rojas de la asociación"
+            width={540}
+            height={720}
+            widths={[400, 540, 810]}
+            sizes="(max-width: 1023px) 90vw, 448px"
+            class="relative aspect-[3/4] w-full rounded-leaf border-2 border-tinta object-cover"
+            format="webp"
+          />
+        </div>
+        <div>
+          <p class="mb-4 inline-flex items-center gap-2 font-bold text-heading">
+            <span class="leaf-dot bg-lima" aria-hidden="true"></span>
+            Quiénes somos
+          </p>
+          <h2 id="equipo-titulo" class="type-title-2 text-heading">Fundadores y directores</h2>
+          <p class="mt-5 max-w-[52ch] type-lead text-muted">
+            Paulina y Jaime definen la visión, marcan el rumbo y toman las decisiones que guían a esta familia.
+          </p>
+          <p class="mt-4 max-w-[60ch] text-muted">
+            Eligen servir con convicción y hacer todo lo que esté en sus manos por el bienestar social, ambiental y
+            animal.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-24 lg:mt-32">
+        <h2 class="type-title-2 text-heading">Voluntarios</h2>
+        <p class="mt-4 max-w-[60ch] type-lead text-muted">
+          Somos más los que andamos sumando fuerzas y poniendo nuestro granito de arena por un cambio, por pequeño que
+          sea. Eso sí, algunos ayudan mucho pero no son muy fans de las fotos.
+        </p>
+        <ul class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-6 lg:grid-cols-5">
+          {
+            voluntarios.map(({ nombre, src }, index) => (
+              <li class="intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+                <figure>
+                  <Image
+                    src={src}
+                    alt={`${nombre}, voluntario de Bio Gea`}
+                    width={360}
+                    height={480}
+                    widths={[240, 360, 540]}
+                    sizes="(max-width: 639px) 45vw, (max-width: 1023px) 30vw, 220px"
+                    class:list={[
+                      'aspect-[3/4] w-full border-2 border-tinta object-cover',
+                      index % 2 ? 'rounded-leaf-alt' : 'rounded-leaf',
+                    ]}
+                    format="webp"
+                  />
+                  <figcaption class="mt-3 font-heading text-lg font-extrabold text-heading">{nombre}</figcaption>
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <Stats
-    title="Statistics about us"
+    title="En números"
+    countUp
     stats={[
-      { title: 'Offices', amount: '4' },
-      { title: 'Employees', amount: '248' },
-      { title: 'Templates', amount: '12' },
-      { title: 'Awards', amount: '24' },
+      { amount: '2013', title: 'Desde' },
+      { amount: '[PLACEHOLDER]', title: 'Colectas realizadas' },
+      { amount: '[PLACEHOLDER]', title: 'Familias apoyadas' },
+      { amount: '[PLACEHOLDER]', title: 'Voluntarios' },
     ]}
   />
 
-  <!-- Features3 Widget ************** -->
+  <Patrocinadores />
 
-  <Features3
-    title="Our templates"
-    subtitle="Etiam scelerisque, enim eget vestibulum luctus, nibh mauris blandit nulla, nec vestibulum risus justo ut enim. Praesent lacinia diam et ante imperdiet euismod."
-    columns={3}
-    isBeforeContent={true}
-    items={[
-      {
-        title: 'Educational',
-        description:
-          'Morbi faucibus luctus quam, sit amet aliquet felis tempor id. Cras augue massa, ornare quis dignissim a, molestie vel nulla.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Interior Design',
-        description:
-          'Vivamus porttitor, tortor convallis aliquam pretium, turpis enim consectetur elit, vitae egestas purus erat ac nunc nulla.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Photography',
-        description:
-          'Duis sed lectus in nisl vehicula porttitor eget quis odio. Aliquam erat volutpat. Nulla eleifend nulla id sem fermentum.',
-        icon: 'tabler:template',
-      },
+  <CallToAction
+    layout="banner"
+    actions={[
+      { variant: 'primary', text: 'Quiero ayudar', href: getPermalink('/como-ayudar') },
+      { text: 'Escríbenos', href: getPermalink('/contact') },
     ]}
-  />
-
-  <!-- Features3 Widget ************** -->
-
-  <Features3
-    columns={3}
-    isAfterContent={true}
-    items={[
-      {
-        title: 'E-commerce',
-        description:
-          'Rutrum non odio at vehicula. Proin ipsum justo, dignissim in vehicula sit amet, dignissim id quam. Sed ac tincidunt sapien.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Blog',
-        description:
-          'Nullam efficitur volutpat sem sed fringilla. Suspendisse et enim eu orci volutpat laoreet ac vitae libero.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Business',
-        description:
-          'Morbi et elit finibus, facilisis justo ut, pharetra ipsum. Donec efficitur, ipsum quis congue luctus, mauris magna.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Branding',
-        description:
-          'Suspendisse vitae nisi eget tortor luctus maximus sed non lectus. Cras malesuada pretium placerat. Nullam venenatis dolor a ante rhoncus.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Medical',
-        description:
-          'Vestibulum malesuada lacus id nibh posuere feugiat. Nam volutpat nulla a felis ultrices, id suscipit mauris congue. In hac habitasse platea dictumst.',
-        icon: 'tabler:template',
-      },
-      {
-        title: 'Fashion Design',
-        description:
-          'Maecenas eu tellus eget est scelerisque lacinia et a diam. Aliquam velit lorem, vehicula id fermentum et, rhoncus et purus.',
-        icon: 'tabler:template',
-      },
-    ]}
-    image={{
-      src: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80',
-      alt: 'Colorful Image',
-    }}
-  />
-
-  <!-- Steps2 Widget ****************** -->
-
-  <Steps2
-    title="Our values"
-    subtitle="Maecenas eu tellus eget est scelerisque lacinia et a diam. Aliquam velit lorem, vehicula id fermentum et, rhoncus et purus. Nulla facilisi. Vestibulum malesuada lacus."
-    items={[
-      {
-        title: 'Customer-centric approach',
-        description:
-          'Donec id nibh neque. Quisque et fermentum tortor. Fusce vitae dolor a mauris dignissim commodo. Ut eleifend luctus condimentum.',
-      },
-      {
-        title: 'Constant Improvement',
-        description:
-          'Phasellus laoreet fermentum venenatis. Vivamus dapibus pulvinar arcu eget mattis. Fusce eget mauris leo.',
-      },
-      {
-        title: 'Ethical Practices',
-        description:
-          'Vestibulum imperdiet libero et lectus molestie, et maximus augue porta. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.',
-      },
-    ]}
-  />
-
-  <!-- Timeline Widget **************** -->
-
-  <Timeline
-    id="history"
-    tagline="Our story"
-    title="Achievements"
-    subtitle="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sagittis, quam nec venenatis lobortis, mi risus tempus nulla, sed porttitor est nibh at nulla."
-    layout="alternate"
-    items={[
-      {
-        date: '2019',
-        title: 'The first template',
-        description: 'Nam malesuada urna in enim imperdiet tincidunt. Phasellus non tincidunt nisi, at elementum mi.',
-        icon: 'tabler:rocket',
-      },
-      {
-        date: '2021',
-        title: 'Global reach',
-        description:
-          'Cras semper nulla leo, eget laoreet erat cursus sed. Praesent faucibus massa in purus iaculis dictum.',
-        icon: 'tabler:globe',
-      },
-      {
-        date: '2023',
-        title: 'Positive customer feedback and reviews',
-        description:
-          'Phasellus lacinia cursus velit, eu malesuada magna pretium eu. Etiam aliquet tellus purus, blandit lobortis ex rhoncus vitae.',
-        icon: 'tabler:message-star',
-      },
-      {
-        date: '2026',
-        title: 'Awards and recognition as industry experts',
-        description: 'Donec nec justo eget felis facilisis fermentum. Aliquam porttitor mauris sit amet orci.',
-        icon: 'tabler:award',
-        highlight: true,
-      },
-    ]}
-  />
-
-  <!-- Team Widget ******************** -->
-
-  <Team
-    id="team"
-    tagline="The people"
-    title="Meet the team"
-    subtitle="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi sagittis, quam nec venenatis lobortis, mi risus tempus nulla."
-    members={[
-      {
-        name: 'Alicia Rivera',
-        role: 'Founder & CEO',
-        image: {
-          src: 'https://images.unsplash.com/photo-1618835962148-cf177563c6c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=930&q=80',
-          alt: 'Alicia Rivera',
-        },
-        bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-        socials: [
-          { icon: 'tabler:brand-linkedin', href: 'https://www.linkedin.com/', ariaLabel: 'LinkedIn' },
-          { icon: 'tabler:brand-x', href: 'https://x.com/', ariaLabel: 'X' },
-        ],
-      },
-      {
-        name: 'Daniel Okafor',
-        role: 'Lead developer',
-        image: {
-          src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
-          alt: 'Daniel Okafor',
-        },
-        bio: 'Morbi sagittis, quam nec venenatis lobortis, mi risus tempus nulla.',
-        socials: [{ icon: 'tabler:brand-github', href: 'https://github.com/', ariaLabel: 'GitHub' }],
-      },
-      {
-        name: 'Mei Tanaka',
-        role: 'Product designer',
-        image: {
-          src: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
-          alt: 'Mei Tanaka',
-        },
-        bio: 'Sed porttitor est nibh at nulla. Cras semper nulla leo, eget laoreet erat.',
-        socials: [{ icon: 'tabler:brand-dribbble', href: 'https://dribbble.com/', ariaLabel: 'Dribbble' }],
-      },
-      {
-        name: 'Jonas Weber',
-        role: 'Customer success',
-        image: {
-          src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
-          alt: 'Jonas Weber',
-        },
-        bio: 'Praesent faucibus massa in purus iaculis dictum.',
-        socials: [{ icon: 'tabler:brand-linkedin', href: 'https://www.linkedin.com/', ariaLabel: 'LinkedIn' }],
-      },
-    ]}
-  />
-
-  <!-- Features2 Widget ************** -->
-
-  <Features2
-    title="Our locations"
-    tagline="Find us"
-    columns={4}
-    items={[
-      {
-        title: 'EE.UU',
-        description: '1234 Lorem Ipsum St, 12345, Miami',
-      },
-      {
-        title: 'Spain',
-        description: '5678 Lorem Ipsum St, 56789, Madrid',
-      },
-      {
-        title: 'Australia',
-        description: '9012 Lorem Ipsum St, 90123, Sydney',
-      },
-      {
-        title: 'Brazil',
-        description: '3456 Lorem Ipsum St, 34567, São Paulo',
-      },
-    ]}
-  />
-
-  <!-- Features2 Widget ************** -->
-
-  <Features2
-    title="Technical Support"
-    tagline="Contact us"
-    columns={2}
-    items={[
-      {
-        title: 'Chat with us',
-        description:
-          'Integer luctus laoreet libero, auctor varius purus rutrum sit amet. Ut nec molestie nisi, quis eleifend mi.',
-        icon: 'tabler:messages',
-      },
-      {
-        title: 'Call us',
-        description:
-          'Mauris faucibus finibus orci, in posuere elit viverra non. In hac habitasse platea dictumst. Cras lobortis metus a hendrerit congue.',
-        icon: 'tabler:headset',
-      },
-    ]}
-  />
+  >
+    <Fragment slot="title">¿Te sumas?</Fragment>
+    <Fragment slot="subtitle">Cada colecta necesita manos, víveres y gente que la comparta.</Fragment>
+  </CallToAction>
 </Layout>

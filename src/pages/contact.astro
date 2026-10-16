@@ -1,81 +1,90 @@
 ---
+import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
 import ContactUs from '~/components/widgets/Contact.astro';
-import Features2 from '~/components/widgets/Features2.astro';
+import { getPermalink } from '~/utils/permalinks';
+import { CONTACT, WEB3FORMS_ACCESS_KEY, whatsappHref } from '~/navigation';
 
 const metadata = {
-  title: 'Contact',
+  title: 'Contacto',
   description:
-    'Contact page demo built with AstroWind: a form, contact details and support links in one accessible layout.',
+    'Escríbele a Bio Gea Asociación Civil: formulario, Instagram, Facebook y correo. Te respondemos para sumarte, donar o participar en un evento.',
 };
+
+const channels = [
+  { icon: 'tabler:brand-instagram', label: 'Instagram', value: CONTACT.instagramHandle, href: CONTACT.instagram },
+  { icon: 'tabler:brand-facebook', label: 'Facebook', value: 'Bio Gea', href: CONTACT.facebook },
+  { icon: 'tabler:mail', label: 'Correo', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  {
+    icon: 'tabler:brand-whatsapp',
+    label: 'WhatsApp',
+    value: CONTACT.whatsapp,
+    href: whatsappHref('Hola, Bio Gea. Me gustaría ayudar.'),
+  },
+  { icon: 'tabler:map-pin', label: 'Ubicación', value: CONTACT.location },
+];
 ---
 
 <Layout metadata={metadata}>
-  <!-- HeroText Widget ******************* -->
-
-  <HeroText tagline="Contact" title="Let's Connect!" />
-
   <ContactUs
-    id="form"
-    title="Drop us a message today!"
-    subtitle="For quicker answers, explore our FAQs section. You may find the solution you're looking  for right there! If not, our support team is delighted to help you."
+    id="formulario"
+    tagline="Contacto"
+    title="Escríbenos"
+    subtitle="¿Quieres sumarte, donar o tocar en uno de nuestros eventos? Mándanos un mensaje y te respondemos."
+    action="https://api.web3forms.com/submit"
+    hidden={{
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: 'Nuevo mensaje desde el sitio de Bio Gea',
+      from_name: 'Sitio web de Bio Gea',
+    }}
     inputs={[
       {
         type: 'text',
         name: 'name',
-        label: 'Name',
+        label: 'Tu nombre',
+        autocomplete: 'name',
+        placeholder: 'Ej. Ana López',
+        required: true,
       },
       {
         type: 'email',
         name: 'email',
-        label: 'Email',
+        label: 'Correo',
+        autocomplete: 'email',
+        placeholder: 'tucorreo@ejemplo.com',
+        required: true,
       },
     ]}
-    textarea={{
-      label: 'Message',
-    }}
+    textarea={{ label: 'Mensaje', placeholder: 'Cuéntanos cómo quieres ayudar', required: true }}
     disclaimer={{
-      label:
-        'By submitting this contact form, you acknowledge and agree to the collection of your personal information.',
+      label: `Acepto el <a class="font-bold text-link underline underline-offset-4" href="${getPermalink('/privacy')}">aviso de privacidad</a>.`,
     }}
-    description="Our support team typically responds within 24 business hours."
-  />
-
-  <!-- Features2 Widget ************** -->
-
-  <Features2
-    title="We are here to help!"
-    items={[
+    button="Enviar mensaje"
+  >
+    <ul class="grid gap-3">
       {
-        title: 'General support',
-        description: `Chat with us for inquiries related to account management, website navigation, payment issues, accessing purchased templates or general questions about the website's functionality.`,
-      },
-      {
-        title: 'Contact sales',
-        description:
-          'Chat with us for questions about purchases, customization options, licensing for commercial use, inquiries about specific template, etc.',
-      },
-      {
-        title: 'Technical support',
-        description:
-          'Chat with us when facing issues like template installation, problems editing difficulties, compatibility issues with software or download errors, or other technical challenges related to using the templates.',
-      },
-      {
-        title: 'Phone',
-        description: '+1 (234) 567-890',
-        icon: 'tabler:headset',
-      },
-      {
-        title: 'Email',
-        description: 'contact@support.com',
-        icon: 'tabler:mail',
-      },
-      {
-        title: 'Location',
-        description: '1234 Lorem Ipsum St, 12345, Miami, EEUU',
-        icon: 'tabler:map-pin',
-      },
-    ]}
-  />
+        channels.map(({ icon, label, value, href }) => (
+          <li class="flex items-center gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-soft-lima text-heading">
+              <Icon name={icon} class="h-6 w-6" aria-hidden="true" />
+            </span>
+            <span>
+              <span class="block text-sm font-medium text-muted">{label}</span>
+              {href ? (
+                <a
+                  class="font-bold text-link underline-offset-4 hover:underline"
+                  href={href}
+                  {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {value}
+                </a>
+              ) : (
+                <span class="font-bold text-heading">{value}</span>
+              )}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </ContactUs>
 </Layout>
