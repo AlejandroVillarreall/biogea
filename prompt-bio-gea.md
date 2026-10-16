@@ -1,17 +1,33 @@
 # Prompt: Sitio web de Bio Gea A.C.
 
-Vamos a construir el sitio web de Bio Gea sobre la plantilla AstroWind (ya está en esta carpeta).
+Vamos a construir el sitio web de Bio Gea sobre la plantilla AstroWind (ya está en esta carpeta). Los recursos de la fundación (logo, patrocinadores) están en `imagenes/`.
 
 ## Contexto
 
-Bio Gea Asociación Civil (Bio Gea A.C.) es una fundación de Culiacán, Sinaloa, que organiza colectas de víveres y los entrega a [A QUIÉN APOYAN: familias, comunidades, albergues...]. Hoy comparten su trabajo en Instagram y Facebook. El sitio debe mostrar ese trabajo con un diseño mucho más llamativo, pensado para jóvenes de 18 a 30 años, para que se sumen como voluntarios o donen víveres.
+Bio Gea Asociación Civil (Bio Gea A.C.) es una asociación civil de Culiacán, Sinaloa, que nació en 2013 con un enfoque multidisciplinario: en su equipo hay personas de varias profesiones que trabajan juntas para provocar un cambio en la sociedad. Su objetivo final es **la paz**.
+
+Para lograrlo usan varias herramientas:
+
+- **Divulgación:** publican datos científicos sobre temas ambientales, tecnológicos y de salud, para que la gente entienda mejor las problemáticas de la sociedad.
+- **Colectas y acopios con causa:**
+  - Despensas y útiles escolares para familias vulnerables.
+  - Cenas en hospitales.
+  - Croquetas y acopio para perros y otros animales.
+  - Ropa con causa.
+  - Donativos para personas de la tercera edad.
+  - Juguetes con causa.
+  - Colectas de emergencia cuando pasa algo grave en la ciudad.
+- **Talento local:** organizan eventos donde artistas locales comparten su arte.
+
+Hoy comparten su trabajo en Instagram y Facebook. El sitio debe mostrar todo ese trabajo con un diseño mucho más llamativo, pensado para jóvenes de 18 a 30 años, para que se sumen como voluntarios, donen o participen en sus eventos.
 
 ### Datos oficiales (úsalos tal cual, no los inventes ni los cambies)
 
 - **Nombre completo:** Bio Gea Asociación Civil
 - **Nombre corto para logo y menú:** Bio Gea
 - **Instagram:** @biogeaac → https://instagram.com/biogeaac
-- **Facebook:** [URL DE FACEBOOK]
+- **Facebook:** https://www.facebook.com/biogeaorg
+- **Año de fundación:** 2013
 - **Correo:** biogea.oficial@gmail.com
 - **WhatsApp:** [NÚMERO]
 - **Ubicación:** [DIRECCIÓN O ZONA]
@@ -41,11 +57,11 @@ Si alguna de las dos no está disponible, avísame antes de continuar.
 
 ## FASE 1: Sistema de diseño (con ui-ux-pro-max)
 
-Genera el sistema de diseño de Bio Gea, considerando: fundación sin fines de lucro, colectas de víveres, comunidad, esperanza, naturaleza ("Gea" = tierra), público joven.
+Genera el sistema de diseño de Bio Gea, considerando: asociación civil sin fines de lucro, multidisciplinaria, colectas con causa, divulgación científica, arte local, comunidad, esperanza, paz, naturaleza ("Gea" = tierra), público joven.
 
 Entrégame:
 
-- **Paleta:** primario, secundario, acento, fondos, texto, estados. Con códigos HEX y contraste mínimo WCAG AA. [Si la fundación tiene colores o logo: COLORES AQUÍ]
+- **Paleta:** primario, secundario, acento, fondos, texto, estados. Con códigos HEX y contraste mínimo WCAG AA. Basada en el logo `imagenes/Logobio.jpg`: tres hojas en **verde lima** (~#8DC63F), **azul cian** (~#1BB1E0, con sombra azul ~#1A73BA) y **naranja** (~#F7941D, con sombra ~#F26B21), más **negro** en la figura y el texto "BIO GEA", sobre fondo claro. Ajusta los tonos exactos para que cumplan contraste (por ejemplo, versiones más oscuras para texto o botones).
 - **Tipografía:** una fuente para títulos con personalidad y una para texto muy legible en celular (Google Fonts o Fontsource), con escala de tamaños.
 - **Espaciado,** bordes redondeados, sombras y estilo de las tarjetas.
 - **Estilo de fotos** (tratamiento, recortes, superposiciones) y de íconos.
@@ -67,14 +83,16 @@ Cuando lo apruebe:
 
 1. **Inicio**
    - Hero con frase fuerte, foto grande y botones "Quiero ayudar" y "Ver colectas".
-   - Contadores de impacto animados: [despensas entregadas, familias apoyadas, voluntarios, colectas realizadas].
+   - "Lo que hacemos": las tres líneas de trabajo (colectas con causa, divulgación científica, talento local) y las causas que apoyan (familias, hospitales, animales, tercera edad, niñas y niños, emergencias).
+   - Contadores de impacto animados: [despensas entregadas, familias apoyadas, voluntarios, colectas realizadas]. El único dato real es "desde 2013"; el resto va como `[PLACEHOLDER]`.
    - Últimas 3 colectas en tarjetas.
    - Bloque "Próxima colecta": fecha, lugar y lista de víveres que se necesitan.
    - Llamado final a sumarse.
 
 2. **Colectas**
-   - Usa el blog de AstroWind como "Colectas". Cada colecta es un archivo Markdown con título, fecha, lugar, portada, galería de fotos, texto y cifras (kilos/despensas/familias).
-   - Crea 3 colectas de ejemplo claramente marcadas como EJEMPLO para reemplazarlas después.
+   - Usa el blog de AstroWind como "Colectas". Cada colecta es un archivo Markdown con título, fecha, lugar, **causa** (despensas, útiles escolares, cenas en hospitales, animales, ropa, tercera edad, juguetes, emergencia), portada, galería de fotos, texto y cifras (kilos/despensas/familias).
+   - Permite filtrar las colectas por causa.
+   - Crea 3 colectas de ejemplo de causas distintas, claramente marcadas como EJEMPLO para reemplazarlas después.
    - Cambia rutas y textos de "blog" a "colectas".
 
 3. **Cómo ayudar**
@@ -82,11 +100,14 @@ Cuando lo apruebe:
    - Botón de WhatsApp: [NÚMERO].
 
 4. **Nosotros**
-   - Historia, misión, el equipo y lo que hace única a Bio Gea Asociación Civil.
+   - Historia (desde 2013), misión (cambio social para la paz), el equipo multidisciplinario y lo que hace única a Bio Gea Asociación Civil.
+   - Sección de divulgación: qué temas comparten (ambiente, tecnología, salud) y un enlace a su Instagram para ver las publicaciones.
+   - Sección de talento local: qué tipo de eventos organizan y cómo pueden participar los artistas.
+   - Patrocinadores y aliados, con los logos de `imagenes/patrocinadores.jpg` y `imagenes/patrocinadores2.jpg` (recortados por separado si es posible).
 
 5. **Contacto**
    - Formulario con Web3Forms. Deja la access key en una sola variable fácil de cambiar (`[WEB3FORMS_ACCESS_KEY]`): por ahora será la de mi correo personal y al entregarlo se cambiará por una generada con biogea.oficial@gmail.com.
-   - Botón de WhatsApp [NÚMERO], Instagram @biogeaac, Facebook [URL DE FACEBOOK], correo biogea.oficial@gmail.com y ubicación [DIRECCIÓN O ZONA].
+   - Botón de WhatsApp [NÚMERO], Instagram @biogeaac, Facebook https://www.facebook.com/biogeaorg, correo biogea.oficial@gmail.com y ubicación [DIRECCIÓN O ZONA].
 
 6. **Aviso de privacidad**
    - Sencillo, conforme a la LFPDPPP, con Bio Gea Asociación Civil como responsable de los datos y biogea.oficial@gmail.com como contacto.
