@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bio Gea · Sistema de diseño (vista previa)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,800..900&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  :root{
+    --bg-lima:#8DC63F; --bg-cian:#1BB1E0; --bg-naranja:#F7941D; --bg-azul:#1A73BA; --bg-tinta:#14170F;
+    --text:#14170F; --text-muted:#4B5243; --text-lima:#3D6B12; --text-azul:#135A94; --text-naranja:#A84E06;
+    --surface:#FBFAF4; --surface-card:#FFFFFF; --surface-lima:#EEF6E1; --surface-cian:#E3F5FB; --surface-naranja:#FEF0DE; --border:#E2E0D5;
+    --success:#2F6E14; --warning:#9A4A04; --error:#B42318; --info:#1A63A3; --focus:#135A94;
+    --radius-sm:8px; --radius-md:16px; --radius-leaf:48px 12px 48px 12px; --radius-pill:999px;
+    --shadow-sticker:4px 4px 0 0 var(--text); --shadow-sticker-lg:8px 8px 0 0 var(--text);
+    --shadow-soft:0 1px 2px rgb(20 23 15 / .06), 0 8px 24px -12px rgb(20 23 15 / .18);
+    --font-head:'Archivo', system-ui, sans-serif; --font-body:'Figtree', system-ui, sans-serif;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  @media (max-width:640px){ :root{ --radius-leaf:32px 8px 32px 8px; } }
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;background:var(--surface);color:var(--text);font:400 1.0625rem/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--text-lima);text-underline-offset:3px}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  @media (min-width:768px){.wrap{padding:0 48px}}
+  section{padding:72px 0;border-top:1.5px solid var(--border)}
+  @media (min-width:768px){section{padding:112px 0}}
+  h1,h2,h3,.display{font-family:var(--font-head);letter-spacing:-.02em;text-wrap:balance;margin:0}
+  .display{font-size:clamp(2.75rem,1.6rem + 5.6vw,6rem);font-weight:900;font-stretch:80%;line-height:.92}
+  h1{font-size:clamp(2.25rem,1.5rem + 3.6vw,4.25rem);font-weight:900;font-stretch:85%;line-height:.95}
+  h2{font-size:clamp(1.75rem,1.3rem + 2.2vw,3rem);font-weight:800;font-stretch:90%;line-height:1}
+  h3{font-size:clamp(1.25rem,1.1rem + .7vw,1.625rem);font-weight:800;line-height:1.15}
+  .lead{font-size:clamp(1.125rem,1.05rem + .4vw,1.375rem);font-weight:500;line-height:1.5;color:var(--text-muted);max-width:60ch;text-wrap:pretty}
+  .small{font-size:.875rem;font-weight:500;color:var(--text-muted)}
+  .label{font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .eyebrow{display:inline-flex;gap:.5rem;align-items:center;margin-bottom:16px}
+  .eyebrow b{display:inline-block;width:28px;height:28px;border-radius:14px 4px 14px 4px;background:var(--bg-lima)}
+  .sec-head{margin-bottom:40px;max-width:760px}
+  .sec-head p{margin:16px 0 0}
+
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:10;background:rgb(251 250 244 / .92);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--border)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:900 1.375rem/1 var(--font-head);font-stretch:85%;letter-spacing:-.01em}
+  .brand img{width:44px;height:44px}
+  .nav{display:none;gap:28px;font-weight:600}
+  .nav a{color:var(--text);text-decoration:none}
+  @media (min-width:900px){.nav{display:flex}}
+
+  /* Hero */
+  .hero{padding:48px 0 80px;border:0;overflow:hidden}
+  .hero-grid{display:grid;gap:40px;align-items:center}
+  @media (min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:56px}.hero{padding:72px 0 120px}}
+  .hero .display span{display:inline-block;background:var(--bg-lima);padding:0 .12em;border-radius:.25em .05em .25em .05em;transform:rotate(-1.5deg)}
+  .hero .lead{margin:24px 0 32px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-photo{position:relative;margin:0 16px 16px 0}
+  .hero-photo::before{content:"";position:absolute;inset:16px -16px -16px 16px;background:var(--bg-naranja);border-radius:var(--radius-leaf)}
+  .photo{position:relative;border-radius:var(--radius-leaf);overflow:hidden;background:
+      radial-gradient(circle at 30% 35%, #ffffff55 0 18%, transparent 19%),
+      repeating-linear-gradient(135deg,#d9d5c4 0 14px,#e6e2d3 14px 28px);display:grid;place-items:center;color:var(--text-muted)}
+  .photo .ph{font:700 .8125rem/1.3 var(--font-body);text-transform:uppercase;letter-spacing:.06em;text-align:center;padding:12px;background:#fffd;border-radius:8px}
+  .hero-photo .photo{aspect-ratio:4/5}
+  .leaf-float{position:absolute;width:64px;height:64px;border-radius:40px 8px 40px 8px;animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-6px) rotate(var(--r,0deg))}}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.75rem 1.5rem;border-radius:var(--radius-pill);border:2px solid var(--text);
+       font:700 1.0625rem/1 var(--font-body);color:var(--text);text-decoration:none;cursor:pointer;box-shadow:0 0 0 0 var(--text);
+       transition:transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-sticker)}
+  .btn:active{transform:none;box-shadow:0 0 0 0 var(--text)}
+  .btn-primary{background:var(--bg-lima)}
+  .btn-secondary{background:transparent}
+  .btn-secondary:hover{background:var(--surface-card)}
+  .btn-whatsapp{background:var(--bg-tinta);color:#fff;border-color:var(--bg-tinta)}
+  .btn-whatsapp:hover{box-shadow:4px 4px 0 0 var(--bg-lima)}
+  .btn i{font-size:1.25rem}
+
+  /* Swatches */
+  .grid{display:grid;gap:16px}
+  @media (min-width:768px){.grid{gap:24px}}
+  .sw-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .sw{border-radius:var(--radius-md);overflow:hidden;border:1.5px solid var(--border);background:var(--surface-card)}
+  .sw .chip{height:110px;padding:14px;display:flex;align-items:flex-end;font:800 1.5rem/1 var(--font-head)}
+  .sw .meta{padding:12px 14px;font-size:.875rem;line-height:1.4}
+  .sw .meta b{display:block;font-size:.9375rem}
+  .ok{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--success)}
+  .bad{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--error)}
+  .sub{margin:48px 0 16px}
+  .textpairs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .tp{padding:16px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm)}
+  .tp p{margin:0 0 6px;font-weight:700}
+
+  /* Type */
+  .type-row{display:grid;gap:8px;padding:20px 0;border-bottom:1.5px dashed var(--border)}
+  @media (min-width:768px){.type-row{grid-template-columns:180px 1fr;align-items:baseline;gap:24px}}
+  .fontcards{display:grid;gap:16px;margin-bottom:24px}
+  @media (min-width:768px){.fontcards{grid-template-columns:1fr 1fr}}
+  .fontcard{padding:24px;border-radius:var(--radius-leaf);border:2px solid var(--text);background:var(--surface-card)}
+  .fontcard .big{font-size:4.5rem;line-height:1;margin:8px 0}
+
+  /* Tokens visual */
+  .tokens{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .tok{padding:20px;background:var(--surface-card);border:1.5px solid var(--border);border-radius:var(--radius-md)}
+  .tok .demo{height:96px;margin-bottom:12px;background:var(--surface-lima);border:2px solid var(--text)}
+
+  /* Sticker tag */
+  .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--radius-sm);border:2px solid var(--text);
+       font:700 .8125rem/1 var(--font-body);text-transform:uppercase;letter-spacing:.06em;color:var(--text);transform:rotate(-3deg);transition:transform 200ms var(--ease)}
+  .tag:hover{transform:rotate(0)}
+  .tag i{font-size:1rem}
+  .tag.lima{background:var(--bg-lima)} .tag.cian{background:var(--bg-cian)} .tag.naranja{background:var(--bg-naranja)}
+  .tags{display:flex;flex-wrap:wrap;gap:14px 12px}
+
+  /* Icons */
+  .icons{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .ic{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;text-align:center;font-size:.875rem;font-weight:600}
+  .ic span{width:48px;height:48px;border-radius:24px;display:grid;place-items:center;font-size:24px}
+
+  /* Cards */
+  .cards{grid-template-columns:1fr}
+  @media (min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1024px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{display:flex;flex-direction:column;background:var(--surface-card);border:1.5px solid var(--border);border-radius:var(--radius-leaf);
+        box-shadow:var(--shadow-soft);text-decoration:none;color:var(--text);overflow:hidden;transition:transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease}
+  .card:hover,.card:focus-visible{transform:translate(-2px,-2px);box-shadow:var(--shadow-sticker);border-color:var(--text)}
+  .card .photo{aspect-ratio:4/3;border-radius:0}
+  .card .tag{position:absolute;left:16px;top:16px}
+  .card .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  @media (min-width:768px){.card .body{padding:28px}}
+  .figs{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.875rem;font-weight:600}
+  .figs span{display:inline-flex;align-items:center;gap:6px}
+  .more{margin-top:auto;font-weight:700;color:var(--text-lima);display:inline-flex;align-items:center;gap:6px}
+  .ex{position:absolute;right:12px;top:12px;background:var(--bg-tinta);color:#fff;font:700 .75rem/1 var(--font-body);padding:6px 8px;border-radius:6px;letter-spacing:.06em}
+
+  /* Next collection */
+  .next{display:grid;gap:28px;padding:28px;background:var(--bg-naranja);border:2px solid var(--text);border-radius:var(--radius-leaf);box-shadow:var(--shadow-sticker-lg);margin-top:40px}
+  @media (min-width:900px){.next{grid-template-columns:1fr 1fr;padding:48px;gap:48px}}
+  .next .when{display:flex;flex-wrap:wrap;gap:12px 24px;margin:16px 0 24px;font-weight:700}
+  .next .when span{display:inline-flex;align-items:center;gap:8px}
+  .need{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .need li{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fffffff0;border:2px solid var(--text);border-radius:12px;font-weight:600}
+  .need li i{font-size:1.375rem}
+
+  /* Stats */
+  .stats{grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (min-width:900px){.stats{grid-template-columns:repeat(4,1fr);gap:20px}}
+  .stat{padding:24px 20px;border-radius:var(--radius-leaf);border:2px solid var(--text);display:flex;flex-direction:column;gap:8px;min-height:180px;justify-content:flex-end}
+  .stat__num{font:900 clamp(2.5rem,1.5rem + 4vw,4.5rem)/.9 var(--font-head);font-stretch:80%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .stat__num.ph{font-size:clamp(1.25rem,1rem + 1vw,1.75rem);font-stretch:100%;letter-spacing:0}
+  .stat--tinta{background:var(--bg-tinta);color:var(--surface);border-color:var(--bg-tinta)}
+  .stat--lima{background:var(--bg-lima)} .stat--cian{background:var(--bg-cian)} .stat--naranja{background:var(--bg-naranja)}
+
+  /* Form */
+  .field{display:grid;gap:6px;margin-bottom:16px}
+  .field label{font-weight:700}
+  .field input{min-height:48px;padding:12px 14px;border:2px solid var(--text);border-radius:var(--radius-sm);font:inherit;background:#fff}
+  .field input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .field.err input{border-color:var(--error)}
+  .field .msg{font-size:.875rem;font-weight:600;color:var(--error);display:flex;gap:6px;align-items:center}
+  .alerts{display:grid;gap:10px}
+  .alert{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:var(--radius-sm);font-weight:600;border-left:6px solid}
+  .a-ok{background:#EAF3E3;color:var(--success);border-color:var(--success)}
+  .a-warn{background:#FCF1E4;color:var(--warning);border-color:var(--warning)}
+  .a-err{background:#FBEAE8;color:var(--error);border-color:var(--error)}
+  .a-info{background:#E7F0F8;color:var(--info);border-color:var(--info)}
+  .two{display:grid;gap:32px}
+  @media (min-width:900px){.two{grid-template-columns:1fr 1fr;gap:48px}}
+
+  /* Footer */
+  footer{background:var(--bg-tinta);color:var(--surface);padding:72px 0 40px}
+  footer h2{color:var(--surface)}
+  footer .cta{display:grid;gap:24px;align-items:end;padding-bottom:48px;border-bottom:1.5px solid #ffffff22;margin-bottom:32px}
+  @media (min-width:900px){footer .cta{grid-template-columns:1.4fr 1fr}}
+  footer .cta h2 span{color:var(--bg-lima)}
+  footer .row{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:.9375rem}
+  footer a{color:var(--surface)}
+  .social{display:flex;gap:10px}
+  .social a{width:48px;height:48px;display:grid;place-items:center;border-radius:24px;border:2px solid #ffffff44;font-size:1.5rem;text-decoration:none;transition:background-color 160ms,border-color 160ms,color 160ms}
+  .social a:hover{background:var(--bg-lima);border-color:var(--bg-lima);color:var(--text)}
+
+  /* Banner preview */
+  .preview-note{background:var(--bg-tinta);color:var(--surface);font-size:.875rem;text-align:center;padding:10px 16px}
+  .preview-note b{color:var(--bg-lima)}
+
+  /* Reveal */
+  [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity 500ms var(--ease),transform 500ms var(--ease)}
+  [data-reveal].in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    [data-reveal]{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-note">Vista previa del <b>sistema de diseño</b>. Los textos son de muestra y las fotos son marcadores.</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="../imagenes/biogea_sin_fondogpt.png" alt="" width="44" height="44">Bio Gea</a>
+    <nav class="nav" aria-label="Secciones de la vista previa">
+      <a href="#paleta">Paleta</a><a href="#tipografia">Tipografía</a><a href="#componentes">Componentes</a><a href="#impacto">Impacto</a>
+    </nav>
+    <a class="btn btn-primary" href="#componentes" style="min-height:44px;padding:.5rem 1.1rem;font-size:.9375rem">Quiero ayudar</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div data-reveal>
+        <span class="eyebrow label"><b aria-hidden="true"></b> Culiacán, Sinaloa · desde 2013</span>
+        <h1 class="display">Juntos movemos <span>Culiacán</span> hacia la paz.</h1>
+        <p class="lead">Colectas con causa, ciencia que se entiende y arte local. Así se ve la dirección "Tres hojas" aplicada a la portada.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#componentes">Quiero ayudar <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn-secondary" href="#colectas">Ver colectas</a>
+        </div>
+      </div>
+      <div class="hero-photo" data-reveal>
+        <div class="photo"><span class="ph">Foto hero 4:5<br>voluntarios en colecta</span></div>
+        <span class="leaf-float" style="background:var(--bg-lima);left:-18px;top:28px;--r:-20deg" aria-hidden="true"></span>
+        <span class="leaf-float" style="background:var(--bg-cian);right:-6px;top:-14px;--r:30deg;animation-delay:-2s;width:48px;height:48px" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PALETA -->
+  <section id="paleta">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow label"><b aria-hidden="true"></b> 1 · Paleta</span>
+        <h2>Los colores de las tres hojas</h2>
+        <p class="lead">Sacados del logo. Como fondo llevan texto negro y todos pasan AA. Como texto sobre fondo claro <strong>no</strong> pasan, por eso existen las versiones oscuras.</p>
+      </div>
+
+      <div class="grid sw-grid">
+        <div class="sw"><div class="chip" style="background:var(--bg-lima)">Aa</div><div class="meta"><b>Lima · primario</b>#8DC63F<br><span class="ok"><i class="ti ti-check"></i>8.87:1 con tinta</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--bg-cian)">Aa</div><div class="meta"><b>Cian · secundario</b>#1BB1E0<br><span class="ok"><i class="ti ti-check"></i>7.26:1 con tinta</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--bg-naranja)">Aa</div><div class="meta"><b>Naranja · acento</b>#F7941D<br><span class="ok"><i class="ti ti-check"></i>7.94:1 con tinta</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--bg-azul);color:#fff">Aa</div><div class="meta"><b>Azul profundo</b>#1A73BA<br><span class="ok"><i class="ti ti-check"></i>4.99:1 con blanco</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--bg-tinta);color:var(--surface)">Aa</div><div class="meta"><b>Tinta</b>#14170F<br><span class="ok"><i class="ti ti-check"></i>17.3:1 con papel</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--surface)">Aa</div><div class="meta"><b>Papel · fondo</b>#FBFAF4</div></div>
+      </div>
+
+      <h3 class="sub">Texto sobre papel</h3>
+      <div class="textpairs">
+        <div class="tp"><p style="color:var(--text)">Texto principal</p><span class="small">#14170F · <span class="ok">17.3:1</span></span></div>
+        <div class="tp"><p style="color:var(--text-muted)">Texto secundario</p><span class="small">#4B5243 · <span class="ok">7.8:1</span></span></div>
+        <div class="tp"><p style="color:var(--text-lima)">Enlace de colectas</p><span class="small">#3D6B12 · <span class="ok">6.1:1</span></span></div>
+        <div class="tp"><p style="color:var(--text-azul)">Enlace de divulgación</p><span class="small">#135A94 · <span class="ok">6.9:1</span></span></div>
+        <div class="tp"><p style="color:var(--text-naranja)">Enlace de talento local</p><span class="small">#A84E06 · <span class="ok">5.3:1</span></span></div>
+        <div class="tp"><p style="color:var(--bg-lima)">Lima como texto (prohibido)</p><span class="small">#8DC63F · <span class="bad"><i class="ti ti-x"></i>1.95:1</span></span></div>
+      </div>
+
+      <h3 class="sub">Fondos suaves y estados</h3>
+      <div class="grid sw-grid">
+        <div class="sw"><div class="chip" style="background:var(--surface-lima);font-size:1rem">Sección verde</div><div class="meta">#EEF6E1</div></div>
+        <div class="sw"><div class="chip" style="background:var(--surface-cian);font-size:1rem">Sección azul</div><div class="meta">#E3F5FB</div></div>
+        <div class="sw"><div class="chip" style="background:var(--surface-naranja);font-size:1rem">Sección naranja</div><div class="meta">#FEF0DE</div></div>
+      </div>
+      <div class="alerts" style="margin-top:24px">
+        <div class="alert a-ok"><i class="ti ti-circle-check" aria-hidden="true"></i>¡Listo! Recibimos tu mensaje. · #2F6E14</div>
+        <div class="alert a-warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i>Todavía faltan víveres para esta colecta. · #9A4A04</div>
+        <div class="alert a-err"><i class="ti ti-alert-circle" aria-hidden="true"></i>Revisa tu correo, parece incompleto. · #B42318</div>
+        <div class="alert a-info"><i class="ti ti-info-circle" aria-hidden="true"></i>El centro de acopio abre de 9 a 2. · #1A63A3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPOGRAFIA -->
+  <section id="tipografia" style="background:var(--surface-lima)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow label"><b aria-hidden="true"></b> 2 · Tipografía</span>
+        <h2>Archivo para gritar, Figtree para leer</h2>
+      </div>
+      <div class="fontcards">
+        <div class="fontcard"><span class="label">Títulos · Archivo 900, ancho 80–90</span><p class="big" style="font-family:var(--font-head);font-weight:900;font-stretch:80%">BIO GEA</p><p class="small" style="margin:0">Pesada y condensada, como el logotipo.</p></div>
+        <div class="fontcard" style="border-radius:12px 48px 12px 48px"><span class="label">Texto · Figtree 400–700</span><p class="big" style="font-family:var(--font-body);font-weight:600">Aa Bb 123</p><p class="small" style="margin:0">Cálida y muy legible en celular.</p></div>
+      </div>
+      <div class="type-row"><span class="label small">Display · 44→96 px</span><p class="display" style="margin:0">Súmate hoy</p></div>
+      <div class="type-row"><span class="label small">H1 · 36→68 px</span><h1>Colectas con causa</h1></div>
+      <div class="type-row"><span class="label small">H2 · 28→48 px</span><h2>Próxima colecta de despensas</h2></div>
+      <div class="type-row"><span class="label small">H3 · 20→26 px</span><h3>Cenas en el Hospital Civil</h3></div>
+      <div class="type-row"><span class="label small">Lead · 18→22 px</span><p class="lead" style="margin:0">Cada sábado llevamos cenas calientes a familiares de pacientes que esperan afuera del hospital.</p></div>
+      <div class="type-row"><span class="label small">Texto · 17 px</span><p style="margin:0;max-width:65ch">Bio Gea nació en 2013 con un equipo de varias profesiones que comparten un objetivo: provocar un cambio en la sociedad que nos lleve a la paz. Este es el tamaño del texto corrido en todas las páginas.</p></div>
+      <div class="type-row"><span class="label small">Small · 14 px</span><p class="small" style="margin:0">12 oct 2025 · Culiacán, Sinaloa</p></div>
+      <div class="type-row" style="border:0"><span class="label small">Label · 13 px</span><p class="label" style="margin:0">Colecta · Despensas</p></div>
+    </div>
+  </section>
+
+  <!-- TOKENS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow label"><b aria-hidden="true"></b> 3 · Formas y sombras</span>
+        <h2>La "hoja" y la sombra sticker</h2>
+        <p class="lead">Una esquina muy redondeada y las demás casi rectas, como las hojas del logo. Las sombras son duras, de cartel. Pasa el mouse por encima.</p>
+      </div>
+      <div class="grid tokens">
+        <div class="tok"><div class="demo" style="border-radius:var(--radius-leaf)"></div><b>Radio hoja</b><br><span class="small">48 · 12 · 48 · 12 px</span></div>
+        <div class="tok"><div class="demo" style="border-radius:var(--radius-md);background:var(--surface-cian)"></div><b>Radio tarjeta</b><br><span class="small">16 px</span></div>
+        <div class="tok"><div class="demo" style="border-radius:var(--radius-md);background:#fff;box-shadow:var(--shadow-sticker)"></div><b>Sombra sticker</b><br><span class="small">4 px 4 px 0 tinta</span></div>
+        <div class="tok"><div class="demo" style="border-radius:var(--radius-md);background:#fff;border-color:var(--border);box-shadow:var(--shadow-soft)"></div><b>Sombra suave</b><br><span class="small">tarjetas en reposo</span></div>
+      </div>
+
+      <h3 class="sub">Etiquetas sticker (una por causa)</h3>
+      <div class="tags">
+        <span class="tag lima"><i class="ti ti-basket" aria-hidden="true"></i>Despensas</span>
+        <span class="tag lima"><i class="ti ti-backpack" aria-hidden="true"></i>Útiles escolares</span>
+        <span class="tag lima"><i class="ti ti-soup" aria-hidden="true"></i>Cenas en hospitales</span>
+        <span class="tag lima"><i class="ti ti-dog" aria-hidden="true"></i>Animales</span>
+        <span class="tag lima"><i class="ti ti-shirt" aria-hidden="true"></i>Ropa con causa</span>
+        <span class="tag lima"><i class="ti ti-old" aria-hidden="true"></i>Tercera edad</span>
+        <span class="tag lima"><i class="ti ti-horse-toy" aria-hidden="true"></i>Juguetes</span>
+        <span class="tag naranja"><i class="ti ti-alert-triangle" aria-hidden="true"></i>Emergencia</span>
+        <span class="tag cian"><i class="ti ti-microscope" aria-hidden="true"></i>Divulgación</span>
+        <span class="tag naranja"><i class="ti ti-palette" aria-hidden="true"></i>Talento local</span>
+      </div>
+
+      <h3 class="sub">Íconos (Tabler, trazo 2 px)</h3>
+      <div class="grid icons">
+        <div class="ic"><span style="background:var(--bg-lima)"><i class="ti ti-basket" aria-hidden="true"></i></span>Colectas</div>
+        <div class="ic"><span style="background:var(--bg-cian)"><i class="ti ti-microscope" aria-hidden="true"></i></span>Divulgación</div>
+        <div class="ic"><span style="background:var(--bg-naranja)"><i class="ti ti-palette" aria-hidden="true"></i></span>Talento local</div>
+        <div class="ic"><span style="background:var(--bg-tinta);color:#fff"><i class="ti ti-heart-handshake" aria-hidden="true"></i></span>Voluntariado</div>
+        <div class="ic"><span style="background:var(--surface-lima)"><i class="ti ti-map-pin" aria-hidden="true"></i></span>Centro de acopio</div>
+        <div class="ic"><span style="background:var(--surface-cian)"><i class="ti ti-share" aria-hidden="true"></i></span>Compartir</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTES -->
+  <section id="componentes" style="background:var(--surface-cian)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow label"><b aria-hidden="true"></b> 6.1 · Botones</span>
+        <h2>Botón principal</h2>
+        <p class="lead">Mínimo 48 px de alto. Al pasar el mouse "se despega" como sticker. Prueba también con Tab para ver el foco.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="#">Quiero ayudar <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn btn-secondary" href="#">Ver colectas</a>
+        <a class="btn btn-whatsapp" href="#"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="colectas">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow label"><b aria-hidden="true"></b> 6.2 · Tarjetas</span>
+        <h2>Últimas colectas</h2>
+        <p class="lead">Toda la tarjeta es clicable. Si la colecta todavía no tiene cifras, ese bloque se oculta (lo verás en la tercera tarjeta).</p>
+      </div>
+      <div class="grid cards">
+        <a class="card" href="#" data-reveal>
+          <div class="photo"><span class="ph">Foto 4:3</span><span class="tag lima"><i class="ti ti-basket" aria-hidden="true"></i>Despensas</span><span class="ex">EJEMPLO</span></div>
+          <div class="body">
+            <span class="small">[FECHA] · Culiacán</span>
+            <h3>Colecta de despensas para familias de [PLACEHOLDER]</h3>
+            <div class="figs"><span><i class="ti ti-package" aria-hidden="true"></i>[##] despensas</span><span><i class="ti ti-users" aria-hidden="true"></i>[##] familias</span></div>
+            <span class="more">Ver colecta <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </a>
+        <a class="card" href="#" data-reveal style="transition-delay:70ms">
+          <div class="photo"><span class="ph">Foto 4:3</span><span class="tag lima"><i class="ti ti-dog" aria-hidden="true"></i>Animales</span><span class="ex">EJEMPLO</span></div>
+          <div class="body">
+            <span class="small">[FECHA] · Culiacán</span>
+            <h3>Acopio de croquetas para [PLACEHOLDER]</h3>
+            <div class="figs"><span><i class="ti ti-weight" aria-hidden="true"></i>[##] kg</span></div>
+            <span class="more">Ver colecta <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </a>
+        <a class="card" href="#" data-reveal style="transition-delay:140ms">
+          <div class="photo"><span class="ph">Foto 4:3</span><span class="tag naranja"><i class="ti ti-alert-triangle" aria-hidden="true"></i>Emergencia</span><span class="ex">EJEMPLO</span></div>
+          <div class="body">
+            <span class="small">[FECHA] · Culiacán</span>
+            <h3>Colecta de emergencia: [PLACEHOLDER]</h3>
+            <span class="more">Ver colecta <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </a>
+      </div>
+
+      <div class="next" data-reveal>
+        <div>
+          <span class="label">Próxima colecta</span>
+          <h2 style="margin-top:8px">Despensas para familias de [PLACEHOLDER]</h2>
+          <div class="when">
+            <span><i class="ti ti-calendar" aria-hidden="true"></i>[FECHA]</span>
+            <span><i class="ti ti-map-pin" aria-hidden="true"></i>[LUGAR]</span>
+          </div>
+          <a class="btn" href="#" style="background:var(--surface-card)">Quiero llevar víveres <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div>
+          <span class="label">Lo que más se necesita</span>
+          <ul class="need" style="margin-top:12px">
+            <li><i class="ti ti-square-check" aria-hidden="true"></i>Arroz y frijol</li>
+            <li><i class="ti ti-square-check" aria-hidden="true"></i>Aceite</li>
+            <li><i class="ti ti-square" aria-hidden="true"></i>Atún y enlatados</li>
+            <li><i class="ti ti-square" aria-hidden="true"></i>Artículos de higiene</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="impacto" style="background:var(--surface-naranja)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow label"><b aria-hidden="true"></b> 6.3 · Contador de impacto</span>
+        <h2>Lo que hemos logrado juntos</h2>
+        <p class="lead">El único dato real hoy es "desde 2013", y es el único que se anima. Los demás quedan como marcador hasta que la fundación dé sus cifras.</p>
+      </div>
+      <div class="grid stats">
+        <div class="stat stat--tinta" data-reveal><span class="stat__num" data-count="2013">2013</span><span class="label">Desde</span></div>
+        <div class="stat stat--lima" data-reveal style="transition-delay:70ms"><span class="stat__num ph">[PLACEHOLDER]</span><span class="label">Despensas entregadas</span></div>
+        <div class="stat stat--cian" data-reveal style="transition-delay:140ms"><span class="stat__num ph">[PLACEHOLDER]</span><span class="label">Familias apoyadas</span></div>
+        <div class="stat stat--naranja" data-reveal style="transition-delay:210ms"><span class="stat__num ph">[PLACEHOLDER]</span><span class="label">Voluntarios</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section>
+    <div class="wrap two">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow label"><b aria-hidden="true"></b> Formularios</span>
+        <h2>Campos claros, errores junto al campo</h2>
+        <p class="lead">Etiqueta siempre visible, campos de 48 px y el error justo debajo, con ícono y texto (no solo con color).</p>
+      </div>
+      <form onsubmit="return false">
+        <div class="field"><label for="n">Tu nombre</label><input id="n" placeholder="Ej. Ana López"></div>
+        <div class="field err"><label for="e">Correo</label><input id="e" value="ana@" aria-invalid="true" aria-describedby="e-msg"><span class="msg" id="e-msg"><i class="ti ti-alert-circle" aria-hidden="true"></i>Revisa tu correo, parece incompleto.</span></div>
+        <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+        <p class="small" style="margin-top:12px">Al enviar aceptas el <a href="#">aviso de privacidad</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cta">
+      <h2 style="font-size:clamp(2.25rem,1.5rem + 3.6vw,4.25rem);font-weight:900;font-stretch:85%;line-height:.95">Hay lugar para ti <span>en Bio Gea.</span></h2>
+      <div class="actions"><a class="btn btn-primary" href="#">Quiero ayudar <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
+    </div>
+    <div class="row">
+      <div><strong>Bio Gea Asociación Civil</strong><br><a href="mailto:biogea.oficial@gmail.com">biogea.oficial@gmail.com</a> · <a href="#">Aviso de privacidad</a></div>
+      <div class="social">
+        <a href="https://instagram.com/biogeaac" aria-label="Instagram de Bio Gea"><i class="ti ti-brand-instagram" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/biogeaorg" aria-label="Facebook de Bio Gea"><i class="ti ti-brand-facebook" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach((el) => {
+        const end = +el.dataset.count; if (reduce || !end) return;
+        const start = performance.now(), dur = 1600, from = Math.max(0, end - 40);
+        const tick = (t) => { const p = Math.min(1, (t - start) / dur); el.textContent = Math.round(from + (end - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      });
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
