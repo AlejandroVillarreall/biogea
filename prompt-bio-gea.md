@@ -1,6 +1,6 @@
 # Prompt: Sitio web de Bio Gea A.C.
 
-Vamos a construir el sitio web de Bio Gea sobre la plantilla AstroWind (ya está en esta carpeta). Los recursos de la fundación (logo, patrocinadores) están en `imagenes/`.
+Vamos a construir el sitio web de Bio Gea sobre la plantilla AstroWind (ya está en esta carpeta). Los recursos de la fundación (logo, patrocinadores) están en `imagenes/`. Usa `imagenes/biogea_sin_fondogpt.png` como logo (transparente, solo sobre fondos claros).
 
 ## Contexto
 
