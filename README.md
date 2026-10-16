@@ -110,5 +110,5 @@ Busca `[` en el proyecto para encontrarlos todos. Los principales:
 | Dirección o zona | `CONTACT.location` en `src/navigation.ts` y en `src/pages/privacy.md` |
 | Clave de Web3Forms | `WEB3FORMS_ACCESS_KEY` en `src/navigation.ts` |
 | Próxima colecta (nombre, fecha, lugar, lo que se necesita) | `src/data/proxima-colecta.ts` |
-| Cifras de impacto (despensas, familias, voluntarios, colectas) | `stats` en `src/pages/index.astro` y `src/pages/about.astro` |
+| Cifras de impacto (hoy salen de las colectas publicadas) | `src/data/impacto.ts` |
 | Centro de acopio permanente | `CONTACT.location` en `src/navigation.ts` (página Cómo ayudar) |

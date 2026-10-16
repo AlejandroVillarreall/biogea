@@ -7,6 +7,7 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 import Layout from '~/layouts/PageLayout.astro';
 import Image from '~/components/common/Image.astro';
 import Patrocinadores from '~/components/biogea/Patrocinadores.astro';
+import { IMPACTO } from '~/data/impacto';
 import directivos from '~/assets/images/biogea/equipo/directivos-paulina-jaime.webp';
 import talentoCantante from '~/assets/images/biogea/talento-cantante.jpg';
 import talentoGuitarrista1 from '~/assets/images/biogea/talento-guitarrista-1.jpg';
@@ -287,16 +288,7 @@ const talento = [
     </div>
   </section>
 
-  <Stats
-    title="En números"
-    countUp
-    stats={[
-      { amount: '2013', title: 'Desde' },
-      { amount: '[PLACEHOLDER]', title: 'Colectas realizadas' },
-      { amount: '[PLACEHOLDER]', title: 'Familias apoyadas' },
-      { amount: '[PLACEHOLDER]', title: 'Voluntarios' },
-    ]}
-  />
+  <Stats title="En números" countUp stats={IMPACTO} />
 
   <Patrocinadores />
 
