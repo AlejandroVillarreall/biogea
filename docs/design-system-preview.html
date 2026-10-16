@@ -14,6 +14,7 @@
     --text:#14170F; --text-muted:#4B5243; --text-lima:#3D6B12; --text-azul:#135A94; --text-naranja:#A84E06;
     --surface:#FBFAF4; --surface-card:#FFFFFF; --surface-lima:#EEF6E1; --surface-cian:#E3F5FB; --surface-naranja:#FEF0DE; --border:#E2E0D5;
     --success:#2F6E14; --warning:#9A4A04; --error:#B42318; --info:#1A63A3; --focus:#135A94;
+    --alert-ok:#EAF3E3; --alert-warn:#FCF1E4; --alert-err:#FBEAE8; --alert-info:#E7F0F8;
     --radius-sm:8px; --radius-md:16px; --radius-leaf:48px 12px 48px 12px; --radius-pill:999px;
     --shadow-sticker:4px 4px 0 0 var(--text); --shadow-sticker-lg:8px 8px 0 0 var(--text);
     --shadow-soft:0 1px 2px rgb(20 23 15 / .06), 0 8px 24px -12px rgb(20 23 15 / .18);
@@ -21,6 +22,33 @@
     --ease:cubic-bezier(.2,.8,.2,1);
   }
   @media (max-width:640px){ :root{ --radius-leaf:32px 8px 32px 8px; } }
+
+  /* Modo oscuro (propuesta, solo para evaluar) */
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --text:#F1F0E6; --text-muted:#B5BAA8; --text-lima:#A6D86A; --text-azul:#6CC3EC; --text-naranja:#F9AE57;
+    --surface:#12140E; --surface-card:#1C1F17; --surface-lima:#18210F; --surface-cian:#0E1F26; --surface-naranja:#261A0C; --border:#33382B;
+    --success:#86C95F; --warning:#F2A851; --error:#F4796C; --info:#6FB0E8; --focus:#6CC3EC;
+    --alert-ok:#202A18; --alert-warn:#2D2616; --alert-err:#2D2019; --alert-info:#1D2728;
+    --shadow-soft:0 1px 2px rgb(0 0 0 / .3), 0 8px 24px -12px rgb(0 0 0 / .6);
+  }
+  [data-theme="dark"] .topbar{background:rgb(18 20 14 / .92)}
+  [data-theme="dark"] .btn-primary,[data-theme="dark"] .tag,[data-theme="dark"] .hero .display span,
+  [data-theme="dark"] .stat--lima,[data-theme="dark"] .stat--cian,[data-theme="dark"] .stat--naranja,
+  [data-theme="dark"] .next,[data-theme="dark"] .social a:hover,
+  [data-theme="dark"] [style*="bg-lima"],[data-theme="dark"] [style*="bg-cian"],[data-theme="dark"] [style*="bg-naranja"]{color:#14170F}
+  [data-theme="dark"] .next{border-color:#14170F;box-shadow:8px 8px 0 0 #000}
+  [data-theme="dark"] .next .btn{color:var(--text)}
+  [data-theme="dark"] .btn-whatsapp{border-color:var(--border);background:#0A0B07}
+  [data-theme="dark"] .stat--tinta{background:var(--surface-card);border-color:var(--border)}
+  [data-theme="dark"] footer{background:#0A0B07;border-top:1.5px solid var(--border)}
+  [data-theme="dark"] .photo{background:radial-gradient(circle at 30% 35%, #ffffff14 0 18%, transparent 19%),repeating-linear-gradient(135deg,#2a2d24 0 14px,#23261e 14px 28px)}
+  [data-theme="dark"] .photo .ph{background:#1C1F17dd}
+  .dk{display:none} [data-theme="dark"] .lt{display:none} [data-theme="dark"] .dk{display:inline}
+  .theme-toggle{width:44px;height:44px;display:grid;place-items:center;border-radius:22px;border:2px solid var(--text);background:transparent;color:var(--text);font-size:1.375rem;cursor:pointer;flex:none}
+  .theme-toggle:hover{background:var(--surface-card)}
+  .top-actions{display:flex;align-items:center;gap:10px}
+  footer .logo-big{width:96px;height:96px;margin-bottom:16px}
   *{box-sizing:border-box} html{scroll-behavior:smooth}
   body{margin:0;background:var(--surface);color:var(--text);font:400 1.0625rem/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
@@ -66,6 +94,35 @@
       repeating-linear-gradient(135deg,#d9d5c4 0 14px,#e6e2d3 14px 28px);display:grid;place-items:center;color:var(--text-muted)}
   .photo .ph{font:700 .8125rem/1.3 var(--font-body);text-transform:uppercase;letter-spacing:.06em;text-align:center;padding:12px;background:#fffd;border-radius:8px}
   .hero-photo .photo{aspect-ratio:4/5}
+  .photo > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  /* Testimonio */
+  .quote{margin:40px 0 0;padding:28px;background:var(--surface-card);border:2px solid var(--text);border-radius:12px 48px 12px 48px;display:grid;gap:12px}
+  @media (min-width:900px){.quote{padding:40px}}
+  .quote blockquote{margin:0;font:800 clamp(1.25rem,1.05rem + 1vw,1.75rem)/1.3 var(--font-head);text-wrap:pretty}
+  .quote blockquote::before{content:"“";display:block;font-size:3em;line-height:.6;color:var(--text-lima)}
+
+  /* Galería talento local */
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  @media (min-width:900px){.gallery{grid-template-columns:repeat(4,1fr)}}
+  .gallery figure{margin:0;position:relative;aspect-ratio:3/4;border-radius:var(--radius-leaf);overflow:hidden;border:2px solid var(--text)}
+  .gallery figure:nth-child(even){border-radius:12px 48px 12px 48px}
+  .gallery img{width:100%;height:100%;object-fit:cover}
+  .wide{margin-top:24px;position:relative;aspect-ratio:3/2;border-radius:var(--radius-leaf);overflow:hidden;border:2px solid var(--text);box-shadow:var(--shadow-sticker-lg)}
+  @media (min-width:900px){.wide{aspect-ratio:2/1}}
+  .wide img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+
+  /* Voluntarios */
+  .vol-intro{display:grid;gap:32px;align-items:center;margin-bottom:48px}
+  @media (min-width:900px){.vol-intro{grid-template-columns:1fr 1fr;gap:56px}}
+  .vol-intro .team{border-radius:var(--radius-leaf);overflow:hidden;border:2px solid var(--text);box-shadow:var(--shadow-sticker-lg);aspect-ratio:3/4}
+  .vol-intro .team img{width:100%;height:100%;object-fit:cover}
+  .season{grid-template-columns:repeat(2,1fr)}
+  @media (min-width:900px){.season{grid-template-columns:repeat(4,1fr)}}
+  .season figure{margin:0;display:grid;gap:10px}
+  .season img{aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius-md);border:2px solid var(--text);transition:transform 160ms ease, box-shadow 160ms ease}
+  .season figure:hover img{transform:translate(-2px,-2px);box-shadow:var(--shadow-sticker)}
+  .season figcaption{font-weight:700}
   .leaf-float{position:absolute;width:64px;height:64px;border-radius:40px 8px 40px 8px;animation:float 6s ease-in-out infinite}
   @keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-6px) rotate(var(--r,0deg))}}
 
@@ -154,39 +211,39 @@
   .stat{padding:24px 20px;border-radius:var(--radius-leaf);border:2px solid var(--text);display:flex;flex-direction:column;gap:8px;min-height:180px;justify-content:flex-end}
   .stat__num{font:900 clamp(2.5rem,1.5rem + 4vw,4.5rem)/.9 var(--font-head);font-stretch:80%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
   .stat__num.ph{font-size:clamp(1.25rem,1rem + 1vw,1.75rem);font-stretch:100%;letter-spacing:0}
-  .stat--tinta{background:var(--bg-tinta);color:var(--surface);border-color:var(--bg-tinta)}
+  .stat--tinta{background:var(--bg-tinta);color:#FBFAF4;border-color:var(--bg-tinta)}
   .stat--lima{background:var(--bg-lima)} .stat--cian{background:var(--bg-cian)} .stat--naranja{background:var(--bg-naranja)}
 
   /* Form */
   .field{display:grid;gap:6px;margin-bottom:16px}
   .field label{font-weight:700}
-  .field input{min-height:48px;padding:12px 14px;border:2px solid var(--text);border-radius:var(--radius-sm);font:inherit;background:#fff}
+  .field input{min-height:48px;padding:12px 14px;border:2px solid var(--text);border-radius:var(--radius-sm);font:inherit;background:var(--surface-card);color:var(--text)}
   .field input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
   .field.err input{border-color:var(--error)}
   .field .msg{font-size:.875rem;font-weight:600;color:var(--error);display:flex;gap:6px;align-items:center}
   .alerts{display:grid;gap:10px}
   .alert{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:var(--radius-sm);font-weight:600;border-left:6px solid}
-  .a-ok{background:#EAF3E3;color:var(--success);border-color:var(--success)}
-  .a-warn{background:#FCF1E4;color:var(--warning);border-color:var(--warning)}
-  .a-err{background:#FBEAE8;color:var(--error);border-color:var(--error)}
-  .a-info{background:#E7F0F8;color:var(--info);border-color:var(--info)}
+  .a-ok{background:var(--alert-ok);color:var(--success);border-color:var(--success)}
+  .a-warn{background:var(--alert-warn);color:var(--warning);border-color:var(--warning)}
+  .a-err{background:var(--alert-err);color:var(--error);border-color:var(--error)}
+  .a-info{background:var(--alert-info);color:var(--info);border-color:var(--info)}
   .two{display:grid;gap:32px}
   @media (min-width:900px){.two{grid-template-columns:1fr 1fr;gap:48px}}
 
   /* Footer */
-  footer{background:var(--bg-tinta);color:var(--surface);padding:72px 0 40px}
-  footer h2{color:var(--surface)}
+  footer{background:var(--bg-tinta);color:#FBFAF4;padding:72px 0 40px}
+  footer h2{color:#FBFAF4}
   footer .cta{display:grid;gap:24px;align-items:end;padding-bottom:48px;border-bottom:1.5px solid #ffffff22;margin-bottom:32px}
   @media (min-width:900px){footer .cta{grid-template-columns:1.4fr 1fr}}
   footer .cta h2 span{color:var(--bg-lima)}
   footer .row{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:.9375rem}
-  footer a{color:var(--surface)}
+  footer a{color:#FBFAF4}
   .social{display:flex;gap:10px}
   .social a{width:48px;height:48px;display:grid;place-items:center;border-radius:24px;border:2px solid #ffffff44;font-size:1.5rem;text-decoration:none;transition:background-color 160ms,border-color 160ms,color 160ms}
   .social a:hover{background:var(--bg-lima);border-color:var(--bg-lima);color:var(--text)}
 
   /* Banner preview */
-  .preview-note{background:var(--bg-tinta);color:var(--surface);font-size:.875rem;text-align:center;padding:10px 16px}
+  .preview-note{background:var(--bg-tinta);color:#FBFAF4;font-size:.875rem;text-align:center;padding:10px 16px}
   .preview-note b{color:var(--bg-lima)}
 
   /* Reveal */
@@ -206,9 +263,12 @@
   <div class="wrap">
     <a class="brand" href="#"><img src="../imagenes/biogea_sin_fondogpt.png" alt="" width="44" height="44">Bio Gea</a>
     <nav class="nav" aria-label="Secciones de la vista previa">
-      <a href="#paleta">Paleta</a><a href="#tipografia">Tipografía</a><a href="#componentes">Componentes</a><a href="#impacto">Impacto</a>
+      <a href="#paleta">Paleta</a><a href="#colectas">Colectas</a><a href="#talento">Talento</a><a href="#voluntarios">Voluntarios</a>
     </nav>
-    <a class="btn btn-primary" href="#componentes" style="min-height:44px;padding:.5rem 1.1rem;font-size:.9375rem">Quiero ayudar</a>
+    <div class="top-actions">
+      <button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false" aria-label="Activar modo oscuro"><i class="ti ti-moon" aria-hidden="true"></i></button>
+      <a class="btn btn-primary" href="#componentes" style="min-height:44px;padding:.5rem 1.1rem;font-size:.9375rem">Quiero ayudar</a>
+    </div>
   </div>
 </header>
 
@@ -226,7 +286,7 @@
         </div>
       </div>
       <div class="hero-photo" data-reveal>
-        <div class="photo"><span class="ph">Foto hero 4:5<br>voluntarios en colecta</span></div>
+        <div class="photo"><img src="../imagenes/casacuna_colecta.jpg" alt="Banda local tocando en un escenario junto a un cartel que dice Dona tus útiles" style="object-position:58% 50%"></div>
         <span class="leaf-float" style="background:var(--bg-lima);left:-18px;top:28px;--r:-20deg" aria-hidden="true"></span>
         <span class="leaf-float" style="background:var(--bg-cian);right:-6px;top:-14px;--r:30deg;animation-delay:-2s;width:48px;height:48px" aria-hidden="true"></span>
       </div>
@@ -248,30 +308,30 @@
         <div class="sw"><div class="chip" style="background:var(--bg-naranja)">Aa</div><div class="meta"><b>Naranja · acento</b>#F7941D<br><span class="ok"><i class="ti ti-check"></i>7.94:1 con tinta</span></div></div>
         <div class="sw"><div class="chip" style="background:var(--bg-azul);color:#fff">Aa</div><div class="meta"><b>Azul profundo</b>#1A73BA<br><span class="ok"><i class="ti ti-check"></i>4.99:1 con blanco</span></div></div>
         <div class="sw"><div class="chip" style="background:var(--bg-tinta);color:var(--surface)">Aa</div><div class="meta"><b>Tinta</b>#14170F<br><span class="ok"><i class="ti ti-check"></i>17.3:1 con papel</span></div></div>
-        <div class="sw"><div class="chip" style="background:var(--surface)">Aa</div><div class="meta"><b>Papel · fondo</b>#FBFAF4</div></div>
+        <div class="sw"><div class="chip" style="background:var(--surface)">Aa</div><div class="meta"><b><span class="lt">Papel</span><span class="dk">Fondo oscuro</span> · fondo</b><span class="lt">#FBFAF4</span><span class="dk">#12140E</span></div></div>
       </div>
 
-      <h3 class="sub">Texto sobre papel</h3>
+      <h3 class="sub"><span class="lt">Texto sobre papel</span><span class="dk">Texto sobre fondo oscuro</span></h3>
       <div class="textpairs">
-        <div class="tp"><p style="color:var(--text)">Texto principal</p><span class="small">#14170F · <span class="ok">17.3:1</span></span></div>
-        <div class="tp"><p style="color:var(--text-muted)">Texto secundario</p><span class="small">#4B5243 · <span class="ok">7.8:1</span></span></div>
-        <div class="tp"><p style="color:var(--text-lima)">Enlace de colectas</p><span class="small">#3D6B12 · <span class="ok">6.1:1</span></span></div>
-        <div class="tp"><p style="color:var(--text-azul)">Enlace de divulgación</p><span class="small">#135A94 · <span class="ok">6.9:1</span></span></div>
-        <div class="tp"><p style="color:var(--text-naranja)">Enlace de talento local</p><span class="small">#A84E06 · <span class="ok">5.3:1</span></span></div>
-        <div class="tp"><p style="color:var(--bg-lima)">Lima como texto (prohibido)</p><span class="small">#8DC63F · <span class="bad"><i class="ti ti-x"></i>1.95:1</span></span></div>
+        <div class="tp"><p style="color:var(--text)">Texto principal</p><span class="small"><span class="lt">#14170F · <span class="ok">17.3:1</span></span><span class="dk">#F1F0E6 · <span class="ok">16.2:1</span></span></span></div>
+        <div class="tp"><p style="color:var(--text-muted)">Texto secundario</p><span class="small"><span class="lt">#4B5243 · <span class="ok">7.8:1</span></span><span class="dk">#B5BAA8 · <span class="ok">9.3:1</span></span></span></div>
+        <div class="tp"><p style="color:var(--text-lima)">Enlace de colectas</p><span class="small"><span class="lt">#3D6B12 · <span class="ok">6.1:1</span></span><span class="dk">#A6D86A · <span class="ok">11.2:1</span></span></span></div>
+        <div class="tp"><p style="color:var(--text-azul)">Enlace de divulgación</p><span class="small"><span class="lt">#135A94 · <span class="ok">6.9:1</span></span><span class="dk">#6CC3EC · <span class="ok">9.4:1</span></span></span></div>
+        <div class="tp"><p style="color:var(--text-naranja)">Enlace de talento local</p><span class="small"><span class="lt">#A84E06 · <span class="ok">5.3:1</span></span><span class="dk">#F9AE57 · <span class="ok">9.9:1</span></span></span></div>
+        <div class="tp"><p style="color:var(--bg-lima)">Lima como texto<span class="lt"> (prohibido)</span></p><span class="small"><span class="lt">#8DC63F · <span class="bad"><i class="ti ti-x"></i>1.95:1</span></span><span class="dk">#8DC63F · <span class="ok">9.1:1</span> (usa --text-lima)</span></span></div>
       </div>
 
       <h3 class="sub">Fondos suaves y estados</h3>
       <div class="grid sw-grid">
-        <div class="sw"><div class="chip" style="background:var(--surface-lima);font-size:1rem">Sección verde</div><div class="meta">#EEF6E1</div></div>
-        <div class="sw"><div class="chip" style="background:var(--surface-cian);font-size:1rem">Sección azul</div><div class="meta">#E3F5FB</div></div>
-        <div class="sw"><div class="chip" style="background:var(--surface-naranja);font-size:1rem">Sección naranja</div><div class="meta">#FEF0DE</div></div>
+        <div class="sw"><div class="chip" style="background:var(--surface-lima);font-size:1rem">Sección verde</div><div class="meta"><span class="lt">#EEF6E1</span><span class="dk">#18210F</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--surface-cian);font-size:1rem">Sección azul</div><div class="meta"><span class="lt">#E3F5FB</span><span class="dk">#0E1F26</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--surface-naranja);font-size:1rem">Sección naranja</div><div class="meta"><span class="lt">#FEF0DE</span><span class="dk">#261A0C</span></div></div>
       </div>
       <div class="alerts" style="margin-top:24px">
-        <div class="alert a-ok"><i class="ti ti-circle-check" aria-hidden="true"></i>¡Listo! Recibimos tu mensaje. · #2F6E14</div>
-        <div class="alert a-warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i>Todavía faltan víveres para esta colecta. · #9A4A04</div>
-        <div class="alert a-err"><i class="ti ti-alert-circle" aria-hidden="true"></i>Revisa tu correo, parece incompleto. · #B42318</div>
-        <div class="alert a-info"><i class="ti ti-info-circle" aria-hidden="true"></i>El centro de acopio abre de 9 a 2. · #1A63A3</div>
+        <div class="alert a-ok"><i class="ti ti-circle-check" aria-hidden="true"></i>¡Listo! Recibimos tu mensaje. · <span class="lt">#2F6E14</span><span class="dk">#86C95F · 7.5:1</span></div>
+        <div class="alert a-warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i>Todavía faltan víveres para esta colecta. · <span class="lt">#9A4A04</span><span class="dk">#F2A851 · 7.5:1</span></div>
+        <div class="alert a-err"><i class="ti ti-alert-circle" aria-hidden="true"></i>Revisa tu correo, parece incompleto. · <span class="lt">#B42318</span><span class="dk">#F4796C · 5.9:1</span></div>
+        <div class="alert a-info"><i class="ti ti-info-circle" aria-hidden="true"></i>El centro de acopio abre de 9 a 2. · <span class="lt">#1A63A3</span><span class="dk">#6FB0E8 · 6.6:1</span></div>
       </div>
     </div>
   </section>
@@ -309,8 +369,8 @@
       <div class="grid tokens">
         <div class="tok"><div class="demo" style="border-radius:var(--radius-leaf)"></div><b>Radio hoja</b><br><span class="small">48 · 12 · 48 · 12 px</span></div>
         <div class="tok"><div class="demo" style="border-radius:var(--radius-md);background:var(--surface-cian)"></div><b>Radio tarjeta</b><br><span class="small">16 px</span></div>
-        <div class="tok"><div class="demo" style="border-radius:var(--radius-md);background:#fff;box-shadow:var(--shadow-sticker)"></div><b>Sombra sticker</b><br><span class="small">4 px 4 px 0 tinta</span></div>
-        <div class="tok"><div class="demo" style="border-radius:var(--radius-md);background:#fff;border-color:var(--border);box-shadow:var(--shadow-soft)"></div><b>Sombra suave</b><br><span class="small">tarjetas en reposo</span></div>
+        <div class="tok"><div class="demo" style="border-radius:var(--radius-md);background:var(--surface-card);box-shadow:var(--shadow-sticker)"></div><b>Sombra sticker</b><br><span class="small">4 px 4 px 0 tinta</span></div>
+        <div class="tok"><div class="demo" style="border-radius:var(--radius-md);background:var(--surface-card);border-color:var(--border);box-shadow:var(--shadow-soft)"></div><b>Sombra suave</b><br><span class="small">tarjetas en reposo</span></div>
       </div>
 
       <h3 class="sub">Etiquetas sticker (una por causa)</h3>
@@ -360,36 +420,41 @@
       <div class="sec-head">
         <span class="eyebrow label"><b aria-hidden="true"></b> 6.2 · Tarjetas</span>
         <h2>Últimas colectas</h2>
-        <p class="lead">Toda la tarjeta es clicable. Si la colecta todavía no tiene cifras, ese bloque se oculta (lo verás en la tercera tarjeta).</p>
+        <p class="lead">Toda la tarjeta es clicable. Si la colecta todavía no tiene cifras, ese bloque se oculta (lo verás en la de Casa Cuna).</p>
       </div>
       <div class="grid cards">
         <a class="card" href="#" data-reveal>
-          <div class="photo"><span class="ph">Foto 4:3</span><span class="tag lima"><i class="ti ti-basket" aria-hidden="true"></i>Despensas</span><span class="ex">EJEMPLO</span></div>
+          <div class="photo"><img src="../imagenes/colecta_utiles.jpg" alt="Voluntarios de Bio Gea con mochilas y útiles escolares en el Ejército de Salvación" loading="lazy"><span class="tag lima"><i class="ti ti-backpack" aria-hidden="true"></i>Útiles escolares</span></div>
           <div class="body">
-            <span class="small">[FECHA] · Culiacán</span>
-            <h3>Colecta de despensas para familias de [PLACEHOLDER]</h3>
-            <div class="figs"><span><i class="ti ti-package" aria-hidden="true"></i>[##] despensas</span><span><i class="ti ti-users" aria-hidden="true"></i>[##] familias</span></div>
+            <span class="small">[FECHA] · Ejército de Salvación, Culiacán</span>
+            <h3>Útiles escolares para los niños del Ejército de Salvación</h3>
+            <div class="figs"><span><i class="ti ti-backpack" aria-hidden="true"></i>[##] paquetes de útiles</span><span><i class="ti ti-mood-kid" aria-hidden="true"></i>[##] niños</span></div>
             <span class="more">Ver colecta <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>
         <a class="card" href="#" data-reveal style="transition-delay:70ms">
-          <div class="photo"><span class="ph">Foto 4:3</span><span class="tag lima"><i class="ti ti-dog" aria-hidden="true"></i>Animales</span><span class="ex">EJEMPLO</span></div>
+          <div class="photo"><img src="../imagenes/casacuna_colecta.jpg" alt="Voluntarios de Bio Gea en la recepción de Casa Cuna" loading="lazy" style="object-position:50% 70%"><span class="tag lima"><i class="ti ti-baby-carriage" aria-hidden="true"></i>[CAUSA]</span></div>
           <div class="body">
-            <span class="small">[FECHA] · Culiacán</span>
-            <h3>Acopio de croquetas para [PLACEHOLDER]</h3>
-            <div class="figs"><span><i class="ti ti-weight" aria-hidden="true"></i>[##] kg</span></div>
+            <span class="small">[FECHA] · Casa Cuna, Culiacán</span>
+            <h3>Visita y colecta en Casa Cuna</h3>
             <span class="more">Ver colecta <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>
         <a class="card" href="#" data-reveal style="transition-delay:140ms">
-          <div class="photo"><span class="ph">Foto 4:3</span><span class="tag naranja"><i class="ti ti-alert-triangle" aria-hidden="true"></i>Emergencia</span><span class="ex">EJEMPLO</span></div>
+          <div class="photo"><img src="../imagenes/eventos.jpg" alt="Cantante de una banda local en concierto" loading="lazy" style="object-position:50% 20%"><span class="tag naranja"><i class="ti ti-palette" aria-hidden="true"></i>Talento local</span></div>
           <div class="body">
-            <span class="small">[FECHA] · Culiacán</span>
-            <h3>Colecta de emergencia: [PLACEHOLDER]</h3>
-            <span class="more">Ver colecta <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
+            <span class="small">[FECHA] · Intrépoli, Culiacán</span>
+            <h3>Concierto "Dona tus útiles" con bandas locales</h3>
+            <div class="figs"><span><i class="ti ti-music" aria-hidden="true"></i>[##] bandas</span></div>
+            <span class="more">Ver evento <i class="ti ti-arrow-right" aria-hidden="true"></i></span>
           </div>
         </a>
       </div>
+
+      <figure class="quote" data-reveal>
+        <blockquote>BioGea, muchas gracias por formar parte de esta ayuda a nuestros niños, los pequeños fueron apoyados con útiles escolares. Muchísimas gracias.</blockquote>
+        <figcaption class="small">Ejército de Salvación Culiacán, en Facebook</figcaption>
+      </figure>
 
       <div class="next" data-reveal>
         <div>
@@ -431,6 +496,45 @@
     </div>
   </section>
 
+  <!-- TALENTO LOCAL -->
+  <section id="talento">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow label"><b aria-hidden="true" style="background:var(--bg-naranja)"></b> Talento local</span>
+        <h2>El escenario también es para ti</h2>
+        <p class="lead">Bandas y artistas de Culiacán que tocan para juntar víveres y útiles. Las fotos van en vertical 3:4, con el borde de hoja alternado.</p>
+      </div>
+      <div class="grid gallery">
+        <figure data-reveal><img src="../imagenes/eventos.jpg" alt="Cantante de la banda con el micrófono" loading="lazy" style="object-position:50% 25%"></figure>
+        <figure data-reveal style="transition-delay:70ms"><img src="../imagenes/eventos3.jpg" alt="Guitarrista tocando con la batería al fondo" loading="lazy"></figure>
+        <figure data-reveal style="transition-delay:140ms"><img src="../imagenes/eventos2.jpg" alt="Guitarrista con guitarra eléctrica negra" loading="lazy"></figure>
+        <figure data-reveal style="transition-delay:210ms"><img src="../imagenes/eventos4.jpg" alt="Baterista tocando una batería azul" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOLUNTARIOS -->
+  <section id="voluntarios" style="background:var(--surface-lima)">
+    <div class="wrap">
+      <div class="vol-intro">
+        <div>
+          <span class="eyebrow label"><b aria-hidden="true"></b> Voluntariado</span>
+          <h2>Hay lugar para ti en el equipo</h2>
+          <p class="lead" style="margin:16px 0 28px">Estudiantes, profesionistas y gente con ganas de ayudar. Cada temporada se suman voluntarios nuevos.</p>
+          <a class="btn btn-primary" href="#">Quiero ser voluntario <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="team" data-reveal><img src="../imagenes/ayudas.webp" alt="Dos fotos del equipo de voluntarios de Bio Gea posando juntos" loading="lazy"></div>
+      </div>
+      <h3 class="sub" style="margin-top:0">Voluntarios por temporada</h3>
+      <div class="grid season">
+        <figure data-reveal><img src="../imagenes/voluntarios_tem1.webp" alt="Voluntarios por temporada: Paul y Ari" loading="lazy"><figcaption>Paul y Ari</figcaption></figure>
+        <figure data-reveal style="transition-delay:70ms"><img src="../imagenes/voluntarios_tem2.webp" alt="Voluntarios por temporada: Abril y Mayra" loading="lazy"><figcaption>Abril y Mayra</figcaption></figure>
+        <figure data-reveal style="transition-delay:140ms"><img src="../imagenes/voluntarios_tem3.webp" alt="Voluntarios por temporada: Carlos y José L" loading="lazy"><figcaption>Carlos y José L</figcaption></figure>
+        <figure data-reveal style="transition-delay:210ms"><img src="../imagenes/voluntarios_tem4.webp" alt="Voluntarios por temporada: María F y Ana C" loading="lazy"><figcaption>María F y Ana C</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <!-- FORM -->
   <section>
     <div class="wrap two">
@@ -451,6 +555,7 @@
 
 <footer>
   <div class="wrap">
+    <img class="logo-big" src="../imagenes/biogea_sin_fondogpt.png" alt="" width="96" height="96">
     <div class="cta">
       <h2 style="font-size:clamp(2.25rem,1.5rem + 3.6vw,4.25rem);font-weight:900;font-stretch:85%;line-height:.95">Hay lugar para ti <span>en Bio Gea.</span></h2>
       <div class="actions"><a class="btn btn-primary" href="#">Quiero ayudar <i class="ti ti-arrow-right" aria-hidden="true"></i></a></div>
@@ -466,6 +571,19 @@
 </footer>
 
 <script>
+  const root = document.documentElement, toggle = document.getElementById('themeToggle');
+  const setTheme = (t) => {
+    const dark = t === 'dark';
+    root.dataset.theme = t;
+    toggle.setAttribute('aria-pressed', dark);
+    toggle.setAttribute('aria-label', dark ? 'Activar modo claro' : 'Activar modo oscuro');
+    toggle.innerHTML = `<i class="ti ti-${dark ? 'sun' : 'moon'}" aria-hidden="true"></i>`;
+    try { localStorage.setItem('bg-theme', t); } catch (e) {}
+  };
+  let saved = 'light'; try { saved = localStorage.getItem('bg-theme') || 'light'; } catch (e) {}
+  setTheme(saved);
+  toggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {

@@ -72,9 +72,56 @@ Logo de referencia: `imagenes/biogea_sin_fondogpt.png`, colores verificados con 
 | `--info` | `#1A63A3` | Mensajes informativos |
 | `--focus` | `#135A94` | Anillo de foco, 3 px con 2 px de separación |
 
-### Modo oscuro: propuesta de desactivarlo
+### Modo oscuro
 
-El logo transparente deja un halo de color sobre fondos oscuros, y la paleta está pensada para papel claro. Propongo **desactivar el modo oscuro** (AstroWind lo permite desde `src/config.yaml`). Para el contraste visual ya usamos bloques en tinta (el pie de página y el bloque de llamado final).
+Aprobado. Se mantiene `theme: 'system'` en `src/config.yaml`: el sitio sigue la preferencia del sistema y el botón sol/luna de AstroWind permite cambiarlo. Los tokens se redefinen bajo `.dark` (la clase que pone AstroWind en `<html>`); los nombres no cambian, solo los valores.
+
+**Lo que NO cambia:** los colores de marca (`--bg-lima`, `--bg-cian`, `--bg-naranja`) siguen igual y siempre llevan texto tinta `#14170F` encima, en los dos modos. Botones primarios, etiquetas sticker, contadores y el bloque "Próxima colecta" se ven idénticos.
+
+#### Texto (contraste sobre el fondo más claro de cada uno)
+
+| Token | Claro | Oscuro | Contraste oscuro (fondo / tarjeta) |
+| --- | --- | --- | --- |
+| `--text` | `#14170F` | `#F1F0E6` | **16.21 / 14.59 : 1** ✅ AAA |
+| `--text-muted` | `#4B5243` | `#B5BAA8` | **9.32 / 8.39 : 1** ✅ AAA |
+| `--text-lima` | `#3D6B12` | `#A6D86A` | **11.18 / 10.06 : 1** ✅ AAA |
+| `--text-azul` | `#135A94` | `#6CC3EC` | **9.41 / 8.47 : 1** ✅ AAA |
+| `--text-naranja` | `#A84E06` | `#F9AE57` | **9.91 / 8.92 : 1** ✅ AAA |
+
+El texto principal es hueso, no blanco puro, para que no deslumbre.
+
+#### Fondos
+
+| Token | Claro | Oscuro |
+| --- | --- | --- |
+| `--surface` | `#FBFAF4` | `#12140E` (negro verdoso) |
+| `--surface-card` | `#FFFFFF` | `#1C1F17` |
+| `--surface-lima` | `#EEF6E1` | `#18210F` |
+| `--surface-cian` | `#E3F5FB` | `#0E1F26` |
+| `--surface-naranja` | `#FEF0DE` | `#261A0C` |
+| `--border` | `#E2E0D5` | `#33382B` |
+| Pie de página | `#14170F` | `#0A0B07` + borde superior `--border` |
+
+Todos los textos de la tabla anterior pasan AAA (≥ 8.3 : 1) también sobre las tres secciones suaves.
+
+#### Estados
+
+| Token | Claro | Oscuro | Fondo de alerta (claro / oscuro) | Contraste oscuro (texto / fondo de alerta) |
+| --- | --- | --- | --- | --- |
+| `--success` | `#2F6E14` | `#86C95F` | `#EAF3E3` / `#202A18` | **9.30 / 7.49 : 1** ✅ |
+| `--warning` | `#9A4A04` | `#F2A851` | `#FCF1E4` / `#2D2616` | **9.27 / 7.49 : 1** ✅ |
+| `--error` | `#B42318` | `#F4796C` | `#FBEAE8` / `#2D2019` | **6.89 / 5.85 : 1** ✅ |
+| `--info` | `#1A63A3` | `#6FB0E8` | `#E7F0F8` / `#1D2728` | **7.99 / 6.59 : 1** ✅ |
+| `--focus` | `#135A94` | `#6CC3EC` | — | **9.41 : 1** ✅ |
+
+#### Reglas del modo oscuro
+
+- Lima, cian y naranja **sí** pasan como texto sobre fondo oscuro (lima `#8DC63F` = 9.08 : 1), pero se usan las versiones `--text-*` para que el código sea igual en los dos modos.
+- La sombra sticker usa `--text`, así que en oscuro se vuelve hueso; el bloque naranja grande usa sombra negra para no brillar de más.
+- Botón de WhatsApp: fondo `#0A0B07` con borde `--border`, para que se separe del fondo.
+- Bloque "Desde 2013" en tinta: en oscuro pasa a `--surface-card` con borde `--border`.
+- Campos de formulario: fondo `--surface-card`, texto `--text`, borde `--text` (14.59 : 1).
+- Logo: se usa el mismo PNG transparente. En oscuro se nota un ligero halo en los bordes; se revisó en la vista previa y se aceptó.
 
 ---
 
