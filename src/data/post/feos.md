@@ -9,5 +9,5 @@ excerpt: Se realizó una colecta con música envivo en el café 532 Craftbar
 image: ~/assets/images/colectas/img-20261023-wa0119.jpg
 imageAlt: Feos
 imagePosition: center
-draft: true
+draft: false
 ---
