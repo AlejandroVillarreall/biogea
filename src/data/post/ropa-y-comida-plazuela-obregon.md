@@ -11,6 +11,13 @@ excerpt: Para ser parte de Bio Gea se necesita empatía real, ganas genuinas de 
 image: ~/assets/images/colectas/ropa-y-comida-plazuela-obregon/entregas_obregon1.webp
 imageAlt: Voluntarios de Bio Gea repartiendo ropa y comida en la plazuela Álvaro Obregón
 imagePosition: bottom
+galeria:
+  - ~/assets/images/colectas/ropa-y-comida-plazuela-obregon/entregas_obregon1.webp
+  - ~/assets/images/colectas/ropa-y-comida-plazuela-obregon/entregas_obregon2.jpg
+  - ~/assets/images/colectas/ropa-y-comida-plazuela-obregon/entregas_obregon3.webp
+  - ~/assets/images/colectas/ropa-y-comida-plazuela-obregon/entregas_obregon4.webp
+  - ~/assets/images/colectas/ropa-y-comida-plazuela-obregon/entregas_obregon5.jpg
+  - ~/assets/images/colectas/ropa-y-comida-plazuela-obregon/entregas_obregon6.jpg
 ---
 
 Aquí no hay espacio para el egoísmo, la flojera ni la apatía. Si no vienes a sumar, este no es tu lugar. En esta familia se trabaja, se apoya y se comparte.

@@ -8,6 +8,8 @@ lugar: En Acción Solo Por Amor I.A.P., Culiacán
 excerpt: Entregamos donativos para los adultos mayores de En Acción Solo Por Amor I.A.P. Gracias a quienes confían en nosotros para seguir ayudando.
 image: ~/assets/images/colectas/donativos-en-accion-solo-por-amor/donativos_accion_amor.webp
 imageAlt: Voluntarios de Bio Gea junto a los pañales y protectores donados para adultos mayores
+galeria:
+  - ~/assets/images/colectas/donativos-en-accion-solo-por-amor/donativos_accion_amor.webp
 ---
 
 En esta ocasión los donativos fueron nuevamente para [En Acción Solo Por Amor I.A.P.](https://instagram.com/enaccionsoloporamor.iap)

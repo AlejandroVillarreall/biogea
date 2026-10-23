@@ -6,6 +6,8 @@ lugar: Casa Cuna, Culiacán
 excerpt: La disposición y el entusiasmo por compartir nuestro tiempo son más que un requisito, son parte de la esencia de Bio Gea.
 image: ~/assets/images/colectas/casa-cuna-tarde-de-juegos/casa_cuna_sonrisas.jpg
 imageAlt: Voluntarios de Bio Gea en la recepción de Casa Cuna
+galeria:
+  - ~/assets/images/colectas/casa-cuna-tarde-de-juegos/casa_cuna_sonrisas.jpg
 ---
 
 Aquí no cabe el "nunca puedo".

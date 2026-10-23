@@ -1,45 +1,43 @@
-# Panel de administración (pendiente)
+# Panel de administración (Pages CMS)
 
-Idea para que el dueño de Bio Gea (o quien se designe) pueda **subir colectas y fotos desde el celular**, sin tocar código. Quedó pendiente el 16 de octubre de 2026.
+Con **Pages CMS** se pueden agregar y editar colectas **desde el celular**, sin tocar código. Se llena un formulario, se suben las fotos desde la galería del teléfono y al guardar la colecta aparece en el sitio en un par de minutos (Pages CMS guarda el cambio en GitHub y Cloudflare Pages vuelve a publicar solo).
 
-## Opción 1: panel de administración (recomendada)
+- Dirección del panel: **https://app.pagescms.org**
+- Configuración: `.pages.yml` en la raíz del repositorio.
 
-Una página como `biogea.pages.dev/admin` con un formulario:
+## Configurarlo (una sola vez, el desarrollador)
 
-```
-Título:      [__________________]
-Fecha:       [ 15/11/2026 ]
-Causa:       [ Despensas      ▼]
-Lugar:       [__________________]
-Cifras:      [ + agregar ]
-Portada:     [ Subir foto ]
-Galería:     [ Subir fotos ]
-Texto:       [__________________]
-             [ Publicar ]
-```
+1. Entra a https://app.pagescms.org y pulsa **Sign in with GitHub**.
+2. Instala la **GitHub App** de Pages CMS en la cuenta dueña del repositorio y dale acceso al repositorio `biogea`.
+3. Abre el repositorio `biogea` (rama `main`). Debe aparecer la sección **Colectas**.
 
-Se llena, se suben las fotos desde la galería del celular, se pulsa **Publicar** y en un par de minutos la colecta aparece en el sitio. Por dentro, el panel guarda el archivo en GitHub y Cloudflare Pages vuelve a publicar solo.
+## Quién puede subir contenido
 
-Herramientas gratuitas que lo hacen con proyectos como este:
+- **El desarrollador:** entra con su cuenta de GitHub.
+- **Bio Gea:** se le invita como **colaborador por correo** desde Pages CMS (por ejemplo, a biogea.oficial@gmail.com). **No necesita cuenta de GitHub.** Los colaboradores pueden crear y editar colectas y fotos, pero no pueden cambiar la configuración del panel ni invitar a otras personas.
 
-- **Pages CMS** (pagescms.org): la más sencilla; se entra con una cuenta de GitHub.
-- **Sveltia CMS** o **Decap CMS**: paneles que viven dentro del propio sitio. AstroWind ya trae Decap a medio configurar en `public/decapcms/` (la página `/decapcms`).
+Nadie más puede publicar, aunque encuentre la página del panel.
 
-Al configurarlo, revisar en la documentación de la herramienta elegida cómo funciona el inicio de sesión en ese momento, porque cambia con el tiempo.
+## Agregar una colecta
 
-## Opción 2: directo en GitHub desde el celular
+1. En **Colectas**, pulsa **Add an entry** (agregar).
+2. Llena los campos. Los obligatorios son Título, Fecha y Causa.
+   - **Causa:** se elige de la lista; es la que se usa para filtrar en /colectas.
+   - **Cifras:** un resultado por renglón (ej. "100 tamales").
+   - **Portada:** la foto principal. **Galería:** todas las fotos, en el orden en que se quieren mostrar (la portada puede estar también aquí; siempre sale primero).
+   - **Descripción de la portada:** qué se ve en la foto, en una frase.
+   - **Borrador:** si está marcado, la colecta no se publica todavía.
+3. Pulsa **Save** (guardar). En unos minutos aparece en biogea.pages.dev.
 
-Sin instalar nada: desde github.com en el navegador del celular se crea el archivo `.md` de la colecta y se suben las fotos a su carpeta (pasos en el README, "Cómo agregar una nueva colecta"). Funciona, pero es más técnico y es fácil equivocarse.
+Para corregir una colecta se abre, se cambia y se guarda igual.
 
-## Lo que se necesita en cualquier caso
+**Fotos:** se guardan en `src/assets/images/colectas/`. Conviene crear una carpeta por colecta en el selector de fotos, aunque no es obligatorio. Las fotos se optimizan solas al publicar; se pueden subir tal cual salen del celular.
 
-- Que cada persona que vaya a editar tenga **cuenta de GitHub** (gratis) y esté **invitada al repositorio**. Solo los invitados pueden subir cosas; nadie más, aunque encuentre la página del panel.
-- Opcional: **transferir el repositorio a la fundación** para que sea suyo.
+## Cómo funciona la galería por dentro
 
-## Ajuste técnico al hacerlo
+Cada colecta lista sus fotos en el campo `galeria:` de su archivo `.md` (`src/data/post/<colecta>.md`), en el orden en que se muestran. Si una colecta no tiene ese campo, se usan todas las fotos de su carpeta `src/assets/images/colectas/<colecta>/`, ordenadas por nombre de archivo. Si una foto de la lista se borra del repositorio, se omite (la publicación no falla).
 
-Hoy la galería de cada colecta sale automáticamente de su carpeta (`src/assets/images/colectas/<colecta>/`). Para el panel conviene que las fotos queden **listadas dentro del archivo de la colecta** (un campo `galeria:`), para subirlas, quitarlas o reordenarlas desde el mismo formulario. Hay que migrar las colectas existentes a ese formato.
+## Ajustes pendientes
 
-## Decisión pendiente
-
-¿Quién va a subir contenido: el desarrollador, el dueño de Bio Gea o los dos?
+- Si se agrega una causa nueva, hay que sumarla en dos lugares: la lista `values` de `category` en `.pages.yml` y `CAUSAS` en `src/utils/colectas.ts` (ícono y color).
+- Opcional: transferir el repositorio a la fundación para que sea suyo.

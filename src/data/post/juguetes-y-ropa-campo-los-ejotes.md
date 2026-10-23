@@ -12,6 +12,11 @@ cifras:
 excerpt: Repartimos más de 150 juguetes y más de 500 prendas de ropa para las niñas, los niños y sus familias del campo Los Ejotes.
 image: ~/assets/images/colectas/juguetes-y-ropa-campo-los-ejotes/entrega_ninos1.jpg
 imageAlt: Voluntarios de Bio Gea con niñas y niños del campo Los Ejotes y sus juguetes nuevos
+galeria:
+  - ~/assets/images/colectas/juguetes-y-ropa-campo-los-ejotes/entrega_ninos1.jpg
+  - ~/assets/images/colectas/juguetes-y-ropa-campo-los-ejotes/entrega_ninos2.webp
+  - ~/assets/images/colectas/juguetes-y-ropa-campo-los-ejotes/entrega_ninos3.webp
+  - ~/assets/images/colectas/juguetes-y-ropa-campo-los-ejotes/entrega_ninos4.webp
 ---
 
 Gracias a su apoyo y confianza, logramos hacer de este un día muy especial para las niñas y niños del campo Los Ejotes.

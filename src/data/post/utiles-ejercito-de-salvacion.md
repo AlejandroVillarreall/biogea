@@ -9,6 +9,9 @@ cifras:
 excerpt: Preparamos y entregamos 28 paquetes de útiles escolares a más de 20 niñas y niños que acuden al Ejército de Salvación.
 image: ~/assets/images/colectas/utiles-ejercito-de-salvacion/ejercito_sal_colecta_utiles.jpg
 imageAlt: Voluntarios de Bio Gea con mochilas y útiles escolares en el Ejército de Salvación
+galeria:
+  - ~/assets/images/colectas/utiles-ejercito-de-salvacion/colecta_activa_utiles.webp
+  - ~/assets/images/colectas/utiles-ejercito-de-salvacion/ejercito_sal_colecta_utiles.jpg
 ---
 
 Muchas gracias a todas las personas que se sumaron y confiaron en nosotros para hacer llegar sus donativos.

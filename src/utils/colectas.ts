@@ -30,24 +30,34 @@ export const getCausa = (title?: string) => {
 };
 
 /**
- * Galería automática: TODAS las fotos que estén en
- * `src/assets/images/colectas/<nombre-de-la-colecta>/` aparecen en su página,
- * ordenadas por nombre de archivo. Para agregar fotos basta con copiarlas ahí.
- * El nombre de la carpeta es el mismo que el del archivo .md de la colecta.
+ * Galería de cada colecta: las fotos del campo `galeria` de su archivo .md, en ese
+ * orden (es lo que edita el panel de Pages CMS). Si una colecta no tiene ese campo,
+ * se usan todas las fotos de su carpeta `src/assets/images/colectas/<colecta>/`,
+ * ordenadas por nombre de archivo.
  */
 const galleryImages = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/images/colectas/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
+  '/src/assets/images/colectas/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
   { eager: true }
 );
 
-export const getGallery = (slug: string): Array<{ src: ImageMetadata; file: string }> =>
-  Object.entries(galleryImages)
+export const getGallery = (slug: string, galeria: string[] = []): Array<{ src: ImageMetadata; file: string }> => {
+  if (galeria.length) {
+    return galeria.flatMap((path) => {
+      const mod = galleryImages[path.replace(/^~\//, '/src/')];
+      // Una foto borrada del repositorio no tumba la publicación: solo se omite.
+      if (!mod) console.warn(`[galería] No se encontró ${path} (colecta "${slug}")`);
+      return mod ? [{ src: mod.default, file: path.split('/').at(-1) ?? '' }] : [];
+    });
+  }
+  return Object.entries(galleryImages)
     .filter(([path]) => path.split('/').at(-2) === slug)
     .map(([path, mod]) => ({ src: mod.default, file: path.split('/').at(-1) ?? '' }))
     .sort((a, b) => a.file.localeCompare(b.file, 'es', { numeric: true }));
+};
 
-/** Portada: la imagen indicada en la colecta o, si no hay, la primera foto de su carpeta. */
-export const getCover = (slug: string, image?: ImageMetadata | string) => image || getGallery(slug)[0]?.src;
+/** Portada: la imagen indicada en la colecta o, si no hay, la primera foto de su galería. */
+export const getCover = (slug: string, image?: ImageMetadata | string, galeria?: string[]) =>
+  image || getGallery(slug, galeria)[0]?.src;
 
 // Las fechas del frontmatter (2026-09-14) se leen como medianoche UTC; se formatean
 // en UTC para que no se recorran un día al convertirlas a la hora de Culiacán.

@@ -31,7 +31,11 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { post } = Astro.props as Props;
 
 const url = getCanonical(getPermalink(post.permalink, 'post'));
-const cover = getCover(post.slug, ((await findImage(post.image)) as ImageMetadata | string | undefined) ?? undefined);
+const cover = getCover(
+  post.slug,
+  ((await findImage(post.image)) as ImageMetadata | string | undefined) ?? undefined,
+  post.galeria
+);
 const causa = post.category ? getCausa(post.category.title) : undefined;
 const related = APP_BLOG.isRelatedPostsEnabled ? await getRelatedPosts(post, APP_BLOG.relatedPostsCount) : [];
 
@@ -184,7 +188,7 @@ const shareLinks = [
     </div>
   </article>
 
-  <ColectaGallery slug={post.slug} title={post.title} cover={cover} />
+  <ColectaGallery slug={post.slug} title={post.title} cover={cover} galeria={post.galeria} />
 
   {
     related.length > 0 && (

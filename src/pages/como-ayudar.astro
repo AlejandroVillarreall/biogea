@@ -8,7 +8,7 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 import Image from '~/components/common/Image.astro';
 import ShareSiteButton from '~/components/biogea/ShareSiteButton.astro';
 import { getBlogPermalink, getPermalink } from '~/utils/permalinks';
-import { CONTACT, isPlaceholder, whatsappHref } from '~/navigation';
+import { CONTACT, whatsappHref } from '~/navigation';
 
 import temporada1 from '~/assets/images/biogea/voluntarios-temporada-1.webp';
 import temporada2 from '~/assets/images/biogea/voluntarios-temporada-2.webp';
@@ -49,7 +49,6 @@ const noAceptamos = [
   'Juguetes rotos o incompletos',
   'Medicamentos',
 ];
-const acopio = CONTACT.location;
 ---
 
 <Layout metadata={metadata}>
@@ -230,7 +229,7 @@ const acopio = CONTACT.location;
       <div class="self-center rounded-leaf border-2 border-heading bg-surface p-6 md:p-8">
         <p class="flex items-start gap-3 font-bold text-heading">
           <Icon name="tabler:map-pin" class="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true" />
-          {isPlaceholder(acopio) ? '[PLACEHOLDER] Centro de acopio permanente' : acopio}
+          Los centros de acopio se anuncian con cada colecta.
         </p>
         <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" class="btn-primary mt-6">
           Ver la colecta activa en Instagram

@@ -6,8 +6,8 @@ export const CONTACT = {
   instagram: 'https://instagram.com/biogeaac',
   instagramHandle: '@biogeaac',
   facebook: 'https://www.facebook.com/biogeaorg',
-  whatsapp: '667 506 0299',
-  location: '[DIRECCIÓN O ZONA]',
+  /** El primero es el principal (botones de "Escríbenos por WhatsApp"); Contacto muestra todos. */
+  whatsapp: ['667 506 0299', '667 767 8682'],
 };
 
 /**
@@ -21,9 +21,9 @@ export const WEB3FORMS_ACCESS_KEY = '[WEB3FORMS_ACCESS_KEY]';
 export const isPlaceholder = (value: string) => /^\[.*\]$/.test(value.trim());
 
 /** Enlace de WhatsApp a partir del número. Un número de 10 dígitos se toma como de México (+52). */
-export const whatsappHref = (text = '') => {
-  if (isPlaceholder(CONTACT.whatsapp)) return undefined;
-  const digits = CONTACT.whatsapp.replace(/\D/g, '');
+export const whatsappHref = (text = '', number: string | undefined = CONTACT.whatsapp[0]) => {
+  if (!number || isPlaceholder(number)) return undefined;
+  const digits = number.replace(/\D/g, '');
   const international = digits.length === 10 ? `52${digits}` : digits;
   return `https://wa.me/${international}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 };

@@ -1,0 +1,105 @@
+# Panel de administración con Pages CMS (https://app.pagescms.org).
+# Sirve para agregar y editar colectas desde el celular sin tocar código.
+# Cada cambio se guarda en GitHub y Cloudflare Pages publica el sitio solo.
+# Guía de uso: docs/panel-administracion.md
+
+media:
+  input: src/assets/images/colectas
+  output: ~/assets/images/colectas
+  categories: [image]
+  rename: safe
+
+content:
+  - name: colectas
+    label: Colectas
+    type: collection
+    path: src/data/post
+    filename: '{primary}.md'
+    view:
+      primary: title
+      fields: [title, publishDate, category]
+      sort: publishDate
+      order: desc
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+        description: Corto y claro, por ejemplo "Útiles para el Ejército de Salvación".
+      - name: publishDate
+        label: Fecha
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: category
+        label: Causa
+        type: select
+        required: true
+        options:
+          values:
+            - Despensas
+            - Útiles escolares
+            - Comidas en hospitales
+            - Comida y ropa
+            - Ropa
+            - Animales
+            - Tercera edad
+            - Juguetes
+            - Niñas y niños
+            - Emergencia
+            - Talento local
+            - Divulgación
+      - name: tags
+        label: Otras causas (opcional)
+        type: string
+        list: true
+        description: Si la colecta también ayudó a otra causa, escríbela igual que en la lista de arriba.
+      - name: lugar
+        label: Lugar
+        type: string
+        description: Dónde se hizo la colecta o la entrega, por ejemplo "Casa Cuna, Culiacán".
+      - name: cifras
+        label: Cifras
+        type: string
+        list: true
+        description: Resultados reales, uno por renglón (ej. "28 paquetes de útiles").
+      - name: excerpt
+        label: Resumen
+        type: text
+        description: Una o dos frases. Se ve en la tarjeta de la colecta y al compartirla.
+      - name: image
+        label: Portada
+        type: image
+      - name: imageAlt
+        label: Descripción de la portada
+        type: string
+        description: Qué se ve en la foto, para personas que usan lector de pantalla.
+      - name: imagePosition
+        label: Parte de la portada que se ve
+        type: select
+        description: Si al recortar la portada se corta lo importante, elige qué parte mostrar.
+        options:
+          values:
+            - name: center
+              label: Centro
+            - name: top
+              label: Arriba
+            - name: bottom
+              label: Abajo
+      - name: galeria
+        label: Galería
+        type: image
+        description: Todas las fotos de la colecta, en el orden en que se muestran.
+        options:
+          multiple: true
+          unique: true
+      - name: draft
+        label: Borrador (no se publica todavía)
+        type: boolean
+      - name: body
+        label: Texto
+        type: rich-text
+        options:
+          format: markdown
+          media: false

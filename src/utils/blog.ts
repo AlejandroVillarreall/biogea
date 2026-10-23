@@ -57,6 +57,7 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
     author,
     lugar,
     cifras = [],
+    galeria = [],
     draft = false,
     metadata = {},
   } = data;
@@ -97,6 +98,7 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
 
     lugar: lugar,
     cifras: cifras,
+    galeria: galeria,
 
     draft: draft,
 

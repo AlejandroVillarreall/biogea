@@ -69,6 +69,8 @@ const postCollection = defineCollection({
     lugar: z.string().optional(),
     /** Resultados reales, uno por renglón (ej. "28 paquetes de útiles"). */
     cifras: z.array(z.string()).optional(),
+    /** Fotos de la galería, en el orden en que se muestran (ej. "~/assets/images/colectas/<colecta>/foto.jpg"). */
+    galeria: z.array(z.string()).optional(),
     author: z.string().optional(),
 
     metadata: metadataDefinition(),

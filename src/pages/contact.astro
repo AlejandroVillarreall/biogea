@@ -11,17 +11,20 @@ const metadata = {
     'Escríbele a Bio Gea Asociación Civil: formulario, Instagram, Facebook y correo. Te respondemos para sumarte, donar o participar en un evento.',
 };
 
+const waText = 'Hola, Bio Gea. Me gustaría ayudar.';
 const channels = [
-  { icon: 'tabler:brand-instagram', label: 'Instagram', value: CONTACT.instagramHandle, href: CONTACT.instagram },
-  { icon: 'tabler:brand-facebook', label: 'Facebook', value: 'Bio Gea', href: CONTACT.facebook },
-  { icon: 'tabler:mail', label: 'Correo', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  {
+    icon: 'tabler:brand-instagram',
+    label: 'Instagram',
+    links: [{ value: CONTACT.instagramHandle, href: CONTACT.instagram }],
+  },
+  { icon: 'tabler:brand-facebook', label: 'Facebook', links: [{ value: 'Bio Gea', href: CONTACT.facebook }] },
+  { icon: 'tabler:mail', label: 'Correo', links: [{ value: CONTACT.email, href: `mailto:${CONTACT.email}` }] },
   {
     icon: 'tabler:brand-whatsapp',
     label: 'WhatsApp',
-    value: CONTACT.whatsapp,
-    href: whatsappHref('Hola, Bio Gea. Me gustaría ayudar.'),
+    links: CONTACT.whatsapp.map((number) => ({ value: number, href: whatsappHref(waText, number) })),
   },
-  { icon: 'tabler:map-pin', label: 'Ubicación', value: CONTACT.location },
 ];
 ---
 
@@ -63,24 +66,28 @@ const channels = [
   >
     <ul class="grid gap-3">
       {
-        channels.map(({ icon, label, value, href }) => (
+        channels.map(({ icon, label, links }) => (
           <li class="flex items-center gap-4">
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-soft-lima text-heading">
               <Icon name={icon} class="h-6 w-6" aria-hidden="true" />
             </span>
             <span>
               <span class="block text-sm font-medium text-muted">{label}</span>
-              {href ? (
-                <a
-                  class="font-bold text-link underline-offset-4 hover:underline"
-                  href={href}
-                  {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                >
-                  {value}
-                </a>
-              ) : (
-                <span class="font-bold text-heading">{value}</span>
-              )}
+              <span class="flex flex-wrap gap-x-4 gap-y-1">
+                {links.map(({ value, href }) =>
+                  href ? (
+                    <a
+                      class="font-bold text-link underline-offset-4 hover:underline"
+                      href={href}
+                      {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      {value}
+                    </a>
+                  ) : (
+                    <span class="font-bold text-heading">{value}</span>
+                  )
+                )}
+              </span>
             </span>
           </li>
         ))

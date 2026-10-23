@@ -13,7 +13,7 @@ Hecho con [Astro](https://astro.build) y [Tailwind CSS](https://tailwindcss.com)
 | Contacto | `src/pages/contact.astro` |
 | Aviso de privacidad | `src/pages/privacy.md` |
 
-Más documentación en `docs/`: sistema de diseño (`design-system.md`), fotos (`fotos.md`) y plantilla para mandar colectas (`plantilla-colecta.md`).
+Más documentación en `docs/`: sistema de diseño (`design-system.md`), fotos (`fotos.md`) y plantilla para mandar colectas (`plantilla-colecta.md`) y panel de administración (`panel-administracion.md`).
 
 ## Para trabajar en tu computadora
 
@@ -30,7 +30,9 @@ npm run preview    # muestra lo que quedó en dist/
 
 ## a) Cómo agregar una nueva colecta en 5 pasos
 
-No hace falta saber programar. Solo vas a copiar fotos y escribir un archivo de texto.
+**La forma fácil es el panel de Pages CMS** (https://app.pagescms.org): un formulario que funciona desde el celular. Cómo configurarlo y usarlo: `docs/panel-administracion.md`.
+
+A mano, sin panel, no hace falta saber programar: solo vas a copiar fotos y escribir un archivo de texto.
 
 **1. Elige un nombre corto** para la colecta, en minúsculas, sin espacios ni acentos, con guiones. Por ejemplo: `despensas-colonia-centro`. Ese nombre será su dirección: `biogea.pages.dev/colectas/despensas-colonia-centro`.
 
@@ -53,16 +55,21 @@ excerpt: Frase corta que resume la colecta.
 image: ~/assets/images/colectas/despensas-colonia-centro/foto1.jpg   # portada
 imageAlt: Qué se ve en la foto, para personas con lector de pantalla
 imagePosition: center                        # opcional: top, bottom o center 30%
+galeria:                                     # fotos de la galería, en orden
+  - ~/assets/images/colectas/despensas-colonia-centro/foto1.jpg
+  - ~/assets/images/colectas/despensas-colonia-centro/foto2.jpg
 ---
 
 Aquí va el texto de la colecta. Para poner algo en **negritas**, enciérralo entre dos asteriscos.
 ```
 
+Si borras las líneas de `galeria:`, la galería muestra todas las fotos de la carpeta, ordenadas por nombre.
+
 Causas que ya tienen ícono y color: Despensas, Útiles escolares, Comidas en hospitales, Comida y ropa, Ropa, Animales, Tercera edad, Juguetes, Niñas y niños, Emergencia, Talento local y Divulgación.
 
 **5. Revisa y publica.** Corre `npm run dev` para verla, y cuando esté bien sube los cambios a GitHub. Si el sitio está conectado a Cloudflare Pages (siguiente sección), se publica solo en un par de minutos.
 
-> Para agregar fotos a una colecta que ya existe, basta con copiarlas a su carpeta (paso 2). Para cambiar el bloque "Próxima colecta" del inicio, edita `src/data/proxima-colecta.ts`.
+> Para agregar fotos a una colecta que ya existe, cópialas a su carpeta (paso 2) y agrégalas a su lista `galeria:`. Para cambiar el bloque "Próxima colecta" del inicio, edita `src/data/proxima-colecta.ts`.
 
 ---
 
@@ -106,7 +113,7 @@ Busca `[` en el proyecto para encontrarlos todos. Los principales:
 
 | Dato | Dónde se cambia |
 | --- | --- |
-| Número de WhatsApp | `CONTACT.whatsapp` en `src/navigation.ts` |
+| Números de WhatsApp (el primero es el principal) | `CONTACT.whatsapp` en `src/navigation.ts` |
 | Dirección o zona | `CONTACT.location` en `src/navigation.ts` y en `src/pages/privacy.md` |
 | Clave de Web3Forms | `WEB3FORMS_ACCESS_KEY` en `src/navigation.ts` |
 | Próxima colecta (nombre, fecha, lugar, lo que se necesita) | `src/data/proxima-colecta.ts` |

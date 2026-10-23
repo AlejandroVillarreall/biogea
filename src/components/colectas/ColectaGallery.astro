@@ -9,15 +9,18 @@ export interface Props {
   title: string;
   /** Portada de la colecta: se muestra primero en la galería. */
   cover?: ImageMetadata | string;
+  /** Fotos del campo `galeria` de la colecta; sin él, se usan las de su carpeta. */
+  galeria?: string[];
 }
 
-// Galería automática de la colecta: muestra todas las fotos de su carpeta
-// (src/assets/images/colectas/<slug>/), con la portada primero y las demás por
-// nombre de archivo. Al tocar una foto se abre en grande en un visor con flechas;
+// Galería de la colecta: las fotos de su campo `galeria` (o, sin él, las de su
+// carpeta src/assets/images/colectas/<slug>/), con la portada primero. Al tocar una foto se abre en grande en un visor con flechas;
 // sin JavaScript, el enlace abre la foto directamente.
-const { slug, title, cover } = Astro.props;
+const { slug, title, cover, galeria } = Astro.props;
 const coverSrc = typeof cover === 'string' ? cover : cover?.src;
-const ordered = getGallery(slug).sort((a, b) => Number(b.src.src === coverSrc) - Number(a.src.src === coverSrc));
+const ordered = getGallery(slug, galeria).sort(
+  (a, b) => Number(b.src.src === coverSrc) - Number(a.src.src === coverSrc)
+);
 const photos = await Promise.all(
   ordered.map(async ({ src, file }, index) => ({
     src,

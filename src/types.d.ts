@@ -30,6 +30,8 @@ export interface Post {
   lugar?: string;
   /** Resultados reales de la colecta. */
   cifras?: string[];
+  /** Fotos de la galería, en orden. */
+  galeria?: string[];
 
   metadata?: MetaData;
 
