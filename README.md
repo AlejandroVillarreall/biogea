@@ -4,16 +4,16 @@ Sitio de [Bio Gea Asociación Civil](https://instagram.com/biogeaac), asociació
 
 Hecho con [Astro](https://astro.build) y [Tailwind CSS](https://tailwindcss.com) sobre la plantilla [AstroWind](https://github.com/arthelokyo/astrowind) (licencia MIT, ver `LICENSE.md`). Es 100 % estático: no tiene base de datos, tienda ni pagos.
 
-| Página | Archivo |
-| --- | --- |
-| Inicio | `src/pages/index.astro` |
+| Página                                              | Archivo                                   |
+| --------------------------------------------------- | ----------------------------------------- |
+| Inicio                                              | `src/pages/index.astro`                   |
 | Colectas (listado, filtro por causa y cada colecta) | `src/pages/[...blog]/` + `src/data/post/` |
-| Cómo ayudar | `src/pages/como-ayudar.astro` |
-| Nosotros | `src/pages/about.astro` |
-| Contacto | `src/pages/contact.astro` |
-| Aviso de privacidad | `src/pages/privacy.md` |
+| Cómo ayudar                                         | `src/pages/como-ayudar.astro`             |
+| Nosotros                                            | `src/pages/about.astro`                   |
+| Contacto                                            | `src/pages/contact.astro`                 |
+| Aviso de privacidad                                 | `src/pages/privacy.md`                    |
 
-Más documentación en `docs/`: sistema de diseño (`design-system.md`), fotos (`fotos.md`) y plantilla para mandar colectas (`plantilla-colecta.md`) y panel de administración (`panel-administracion.md`).
+Más documentación en `docs/`: sistema de diseño (`design-system.md`), fotos (`fotos.md`), plantilla para mandar colectas (`plantilla-colecta.md`) y panel de administración (`panel-administracion.md`).
 
 ## Para trabajar en tu computadora
 
@@ -44,22 +44,21 @@ A mano, sin panel, no hace falta saber programar: solo vas a copiar fotos y escr
 
 ```yaml
 ---
-title: Despensas para la colonia Centro      # título que se ve en la tarjeta
-publishDate: 2026-11-15                      # fecha: año-mes-día
-category: Despensas                          # causa (es la que se usa para filtrar)
+title: Despensas para la colonia Centro # título que se ve en la tarjeta
+publishDate: 2026-11-15 # fecha: año-mes-día
+category: Despensas # causa (es la que se usa para filtrar)
 lugar: Colonia Centro, Culiacán
-cifras:                                      # solo datos reales; si no hay, borra estas líneas
+cifras: # solo datos reales; si no hay, borra estas líneas
   - 80 despensas
   - 80 familias
 excerpt: Frase corta que resume la colecta.
-image: ~/assets/images/colectas/despensas-colonia-centro/foto1.jpg   # portada
+image: ~/assets/images/colectas/despensas-colonia-centro/foto1.jpg # portada
 imageAlt: Qué se ve en la foto, para personas con lector de pantalla
-imagePosition: center                        # opcional: top, bottom o center 30%
-galeria:                                     # fotos de la galería, en orden
+imagePosition: center # opcional: top, bottom o center 30%
+galeria: # fotos de la galería, en orden
   - ~/assets/images/colectas/despensas-colonia-centro/foto1.jpg
   - ~/assets/images/colectas/despensas-colonia-centro/foto2.jpg
 ---
-
 Aquí va el texto de la colecta. Para poner algo en **negritas**, enciérralo entre dos asteriscos.
 ```
 
@@ -81,13 +80,13 @@ Es gratis y el sitio queda en `https://biogea.pages.dev`.
 2. Entra a [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → pestaña **Pages** → **Connect to Git**, y elige el repositorio `biogea`.
 3. Configura así:
 
-   | Campo | Valor |
-   | --- | --- |
-   | Project name | `biogea` |
-   | Production branch | `main` |
-   | Framework preset | `Astro` |
-   | Build command | `npm run build` |
-   | Build output directory | `dist` |
+   | Campo                  | Valor           |
+   | ---------------------- | --------------- |
+   | Project name           | `biogea`        |
+   | Production branch      | `main`          |
+   | Framework preset       | `Astro`         |
+   | Build command          | `npm run build` |
+   | Build output directory | `dist`          |
 
    La versión de Node la toma del archivo `.nvmrc` (22). Si el build falla por la versión, agrega la variable de entorno `NODE_VERSION` = `22`.
 
@@ -111,11 +110,11 @@ Es gratis y el sitio queda en `https://biogea.pages.dev`.
 
 Busca `[` en el proyecto para encontrarlos todos. Los principales:
 
-| Dato | Dónde se cambia |
-| --- | --- |
-| Números de WhatsApp (el primero es el principal) | `CONTACT.whatsapp` en `src/navigation.ts` |
-| Dirección o zona | `CONTACT.location` en `src/navigation.ts` y en `src/pages/privacy.md` |
-| Clave de Web3Forms | `WEB3FORMS_ACCESS_KEY` en `src/navigation.ts` |
-| Próxima colecta (nombre, fecha, lugar, lo que se necesita) | `src/data/proxima-colecta.ts` |
-| Cifras de impacto (hoy salen de las colectas publicadas) | `src/data/impacto.ts` |
-| Centro de acopio permanente | `CONTACT.location` en `src/navigation.ts` (página Cómo ayudar) |
+| Dato                                                       | Dónde se cambia                                                       |
+| ---------------------------------------------------------- | --------------------------------------------------------------------- |
+| Números de WhatsApp (el primero es el principal)           | `CONTACT.whatsapp` en `src/navigation.ts`                             |
+| Dirección o zona                                           | `CONTACT.location` en `src/navigation.ts` y en `src/pages/privacy.md` |
+| Clave de Web3Forms                                         | `WEB3FORMS_ACCESS_KEY` en `src/navigation.ts`                         |
+| Próxima colecta (nombre, fecha, lugar, lo que se necesita) | `src/data/proxima-colecta.ts`                                         |
+| Cifras de impacto (hoy salen de las colectas publicadas)   | `src/data/impacto.ts`                                                 |
+| Centro de acopio permanente                                | `CONTACT.location` en `src/navigation.ts` (página Cómo ayudar)        |

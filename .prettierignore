@@ -2,3 +2,6 @@ dist
 node_modules
 .github
 .changeset
+# Las colectas las escribe el panel de Pages CMS; su formato no debe tumbar la revisión.
+src/data/post
+docs/design-system-preview.html

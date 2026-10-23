@@ -10,15 +10,15 @@ Cada colecta tiene su carpeta en **`src/assets/images/colectas/<nombre-de-la-col
 
 **Para agregar fotos a una colecta, cópialas a su carpeta y listo:** aparecen solas en la galería de esa colecta, la portada primero y las demás en orden por nombre de archivo. No hay que tocar código.
 
-| Colecta | Carpeta |
-| --- | --- |
-| Tardes de Ayuda no. 6 | `colectas/tardes-de-ayuda-6/` |
-| Una tarde de juegos en Casa Cuna | `colectas/casa-cuna-tarde-de-juegos/` |
-| Colecta de útiles escolares, ¡entregada! | `colectas/utiles-ejercito-de-salvacion/` |
-| Dog Day y 6.º aniversario de Fundación Balto y Togo | `colectas/dog-day-aniversario-balto-y-togo/` |
-| Comida y ropa en la plazuela Álvaro Obregón | `colectas/ropa-y-comida-plazuela-obregon/` |
-| Donativos entregados a En Acción Solo Por Amor | `colectas/donativos-en-accion-solo-por-amor/` |
-| Juguetes y ropa para el campo Los Ejotes | `colectas/juguetes-y-ropa-campo-los-ejotes/` |
+| Colecta                                             | Carpeta                                       |
+| --------------------------------------------------- | --------------------------------------------- |
+| Tardes de Ayuda no. 6                               | `colectas/tardes-de-ayuda-6/`                 |
+| Una tarde de juegos en Casa Cuna                    | `colectas/casa-cuna-tarde-de-juegos/`         |
+| Colecta de útiles escolares, ¡entregada!            | `colectas/utiles-ejercito-de-salvacion/`      |
+| Dog Day y 6.º aniversario de Fundación Balto y Togo | `colectas/dog-day-aniversario-balto-y-togo/`  |
+| Comida y ropa en la plazuela Álvaro Obregón         | `colectas/ropa-y-comida-plazuela-obregon/`    |
+| Donativos entregados a En Acción Solo Por Amor      | `colectas/donativos-en-accion-solo-por-amor/` |
+| Juguetes y ropa para el campo Los Ejotes            | `colectas/juguetes-y-ropa-campo-los-ejotes/`  |
 
 **Portada:** es la foto que dice `image:` en el archivo de la colecta. Si una colecta no tiene `image:`, se usa la primera foto de su carpeta. Si la carpeta está vacía, la tarjeta muestra el ícono de la causa.
 
@@ -35,15 +35,15 @@ Están en **`src/assets/images/biogea/equipo/`**.
 
 Están en **`src/assets/images/biogea/`**. Para cambiar una, pon la nueva **con el mismo nombre**.
 
-| Archivo | Dónde aparece |
-| --- | --- |
-| `logo-bio-gea.png` | Encabezado y pie de página |
-| `hero-concierto-banda.jpg` | Inicio, foto grande de arriba |
-| `voluntarios-equipo.webp` | Inicio, "Súmate en tres pasos" |
-| `colecta-casa-cuna.jpg` | Nosotros, foto de arriba |
-| `talento-cantante.jpg`, `talento-guitarrista-1.jpg`, `talento-guitarrista-2.jpg`, `talento-baterista.jpg` | Talento local (fase 3) |
-| `voluntarios-temporada-1.webp` … `-4.webp` | Voluntarios por temporada (fase 3) |
-| `patrocinadores-1.jpg`, `patrocinadores-2.jpg` | Patrocinadores (fase 3) |
+| Archivo                                                                                                   | Dónde aparece                      |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `logo-bio-gea.png`                                                                                        | Encabezado y pie de página         |
+| `hero-concierto-banda.jpg`                                                                                | Inicio, foto grande de arriba      |
+| `voluntarios-equipo.webp`                                                                                 | Inicio, "Súmate en tres pasos"     |
+| `colecta-casa-cuna.jpg`                                                                                   | Nosotros, foto de arriba           |
+| `talento-cantante.jpg`, `talento-guitarrista-1.jpg`, `talento-guitarrista-2.jpg`, `talento-baterista.jpg` | Talento local (fase 3)             |
+| `voluntarios-temporada-1.webp` … `-4.webp`                                                                | Voluntarios por temporada (fase 3) |
+| `patrocinadores-1.jpg`, `patrocinadores-2.jpg`                                                            | Patrocinadores (fase 3)            |
 
 ## Fotos que faltan
 

@@ -61,7 +61,7 @@ Genera el sistema de diseño de Bio Gea, considerando: asociación civil sin fin
 
 Entrégame:
 
-- **Paleta:** primario, secundario, acento, fondos, texto, estados. Con códigos HEX y contraste mínimo WCAG AA. Basada en el logo `imagenes/Logobio.jpg`: tres hojas en **verde lima** (~#8DC63F), **azul cian** (~#1BB1E0, con sombra azul ~#1A73BA) y **naranja** (~#F7941D, con sombra ~#F26B21), más **negro** en la figura y el texto "BIO GEA", sobre fondo claro. Ajusta los tonos exactos para que cumplan contraste (por ejemplo, versiones más oscuras para texto o botones).
+- **Paleta:** primario, secundario, acento, fondos, texto, estados. Con códigos HEX y contraste mínimo WCAG AA. Basada en el logo `imagenes/Logobio.jpg`: tres hojas en **verde lima** (~~#8DC63F), **azul cian** (~~#1BB1E0, con sombra azul ~~#1A73BA) y **naranja** (~~#F7941D, con sombra ~#F26B21), más **negro** en la figura y el texto "BIO GEA", sobre fondo claro. Ajusta los tonos exactos para que cumplan contraste (por ejemplo, versiones más oscuras para texto o botones).
 - **Tipografía:** una fuente para títulos con personalidad y una para texto muy legible en celular (Google Fonts o Fontsource), con escala de tamaños.
 - **Espaciado,** bordes redondeados, sombras y estilo de las tarjetas.
 - **Estilo de fotos** (tratamiento, recortes, superposiciones) y de íconos.
