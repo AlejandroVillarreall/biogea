@@ -1,9 +1,20 @@
 ---
+import type { ImageMetadata } from 'astro';
 import Image from '~/components/common/Image.astro';
-import { PATROCINADORES } from '~/data/patrocinadores';
+import patrocinadores from '~/data/patrocinadores.json';
+import { findImage } from '~/utils/images';
 
-// Logos circulares de patrocinadores y aliados (datos en src/data/patrocinadores.ts).
-// Cada logo enlaza a su Instagram cuando se conoce.
+// Logos circulares de patrocinadores y aliados (datos en src/data/patrocinadores.json,
+// panel: Patrocinadores). Cada logo enlaza a su Instagram cuando se conoce.
+const PATROCINADORES = (
+  await Promise.all(
+    patrocinadores.map(async ({ nombre, logo, instagram }) => ({
+      nombre,
+      logo: (await findImage(logo)) as ImageMetadata | string | null | undefined,
+      instagram: instagram?.trim().replace(/^@/, ''),
+    }))
+  )
+).filter((p): p is { nombre: string; logo: ImageMetadata | string; instagram: string } => !!p.nombre && !!p.logo);
 ---
 
 <section id="patrocinadores" aria-labelledby="patrocinadores-titulo" class="scroll-mt-[76px] bg-soft-naranja">

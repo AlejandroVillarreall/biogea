@@ -1,21 +1,24 @@
 import { getPermalink, getBlogPermalink } from './utils/permalinks';
+import contacto from './data/contacto.json';
 
-// Datos oficiales de Bio Gea (prompt-bio-gea.md). Cámbialos solo aquí.
+// Datos de contacto de Bio Gea. Se editan desde el panel (Pages CMS → Contacto),
+// que guarda src/data/contacto.json.
+const instagramUser = contacto.instagram.trim().replace(/^@/, '');
 export const CONTACT = {
-  email: 'biogea.oficial@gmail.com',
-  instagram: 'https://instagram.com/biogeaac',
-  instagramHandle: '@biogeaac',
-  facebook: 'https://www.facebook.com/biogeaorg',
+  email: contacto.email,
+  instagram: `https://instagram.com/${instagramUser}`,
+  instagramHandle: `@${instagramUser}`,
+  facebook: contacto.facebook,
   /** El primero es el principal (botones de "Escríbenos por WhatsApp"); Contacto muestra todos. */
-  whatsapp: ['667 506 0299', '667 767 8682'],
+  whatsapp: contacto.whatsapp.filter((number) => number.trim()),
 };
 
 /**
- * Clave de Web3Forms para el formulario de Contacto. Hoy es la del correo
- * personal; al entregar el sitio se cambia por una generada con
- * biogea.oficial@gmail.com en https://web3forms.com (gratis, solo pide el correo).
+ * Clave de Web3Forms para el formulario de Contacto. Se genera con
+ * biogea.oficial@gmail.com en https://web3forms.com (gratis, solo pide el correo)
+ * y se pega en el panel (Contacto → Clave del formulario).
  */
-export const WEB3FORMS_ACCESS_KEY = '[WEB3FORMS_ACCESS_KEY]';
+export const WEB3FORMS_ACCESS_KEY = contacto.web3forms;
 
 /** true si el dato todavía es un marcador como "[NÚMERO]" (no se muestra como enlace). */
 export const isPlaceholder = (value: string) => /^\[.*\]$/.test(value.trim());

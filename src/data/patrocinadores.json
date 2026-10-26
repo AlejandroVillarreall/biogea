@@ -1,0 +1,42 @@
+[
+  {
+    "nombre": "Lluvia Tapia Terramar Brands",
+    "logo": "~/assets/images/biogea/patrocinadores/lluvia-tapia-terramar.webp",
+    "instagram": "_.lluviatapiatm"
+  },
+  {
+    "nombre": "Diana Pastelería",
+    "logo": "~/assets/images/biogea/patrocinadores/diana-pasteleria.webp",
+    "instagram": "pasteleria_diana"
+  },
+  {
+    "nombre": "Salma Hernández Make Up Artist",
+    "logo": "~/assets/images/biogea/patrocinadores/salma-hernandez-makeup.webp",
+    "instagram": "salmahdezmakeup"
+  },
+  {
+    "nombre": "Valhalla Man’s Accesories",
+    "logo": "~/assets/images/biogea/patrocinadores/valhalla.webp",
+    "instagram": "dereck_arcemx"
+  },
+  {
+    "nombre": "Estética Casiana",
+    "logo": "~/assets/images/biogea/patrocinadores/estetica-casiana.webp",
+    "instagram": "casianaestetica"
+  },
+  {
+    "nombre": "Spacio Integral",
+    "logo": "~/assets/images/biogea/patrocinadores/spacio-integral.webp",
+    "instagram": "spaciointegral_"
+  },
+  {
+    "nombre": "Tamalería Yuriko",
+    "logo": "~/assets/images/biogea/patrocinadores/tamaleria-yuriko.webp",
+    "instagram": ""
+  },
+  {
+    "nombre": "Casiana Valle Alto",
+    "logo": "~/assets/images/biogea/patrocinadores/casiana-valle-alto.webp",
+    "instagram": "casiana_vallealto"
+  }
+]

@@ -1,6 +1,6 @@
 # Panel de administración (Pages CMS)
 
-Con **Pages CMS** se pueden agregar y editar colectas **desde el celular**, sin tocar código. Se llena un formulario, se suben las fotos desde la galería del teléfono y al guardar la colecta aparece en el sitio en un par de minutos (Pages CMS guarda el cambio en GitHub y Cloudflare Pages vuelve a publicar solo).
+Con **Pages CMS** se puede manejar el sitio **desde el celular**, sin tocar código: colectas, próxima colecta, cifras, contacto, patrocinadores y voluntarios. Se llena un formulario, se suben las fotos desde la galería del teléfono y al guardar la colecta aparece en el sitio en un par de minutos (Pages CMS guarda el cambio en GitHub y Cloudflare Pages vuelve a publicar solo).
 
 - Dirección del panel: **https://app.pagescms.org**
 - Configuración: `.pages.yml` en la raíz del repositorio.
@@ -32,6 +32,16 @@ Nadie más puede publicar, aunque encuentre la página del panel.
 Para corregir una colecta se abre, se cambia y se guarda igual.
 
 **Fotos:** se guardan en `src/assets/images/colectas/`. Conviene crear una carpeta por colecta en el selector de fotos, aunque no es obligatorio. Las fotos se optimizan solas al publicar; se pueden subir tal cual salen del celular.
+
+## Las demás secciones del panel
+
+- **Próxima colecta:** el bloque naranja del inicio. Se llena nombre, fecha, lugar y lo que se necesita; cada artículo se puede marcar como "ya está cubierto". Cuando no haya colecta anunciada, se desmarca **Mostrar en la página de inicio** y el bloque desaparece.
+- **Cifras de impacto:** los números de "Lo que hemos logrado juntos" (Inicio y Nosotros). Se ven mejor 4.
+- **Contacto:** correo, Instagram, Facebook, números de WhatsApp (el primero es el de los botones) y la clave del formulario de Web3Forms.
+- **Patrocinadores:** nombre, logo (de preferencia cuadrado) e Instagram opcional. Salen en Nosotros en el orden de la lista.
+- **Voluntarios:** nombre y foto vertical. Salen en Nosotros en orden alfabético.
+
+Los textos largos de las páginas (historia, cómo ayudar, aviso de privacidad) siguen en el código, porque casi nunca cambian.
 
 ## Cómo funciona la galería por dentro
 

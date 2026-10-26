@@ -29,7 +29,7 @@ Cada colecta tiene su carpeta en **`src/assets/images/colectas/<nombre-de-la-col
 Están en **`src/assets/images/biogea/equipo/`**.
 
 - `directivos-paulina-jaime.webp`: foto de Paulina y Jaime.
-- `voluntario-<nombre>.webp`: una tarjeta por voluntario. **Para agregar a alguien, copia su tarjeta con ese formato de nombre** (por ejemplo `voluntario-ana.webp`) y aparece sola en orden alfabético, con el nombre tomado del archivo. Los nombres con ñ o acento se escriben sin ellos en el archivo y se corrigen en `src/pages/about.astro` (como `tono` → Toño).
+- `voluntario-<nombre>.webp`: fotos de voluntarios. Se agregan, quitan y nombran desde el panel (Pages CMS → Voluntarios), que guarda la lista en `src/data/voluntarios.json`.
 
 ## Otras fotos del sitio
 

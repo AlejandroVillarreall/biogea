@@ -1,12 +1,16 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { PROXIMA_COLECTA } from '~/data/proxima-colecta';
+import PROXIMA_COLECTA from '~/data/proxima-colecta.json';
 import { getPermalink } from '~/utils/permalinks';
 
 // Bloque "Próxima colecta" (docs/design-system.md §6.2, variante destacada):
 // fondo naranja, sombra sticker grande, fecha, lugar y lista de lo que se necesita.
-// Datos en src/data/proxima-colecta.ts.
-const { mostrar, titulo, fecha, lugar, necesidades } = PROXIMA_COLECTA;
+// Datos en src/data/proxima-colecta.json (panel: Próxima colecta).
+// Con `mostrar: false` el bloque desaparece (cuando no hay ninguna colecta anunciada).
+const { mostrar, titulo, fecha, lugar } = PROXIMA_COLECTA;
+const necesidades = (PROXIMA_COLECTA.necesidades as { texto: string; listo?: boolean }[]).filter(({ texto }) =>
+  texto?.trim()
+);
 ---
 
 {
@@ -20,14 +24,18 @@ const { mostrar, titulo, fecha, lugar, necesidades } = PROXIMA_COLECTA;
               {titulo}
             </h2>
             <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-bold">
-              <span class="inline-flex items-center gap-2">
-                <Icon name="tabler:calendar" class="h-5 w-5" aria-hidden="true" />
-                {fecha}
-              </span>
-              <span class="inline-flex items-center gap-2">
-                <Icon name="tabler:map-pin" class="h-5 w-5" aria-hidden="true" />
-                {lugar}
-              </span>
+              {fecha && (
+                <span class="inline-flex items-center gap-2">
+                  <Icon name="tabler:calendar" class="h-5 w-5" aria-hidden="true" />
+                  {fecha}
+                </span>
+              )}
+              {lugar && (
+                <span class="inline-flex items-center gap-2">
+                  <Icon name="tabler:map-pin" class="h-5 w-5" aria-hidden="true" />
+                  {lugar}
+                </span>
+              )}
             </p>
             <a
               href={getPermalink('/como-ayudar')}

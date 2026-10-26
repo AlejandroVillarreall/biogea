@@ -1,13 +1,28 @@
 # Panel de administración con Pages CMS (https://app.pagescms.org).
-# Sirve para agregar y editar colectas desde el celular sin tocar código.
+# Sirve para editar el sitio desde el celular sin tocar código: colectas,
+# próxima colecta, cifras, contacto, patrocinadores y voluntarios.
 # Cada cambio se guarda en GitHub y Cloudflare Pages publica el sitio solo.
 # Guía de uso: docs/panel-administracion.md
 
 media:
-  input: src/assets/images/colectas
-  output: ~/assets/images/colectas
-  categories: [image]
-  rename: safe
+  - name: colectas
+    label: Fotos de colectas
+    input: src/assets/images/colectas
+    output: ~/assets/images/colectas
+    categories: [image]
+    rename: safe
+  - name: patrocinadores
+    label: Logos de patrocinadores
+    input: src/assets/images/biogea/patrocinadores
+    output: ~/assets/images/biogea/patrocinadores
+    categories: [image]
+    rename: safe
+  - name: equipo
+    label: Fotos del equipo
+    input: src/assets/images/biogea/equipo
+    output: ~/assets/images/biogea/equipo
+    categories: [image]
+    rename: safe
 
 content:
   - name: colectas
@@ -71,6 +86,8 @@ content:
       - name: image
         label: Portada
         type: image
+        options:
+          media: colectas
       - name: imageAlt
         label: Descripción de la portada
         type: string
@@ -92,6 +109,7 @@ content:
         type: image
         description: Todas las fotos de la colecta, en el orden en que se muestran.
         options:
+          media: colectas
           multiple: true
           unique: true
       - name: draft
@@ -103,3 +121,131 @@ content:
         options:
           format: markdown
           media: false
+
+  - name: proxima-colecta
+    label: Próxima colecta
+    type: file
+    path: src/data/proxima-colecta.json
+    format: json
+    fields:
+      - name: mostrar
+        label: Mostrar en la página de inicio
+        type: boolean
+        description: Desmárcalo cuando no haya ninguna colecta anunciada y el bloque desaparece.
+      - name: titulo
+        label: Nombre de la colecta
+        type: string
+        description: Por ejemplo "Cobijas para la sierra".
+      - name: fecha
+        label: Fecha
+        type: string
+        description: Como se quiera leer, por ejemplo "Sábado 14 de noviembre, 10 a 2 pm".
+      - name: lugar
+        label: Lugar o puntos de acopio
+        type: string
+      - name: necesidades
+        label: Lo que más se necesita
+        type: object
+        list: true
+        description: Un artículo por renglón. Márcalo como cubierto cuando ya se juntó suficiente.
+        fields:
+          - name: texto
+            label: Artículo
+            type: string
+            required: true
+          - name: listo
+            label: Ya está cubierto
+            type: boolean
+
+  - name: impacto
+    label: Cifras de impacto
+    type: file
+    path: src/data/impacto.json
+    format: json
+    list: true
+    description: Las cifras de "Lo que hemos logrado juntos" (Inicio y Nosotros). Se ven mejor 4.
+    fields:
+      - name: amount
+        label: Número
+        type: string
+        required: true
+        description: Solo el número, puede llevar "+" (ej. "900+").
+      - name: title
+        label: Qué se cuenta
+        type: string
+        required: true
+        description: Por ejemplo "Prendas de ropa".
+
+  - name: contacto
+    label: Contacto
+    type: file
+    path: src/data/contacto.json
+    format: json
+    fields:
+      - name: email
+        label: Correo
+        type: string
+        required: true
+      - name: instagram
+        label: Usuario de Instagram
+        type: string
+        required: true
+        description: Sin la @, por ejemplo "biogeaac".
+      - name: facebook
+        label: Enlace de Facebook
+        type: string
+        required: true
+        description: La dirección completa de la página, empieza con https://
+      - name: whatsapp
+        label: WhatsApp
+        type: string
+        list: true
+        description: Números de 10 dígitos. El primero es el de los botones "Escríbenos por WhatsApp".
+      - name: web3forms
+        label: Clave del formulario (Web3Forms)
+        type: string
+        description: La que manda web3forms.com al correo de Bio Gea. Sin ella el formulario de Contacto no envía mensajes.
+
+  - name: patrocinadores
+    label: Patrocinadores
+    type: file
+    path: src/data/patrocinadores.json
+    format: json
+    list: true
+    description: Los logos de la sección de patrocinadores en Nosotros, en este orden.
+    fields:
+      - name: nombre
+        label: Nombre del negocio
+        type: string
+        required: true
+      - name: logo
+        label: Logo
+        type: image
+        required: true
+        description: De preferencia cuadrado; se recorta en círculo.
+        options:
+          media: patrocinadores
+      - name: instagram
+        label: Instagram (opcional)
+        type: string
+        description: Sin la @. Si se pone, el logo enlaza a su perfil.
+
+  - name: voluntarios
+    label: Voluntarios
+    type: file
+    path: src/data/voluntarios.json
+    format: json
+    list: true
+    description: Las tarjetas de voluntarios en Nosotros (se ordenan solas por nombre).
+    fields:
+      - name: nombre
+        label: Nombre
+        type: string
+        required: true
+      - name: foto
+        label: Foto
+        type: image
+        required: true
+        description: Vertical (más alta que ancha); se recorta en proporción 3:4.
+        options:
+          media: equipo

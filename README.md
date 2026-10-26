@@ -68,7 +68,7 @@ Causas que ya tienen ícono y color: Despensas, Útiles escolares, Comidas en ho
 
 **5. Revisa y publica.** Corre `npm run dev` para verla, y cuando esté bien sube los cambios a GitHub. Si el sitio está conectado a Cloudflare Pages (siguiente sección), se publica solo en un par de minutos.
 
-> Para agregar fotos a una colecta que ya existe, cópialas a su carpeta (paso 2) y agrégalas a su lista `galeria:`. Para cambiar el bloque "Próxima colecta" del inicio, edita `src/data/proxima-colecta.ts`.
+> Para agregar fotos a una colecta que ya existe, cópialas a su carpeta (paso 2) y agrégalas a su lista `galeria:`. El bloque "Próxima colecta" del inicio se cambia desde el panel (Próxima colecta).
 
 ---
 
@@ -92,7 +92,7 @@ Es gratis y el sitio queda en `https://biogea.pages.dev`.
 
 4. Pulsa **Save and Deploy**. Desde entonces, cada cambio que subas a `main` se publica solo.
 
-**Antes de entregarlo a la fundación:** cambia la clave del formulario (`WEB3FORMS_ACCESS_KEY` en `src/navigation.ts`) por una generada en [web3forms.com](https://web3forms.com) con `biogea.oficial@gmail.com`, para que los mensajes les lleguen a ellos.
+**Antes de entregarlo a la fundación:** cambia la clave del formulario (panel → Contacto → Clave del formulario) por una generada en [web3forms.com](https://web3forms.com) con `biogea.oficial@gmail.com`, para que los mensajes les lleguen a ellos.
 
 ---
 
@@ -110,11 +110,13 @@ Es gratis y el sitio queda en `https://biogea.pages.dev`.
 
 Busca `[` en el proyecto para encontrarlos todos. Los principales:
 
-| Dato                                                       | Dónde se cambia                                                       |
-| ---------------------------------------------------------- | --------------------------------------------------------------------- |
-| Números de WhatsApp (el primero es el principal)           | `CONTACT.whatsapp` en `src/navigation.ts`                             |
-| Dirección o zona                                           | `CONTACT.location` en `src/navigation.ts` y en `src/pages/privacy.md` |
-| Clave de Web3Forms                                         | `WEB3FORMS_ACCESS_KEY` en `src/navigation.ts`                         |
-| Próxima colecta (nombre, fecha, lugar, lo que se necesita) | `src/data/proxima-colecta.ts`                                         |
-| Cifras de impacto (hoy salen de las colectas publicadas)   | `src/data/impacto.ts`                                                 |
-| Centro de acopio permanente                                | `CONTACT.location` en `src/navigation.ts` (página Cómo ayudar)        |
+Casi todo se cambia desde el panel de Pages CMS (ver `docs/panel-administracion.md`):
+
+| Dato                                                       | Dónde se cambia                      |
+| ---------------------------------------------------------- | ------------------------------------ |
+| Correo, Instagram, Facebook y WhatsApp                     | Panel → Contacto                     |
+| Clave de Web3Forms                                         | Panel → Contacto                     |
+| Próxima colecta (nombre, fecha, lugar, lo que se necesita) | Panel → Próxima colecta              |
+| Cifras de impacto                                          | Panel → Cifras de impacto            |
+| Patrocinadores y voluntarios                               | Panel → Patrocinadores / Voluntarios |
+| Dirección o zona del aviso de privacidad                   | `src/pages/privacy.md` (código)      |

@@ -7,7 +7,9 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 import Layout from '~/layouts/PageLayout.astro';
 import Image from '~/components/common/Image.astro';
 import Patrocinadores from '~/components/biogea/Patrocinadores.astro';
-import { IMPACTO } from '~/data/impacto';
+import IMPACTO from '~/data/impacto.json';
+import voluntariosData from '~/data/voluntarios.json';
+import { findImage } from '~/utils/images';
 import directivos from '~/assets/images/biogea/equipo/directivos-paulina-jaime.webp';
 import talentoCantante from '~/assets/images/biogea/talento-cantante.jpg';
 import talentoGuitarrista1 from '~/assets/images/biogea/talento-guitarrista-1.jpg';
@@ -15,22 +17,17 @@ import talentoGuitarrista2 from '~/assets/images/biogea/talento-guitarrista-2.jp
 import talentoBaterista from '~/assets/images/biogea/talento-baterista.jpg';
 import { Icon } from 'astro-icon/components';
 
-// Voluntarios: una tarjeta por persona en src/assets/images/biogea/equipo/voluntario-<nombre>.webp.
-// Para agregar a alguien, copia su tarjeta con ese nombre y aparece sola (orden alfabético).
-const voluntarioFiles = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/images/biogea/equipo/voluntario-*.{jpg,jpeg,png,webp}',
-  { eager: true }
-);
-const NOMBRES: Record<string, string> = { tono: 'Toño' };
-const voluntarios = Object.entries(voluntarioFiles)
-  .map(([path, mod]) => {
-    const key = path
-      .split('/')
-      .at(-1)!
-      .replace(/^voluntario-|\.\w+$/g, '');
-    const nombre = NOMBRES[key] ?? key.charAt(0).toUpperCase() + key.slice(1).replace(/-/g, ' ');
-    return { nombre, src: mod.default };
-  })
+// Voluntarios: se editan desde el panel (Pages CMS → Voluntarios), que guarda
+// src/data/voluntarios.json. Se muestran en orden alfabético.
+const voluntarios = (
+  await Promise.all(
+    voluntariosData.map(async ({ nombre, foto }) => ({
+      nombre,
+      src: (await findImage(foto)) as ImageMetadata | string | null | undefined,
+    }))
+  )
+)
+  .filter((v): v is { nombre: string; src: ImageMetadata | string } => !!v.nombre && !!v.src)
   .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 import { getBlogPermalink, getPermalink } from '~/utils/permalinks';
 import { CONTACT } from '~/navigation';
