@@ -1,11 +1,34 @@
 [
-  { "nombre": "Azul", "foto": "~/assets/images/biogea/equipo/voluntario-azul.webp" },
-  { "nombre": "Eli", "foto": "~/assets/images/biogea/equipo/voluntario-eli.webp" },
-  { "nombre": "Emiliano", "foto": "~/assets/images/biogea/equipo/voluntario-emiliano.webp" },
-  { "nombre": "Jaime", "foto": "~/assets/images/biogea/equipo/voluntario-jaime.webp" },
-  { "nombre": "Juleth", "foto": "~/assets/images/biogea/equipo/voluntario-juleth.webp" },
-  { "nombre": "Krush", "foto": "~/assets/images/biogea/equipo/voluntario-krush.webp" },
-  { "nombre": "Misu", "foto": "~/assets/images/biogea/equipo/voluntario-misu.webp" },
-  { "nombre": "Pau", "foto": "~/assets/images/biogea/equipo/voluntario-pau.webp" },
-  { "nombre": "Toño", "foto": "~/assets/images/biogea/equipo/voluntario-tono.webp" }
+  {
+    "nombre": "Azul",
+    "foto": "~/assets/images/biogea/equipo/voluntario-azul.webp"
+  },
+  {
+    "nombre": "Eli",
+    "foto": "~/assets/images/biogea/equipo/voluntario-eli.webp"
+  },
+  {
+    "nombre": "Emiliano",
+    "foto": "~/assets/images/biogea/equipo/voluntario-emiliano.webp"
+  },
+  {
+    "nombre": "Jaime",
+    "foto": "~/assets/images/biogea/equipo/voluntario-jaime.webp"
+  },
+  {
+    "nombre": "Juleth",
+    "foto": "~/assets/images/biogea/equipo/voluntario-juleth.webp"
+  },
+  {
+    "nombre": "Krush",
+    "foto": "~/assets/images/biogea/equipo/voluntario-krush.webp"
+  },
+  {
+    "nombre": "Misu",
+    "foto": "~/assets/images/biogea/equipo/voluntario-misu.webp"
+  },
+  {
+    "nombre": "Pau",
+    "foto": "~/assets/images/biogea/equipo/voluntario-pau.webp"
+  }
 ]
